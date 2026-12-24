@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Generate a cut-and-stack numbering CSV for data merge. Preview the numbers on each sheet and check how the cut piles go together.">
+<title>Cut Stack Numbers · Free</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132841;--muted:#4e6178;--blue:#153fb4;--line:#cbd6e3;--green:#066344;--highlight:#ffdb58;--base:#f2f6fa}
+body{margin:0;color:var(--ink);background:var(--base);font:16px/1.45 "Avenir Next","Trebuchet MS",Arial,sans-serif}
+button,a,input,select{font:inherit;color:inherit}
+button,a,summary{cursor:pointer}
+a{color:var(--blue)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,3vw,49px);line-height:1.04;font-weight:750;letter-spacing:-.05em;text-wrap:balance}
+h2{font-size:21px;letter-spacing:-.03em}
+p,small,td{color:var(--muted)}
+small,.hint{font-size:14px;line-height:1.5}
+h1+p{margin:12px 0 25px;max-width:530px;font-size:16px}
+.wrap{width:min(1360px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.line,header .wrap,.brand,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,header .wrap{justify-content:space-between}
+header .wrap{padding:16px 0}
+.brand{font-size:22px;font-weight:750;line-height:1.1;letter-spacing:-.05em}
+.brand svg{height:40px;width:40px}
+.brand small{font-size:13px;font-weight:650;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}
+button,.btn{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid #b6c5d6;padding:10px 15px;border-radius:6px;text-decoration:none;line-height:1.35;font-size:15px;min-height:43px;letter-spacing:-.01em}
+button:hover,.btn:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.42;cursor:default}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover{background:#0b328e;color:white}
+.ghost{padding:4px 0;background:none;color:var(--blue);border:none;min-height:34px}
+:focus-visible{outline:3px solid #718bff;outline-offset:3px}
+input,select{display:block;width:100%;min-width:0;padding:10px 9px;border-radius:5px;border:1px solid #b6c5d6;background:#fff;color:var(--ink);font-size:16px;font-weight:550;min-height:43px;line-height:1.2;font-variant-numeric:tabular-nums}
+input:focus{border-color:var(--blue)}
+input::placeholder{color:#7a8998;font-weight:400}
+input[aria-invalid=true]{border-color:#b01c28}
+label{display:grid;min-width:0;gap:5px;font-weight:650;font-size:14px}
+main{padding:34px 0}
+.job{display:grid;grid-template-columns:37% minmax(0,1fr);align-items:start;gap:4%}
+.job>*{min-width:0}
+.half,.third,.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.third,.totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+fieldset>div,fieldset>label{margin-top:13px}
+legend{font-size:20px;letter-spacing:-.04em;font-weight:700;padding:0}
+#run{margin-top:18px;border-top:1px solid var(--line);padding-top:18px}
+#download{width:100%;min-height:50px;font-size:17px}
+#notice{color:#9e1d31;margin-bottom:12px;font-weight:650;overflow-wrap:anywhere}
+#notice:empty{margin:0}
+#notice.ok{color:var(--green)}
+#sample{margin:9px 0 0}
+.frame{padding:21px 24px 20px;background:#dfeafa;border-radius:9px}
+#sheetbar{margin-bottom:20px}
+.controls{gap:7px;flex-wrap:nowrap}
+.controls button{font-size:24px;min-height:39px;padding:5px 13px;line-height:1}
+.controls input{width:76px;text-align:center;padding:5px;min-height:40px}
+.controls span{min-width:43px;font-weight:600;font-size:14px}
+#art{overflow-x:auto;padding:2px 3px 7px}
+#sheet{background:white;position:relative;padding:26px;box-shadow:0 2px 5px #223a6f1c}
+.paper{display:grid;gap:6px;grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin:auto;position:relative}
+.ticket{background:#fff;border:1px solid #667da2;overflow:hidden;color:var(--ink);position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:122px}
+.face{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:11px 12px;gap:8px;min-width:0}
+.order{font-size:12px;line-height:1.3;color:#123052;background:var(--highlight);font-weight:750;display:inline-block;padding:3px 7px;border-radius:3px}
+.number,code{font-family:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace}
+.number{font-size:clamp(22px,2.4vw,36px);line-height:1.1;font-weight:700;letter-spacing:-.035em;color:#103bac;overflow-wrap:anywhere;max-width:100%}
+.ticket code{font-size:12px;color:#425675}
+.ticket.blank{border:1px dashed #7e8faa;background:repeating-linear-gradient(135deg,#fff,#fff 8px,#ecf1f7 8px,#ecf1f7 9px);display:flex;align-items:center;justify-content:center}
+.blank strong{font-size:14px;font-weight:600;color:#60758d;background:#fff;padding:1px 5px}
+.crop{width:15px;height:15px;position:absolute;display:block;background:linear-gradient(to right,transparent 7px,#49627f 7px 8px,transparent 8px),linear-gradient(to bottom,transparent 7px,#49627f 7px 8px,transparent 8px)}
+.tl{left:-20px;top:-20px}.tr{right:-20px;top:-20px}.bl{left:-20px;bottom:-20px}.br{right:-20px;bottom:-20px}
+#mapHint{margin-top:11px;color:#425975}
+.totals{margin-top:17px;gap:0;align-items:start}
+.totals>div{padding:0 18px;font-size:14px;color:var(--muted);font-weight:500;line-height:1.3}
+.totals>div+div{border-left:1px solid #b3c5df}
+.totals>div:first-child{padding-left:0}
+.totals strong{color:var(--ink);font-size:28px;display:block;letter-spacing:-.04em;line-height:1.25;font-variant-numeric:tabular-nums}
+#proof{margin-top:30px;background:white;border:1px solid var(--line);border-radius:8px;padding:23px 26px}
+#proof p{max-width:92ch;margin:7px 0 15px}
+#proof #valid{font-size:14px;font-weight:700;color:var(--green)}
+.table-wrap{overflow:auto}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:15px}
+th,td{border-bottom:1px solid #dfe6ef;padding:10px 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-size:13px;background:#f1f5fb;color:var(--muted)}
+td code{color:var(--ink);font-size:14px}
+table tr:last-child td{border-bottom:none}
+#help{padding:23px 0;max-width:86ch}
+#help p{margin:10px 0}
+summary{font-weight:700;color:var(--blue)}
+#foot{margin-bottom:32px;font-size:14px}
+[hidden]{display:none!important}
+#fallback{padding:26px 0 44px}
+
+
+#gridnote{margin-top:16px}
+#offer{margin:22px 0 0;border-top:1px solid var(--line);padding-top:20px}
+#offer p{margin:9px 0 15px}
+
+@media(max-width:980px){
+  .job{grid-template-columns:minmax(0,1fr);gap:30px}
+  .wrap{width:min(710px,93%)}
+  .number{font-size:28px}
+}
+@media(max-width:600px){
+  .brand{font-size:19px;gap:8px}.brand svg{height:32px;width:32px}
+  .brand small{font-size:12px;padding-left:9px}
+  header .wrap{padding:13px 0}
+  main{padding:22px 0}
+  .frame{padding:15px 10px}
+  #sheetbar{gap:8px;margin-bottom:12px}
+  #sheetbar h2{font-size:17px}
+  .controls input{width:62px;font-size:15px}
+  .controls button{padding:5px 10px}
+  .controls span{min-width:35px}
+  #sheet{padding:21px}
+  .ticket{min-height:95px}
+  .face{padding:7px 5px}
+  .number{font-size:21px}
+  .totals>div{padding:0 9px;font-size:13px}
+  .totals strong{font-size:23px}
+  #proof{padding:15px 12px}
+  #proof .line{gap:4px}
+  th,td{padding:9px 8px}
+}
+@media print{
+  header,footer,#foot,#controls,#help,.btn,button,#sheetbar .controls{display:none!important}
+  .wrap{width:100%}
+  .job{display:block}
+  #sheet{box-shadow:none}
+  .frame,#proof{padding:0;border:0}
+  tr{break-inside:avoid}
+  
+}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="31" height="24" rx="3" fill="#ffdb58"/><rect x="2" y="3" width="31" height="25" rx="2" fill="#153fb4"/><path stroke="#fff" d="M17.5 4v24M3 15.5h29" stroke-dasharray="3 2" stroke-width="1.5"/><path fill="#fff" d="M6 7h8v5H6zm16 12h7v5h-7z"/></svg>Cut Stack Numbers <small>Free</small></div>
+<div class="line"><a href="#help" id="tips">How to merge</a><a href="#offer" class="btn">Full version · $19</a></div>
+</div></header>
+<main class="wrap">
+<div class="job"><section id="controls">
+<h1>Number a print run.</h1>
+<p>Enter the first and last numbers. Get one CSV row per sheet, ordered so the cut piles collect in sequence.</p>
+<fieldset id="fields"><legend>Number range</legend>
+<div class="half"><label>First number<input id="first" value="1" inputmode="numeric" autocomplete="off"></label><label>Last number<input id="last" value="10" inputmode="numeric" autocomplete="off"></label></div>
+
+<p id="gridnote" class="hint">Use a 2 × 2 layout for up to 1,000 pieces. Gather piles from left to right, then top to bottom. Start with the first CSV sheet on top.</p>
+
+
+</fieldset>
+<div id="run"><div id="notice" role="status" aria-live="polite"></div><button id="download" class="primary">Download merge CSV</button></div>
+<div class="line" id="sample"><button class="ghost" id="example">Try 10 pieces on 3 sheets</button><button class="ghost" id="reset">Reset</button></div>
+<section id="offer"><h2>Finishing more than one stack?</h2>
+<p>Set a cutter limit, pick a grid up to 8 × 8, repeat serials on stubs and check each lift before printing. Includes separate CSVs for each lift and a printable collection plan.</p>
+<a class="primary btn" href="https://infantskull.gumroad.com/l/cut-stack-numbers" rel="noopener noreferrer" target="_blank">Get the offline app · $19</a></section>
+</section><section id="stage" class="frame" aria-label="Sheet preview">
+<div id="fallback" hidden>Fix the job settings to preview the sheet.</div>
+<div id="preview">
+
+<div class="line" id="sheetbar"><h2>CSV sheet</h2><div class="controls"><button id="prev" aria-label="Previous sheet">‹</button><input id="sheetno" type="number" min="1" value="1" aria-label="Preview sheet number"><span id="of"></span><button id="next" aria-label="Next sheet">›</button></div></div>
+<div id="art"><div id="sheet"><div class="paper" id="grid"></div></div></div>
+<p class="hint" id="mapHint"></p>
+<div class="totals"><div><strong id="pieces"></strong>Pieces</div><div><strong id="sheets"></strong>Sheets</div><div><strong id="blanks"></strong>Blank positions</div></div>
+</div></section></div>
+<section id="proof">
+
+<div class="line"><h2 id="proofTitle">Collection order</h2><span id="valid"></span></div>
+<p class="hint" id="guide"></p>
+<div class="table-wrap"><table><thead><tr><th>Pick up</th><th>Position</th><th>First</th><th>Last</th><th>Keep</th><th>Discard</th></tr></thead><tbody id="collection"></tbody></table></div>
+
+</section>
+<details id="help"><summary>Using the CSV in your layout</summary>
+<p>Make a full sheet layout in your desktop publishing app. Import the CSV as text. Each column names a physical position. R1C1 is the top left. Use one data record per page. Place each numbered field in the matching position. Avoid automatic multiple-record layout because the CSV already defines the full sheet.</p>
+
+<p>Run the 10-piece example first. Print the three sheets once, gather them face up in CSV order, then cut. The first three piles contain three numbered pieces each. The last pile has one piece and two blanks. Stack pile 1 on top of pile 2, then add piles 3 and 4 underneath. Check that the result reads from 1 to 10.</p>
+<p>Blank fields can still show your static artwork after merging. Discard these pieces. Test your own printer’s output order with a short proof before printing the full job.</p></details>
+</main><footer class="wrap" id="foot">Numbers for data merge only. No artwork upload or printing service. Runs locally in your browser.</footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('en-US');
+const error=(msg,id)=>{if(id)by(id).setAttribute('aria-invalid','true');throw Error(msg)};
+function int(id,lo,hi){
+ const s=by(id).value;
+ if(!/^\d{1,10}$/.test(s)||Number(s)<lo||Number(s)>hi)error('Use whole numbers from '+fmt(lo)+' to '+fmt(hi)+'.',id);
+ return Number(s)
+}
+function message(text,ok=false){by('notice').textContent=text;by('notice').className=ok?'ok':''}
+const marks=['tl','tr','bl','br'].map(c=>'<i class="crop '+c+'"></i>').join('');
+const defaults=Object.fromEntries([...by('fields').querySelectorAll('input,select')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]));
+let job=null,selected=0,which=0;
+
+function plan(){
+ const first=int('first',0,999999999),last=int('last',0,999999999),count=last-first+1;
+ if(count<=0)error('The last number must be at least the first.','last');
+ 
+ if(count>1000)error('Use up to 1,000 pieces per file in this edition.','last');
+ const rows=2,cols=2,order=[0,1,2,3],label=n=>String(n);
+ 
+ 
+ const slots=rows*cols,sheets=Math.ceil(count/slots);
+ const names=Array.from({length:slots},(_,i)=>'R'+(Math.floor(i/cols)+1)+'C'+(i%cols+1));
+ const header=names.flatMap(name=>[name]);
+ const batches=[];
+ 
+ for(let offset=0;offset<sheets;){
+  const n=sheets;
+  const pages=Array.from({length:n},()=>Array(slots).fill(null));
+  const piles=[];
+  for(const [rank,cell] of order.entries()){
+   const start=first+offset*slots+n*rank;
+   const used=Math.min(n,Math.max(0,last-start+1));
+   for(let p=0;p<used;p++)pages[p][cell]=start+p;
+   piles.push({rank:rank+1,cell,used,blank:n-used,start:used?start:null,end:used?start+used-1:null})
+  }
+  
+  batches.push({offset,pages,piles});offset+=n
+ }
+ // Check the actual matrix in pickup and physical output order. Zero is a valid number.
+ let next=first;
+ for(const batch of batches){
+  for(const cell of order){
+   for(let p=0;p<batch.pages.length;p++){
+    const value=batch.pages[p][cell];
+    if(value===null)continue;
+    if(value!==next)error('The sheet order check failed. Review the settings.');
+    next++;
+   }
+  }
+ }
+ if(next!==last+1)error('The sheet count check failed.');
+ return {first,last,rows,cols,count,order,slots,sheets,batches,names,header,label,blanks:slots*sheets-count}
+}
+function number(value){return value===null?'':job.label(value)}
+function pos(i){return 'R'+(Math.floor(i/job.cols)+1)+'C'+(i%job.cols+1)}
+function paint(){
+ const b=job.batches[which],n=b.pages.length;
+ selected=Math.max(0,Math.min(n-1,selected));
+ by('sheetno').max=n;by('sheetno').value=selected+1;by('of').textContent='/ '+n;
+ by('prev').disabled=selected===0;by('next').disabled=selected===n-1;
+ const ranks=new Map(b.piles.map(p=>[p.cell,p.rank]));
+ let widest=job.label(job.last).length;
+ by('sheet').style.minWidth=job.cols>2?(job.cols*144+48)+'px':(widest>9?'415px':'');
+ by('grid').style.setProperty('--cols',job.cols);
+ by('grid').innerHTML=marks+b.pages[selected].map((v,i)=>{
+  if(v===null)return '<div class="ticket blank"><strong>Discard</strong></div>';
+  const label=number(v);
+  return '<div class="ticket'+('')+'"><div class="face"><span class="order">Pile '+ranks.get(i)+'</span><span class="number"'+(label.length>8||job.cols>2?' style="font-size:17px"':'')+'>'+label+'</span><code>'+pos(i)+'</code></div>'+('')+'</div>';
+ }).join('');
+ const physical=selected+1;
+ by('mapHint').textContent='Sheet '+fmt(b.offset+selected+1)+' in the full CSV. Position '+physical+' from the top of '+('the stack')+'. Yellow labels show the pickup order.';
+}
+function proof(){
+ const b=job.batches[which],n=b.pages.length,stamp=fmt(n)+' '+(n===1?'sheet':'sheets');
+ by('pieces').textContent=fmt(job.count);
+ by('sheets').textContent=fmt(job.sheets);
+ by('blanks').textContent=fmt(job.blanks);
+ by('valid').textContent='✓ All '+fmt(job.count)+' numbers in sequence';
+ 
+ by('guide').textContent='Place the '+('first')+' CSV sheet '+('')+'on top, all faces up. Cut the stack. Keep each pile in order and place each next pile underneath. Remove the blank pieces.'+('');
+ by('collection').innerHTML=b.piles.map(x=>'<tr><td>'+x.rank+'</td><td><code>'+pos(x.cell)+'</code></td><td><code>'+(number(x.start)||'—')+'</code></td><td><code>'+(number(x.end)||'—')+'</code></td><td>'+x.used+'</td><td>'+x.blank+'</td></tr>').join('');
+ paint()
+}
+function update(){
+ by('fields').querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ message('');job=null;
+ try{job=plan()}catch(e){message(e.message)}
+ by('download').disabled=!job;
+ by('preview').hidden=by('proof').hidden=!job;by('fallback').hidden=!!job;
+ if(!job)return;
+ which=selected=0;
+ 
+ proof()
+}
+function send(rows,kind){
+ const csv=rows.map(r=>r.join(',')).join('\r\n')+'\r\n';
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ a.href=url;a.download='numbers-'+job.first+'-'+job.last+'-'+kind+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+ message('CSV requested · '+fmt(rows.length-1)+' data rows. Import serials as text.',true)
+}
+function merge(batches,kind){
+ const rows=[job.header];
+ for(const b of batches)for(const page of b.pages)rows.push(page.flatMap(n=>[number(n)]));
+ send(rows,kind)
+}
+by('download').onclick=()=>{if(job)merge(job.batches,'merge')};
+
+by('prev').onclick=()=>{selected--;paint()};by('next').onclick=()=>{selected++;paint()};
+by('sheetno').onchange=()=>{selected=Math.max(0,Math.trunc(+by('sheetno').value||1)-1);paint()};
+by('fields').oninput=update;
+by('tips').onclick=()=>by('help').open=true;
+function fill(obj){
+ for(const [key,value] of Object.entries(obj)){const e=by(key);if(e.type==='checkbox')e.checked=value;else e.value=value}
+ update()
+}
+by('reset').onclick=()=>fill(defaults);
+by('example').onclick=()=>fill({...defaults,last:'10'});
+update();
+</script></body></html>

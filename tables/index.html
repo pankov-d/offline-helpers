@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Table Card Press · Folded place card maker</title>
+<meta name="description" content="Print personalized tent cards with names on both faces. Six folded cards per sheet on A4 or US Letter. No uploads or signup.">
+<style id="paperRule">@page{size:A4 portrait;margin:0}</style>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ink:#172f2a;--sub:#51665e;--accent:#0b5b4a;--paper:#f8faf5;--line:#cbd7cd;--sans:"Avenir Next","Segoe UI",Arial,sans-serif;--display:"Iowan Old Style",Baskerville,Georgia,serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1,h2,.logo{font-family:var(--display);font-weight:500;line-height:1.04;letter-spacing:-.043em}
+input,select,textarea,button{font:inherit;color:inherit}
+input,textarea,select{width:100%;min-width:0;display:block;padding:10px 12px;border:1px solid #bbc9c1;border-radius:8px;background:#fff;margin-top:6px;line-height:1.5;font-size:15px;font-weight:450}
+textarea{resize:vertical;min-height:145px;font:15px/1.66 var(--sans);tab-size:5;padding:12px 15px}
+label,.label{display:block;font-weight:600;font-size:14px}
+button,.btn{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;cursor:pointer;border:1px solid #b9cbbf;background:white;border-radius:8px;padding:10px 15px;font-size:14px;min-height:42px}
+button:hover,.btn:hover{border-color:var(--accent);background:#e2eee3}
+button:disabled{opacity:.42;cursor:default}
+.primary{border-color:var(--accent);background:var(--accent);color:white}.primary:hover{color:white;background:#093f35}
+.text{border:none;background:none;color:var(--accent);padding:3px 4px;min-height:33px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #cc7a3d;outline-offset:3px}
+.wrap{width:min(1180px,92%);margin:auto}header,.logo,.bar,.inline,.foot,.pager{display:flex;align-items:center;gap:10px}
+header,.bar,.foot{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-size:30px;font-weight:600}.logo svg{width:44px;height:40px}
+h1{font-size:clamp(38px,3.8vw,54px);max-width:16ch;text-wrap:balance;margin-bottom:12px}h2{font-size:28px}
+p,.hint,small,footer{color:var(--sub);font-size:14px;line-height:1.5;font-weight:450}.lede{font-size:16px;max-width:45ch;margin-bottom:23px}
+.workspace{display:grid;grid-template-columns:minmax(380px,.95fr) minmax(0,1.15fr);gap:clamp(28px,5vw,80px);padding:32px 0 42px;align-items:start}
+.settings{padding-top:2px}.layout,.row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.layout>*{min-width:0}
+.bar,.inline,.foot{flex-wrap:wrap}.bar label{font-size:16px}.bar .inline{gap:7px}.tiny{font-weight:500;margin:5px 0 0}.counter{font-size:13px;color:var(--sub)}
+.stage{background:#e2ede6;border:1px solid #d5e0d7;border-radius:20px;padding:19px clamp(13px,2.4vw,36px) 25px}
+.bar strong,#current{font-size:14px;font-weight:600}.stage .bar{margin-bottom:17px}
+#preview{width:100%;background:#fff;box-shadow:0 6px 12px #2c543418,0 1px 5px #30593a1f;margin:auto;position:relative;container-type:inline-size}
+.empty{padding:35px 20px;text-align:center;color:var(--sub)}
+#strip{margin-top:18px;font-size:14px}
+#warning{margin:10px 0 0;font-size:14px;overflow-wrap:anywhere;white-space:pre-line}
+#warning:empty{margin:0}#warning.bad{color:#9e2931}#warning.warn{color:#825119}
+#summary{font-size:14px;font-variant-numeric:tabular-nums;font-weight:600}
+#showPrint{width:100%;font-size:16px;margin-top:15px;padding:13px}
+#how{margin-top:15px}.key{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.key:before{content:'';width:25px;border-top:1.5px solid var(--sub)}.fold:before{border-top-style:dashed}
+.rules{display:flex;align-items:center;gap:15px;font-size:13px;color:#42514d;flex-wrap:wrap;margin-top:16px}
+summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--accent)}details p{margin:8px 0}
+footer{padding:20px 0 40px;border-top:1px solid var(--line)}
+.sheet{position:relative;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr);width:100%;align-content:start;margin:auto;box-sizing:border-box;background:#fff}
+.card{width:100%;height:auto;display:block;min-width:0}
+.calibration{position:absolute;height:auto;display:block}
+#preview .sheet{width:100%}
+#printout{display:none}
+
+
+#upgrade{margin:21px 0 0;padding-top:16px;border-top:1px solid var(--line)}#upgrade p{margin-top:6px}
+
+@media(max-width:900px){.workspace{grid-template-columns:1fr;gap:24px;padding-top:25px}.wrap{max-width:610px}h1{max-width:none}.lede{max-width:none}textarea{min-height:115px}header{padding:14px 0}}
+@media(max-width:540px){.logo{font-size:24px;gap:6px}.logo svg{width:32px}.wrap{width:92%}.bar,.inline{gap:6px}header{gap:9px}h1{font-size:37px}.bar label{font-size:15px}.layout{gap:8px}select,textarea{font-size:16px;padding:8px}.stage{padding:13px 10px 16px}.rules{gap:8px 12px}.stage .bar{margin-bottom:11px}.pager{gap:4px}button,.btn{padding:8px 10px;font-size:13px}#summary{font-size:13px}}
+@media print{
+html,body{margin:0!important;padding:0!important;background:white}
+#app{display:none!important}#printout{display:block}
+.sheet{display:grid;position:relative;break-inside:avoid;break-after:page;margin:0}
+.sheet:last-child{break-after:auto}
+.card{width:90mm;height:80mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style></head>
+<body><main id="app" class="wrap">
+<header><div class="logo"><svg viewBox="0 0 50 42" aria-hidden="true"><path d="M4 35L16 5H43L31 35Z" fill="#115d4c"/><path d="M43 5L49 35H31Z" fill="#ddb067"/><path d="M10 19L16 5H43L37 19Z" fill="#7daf95"/><path d="M14 19h23" stroke="white" stroke-dasharray="3 2"/></svg>Table Card Press</div>
+
+<a id="buy" class="btn" href="https://infantskull.gumroad.com/l/table-card-press" target="_blank" rel="noopener noreferrer">Get Pro · $19</a>
+</header>
+<div class="workspace">
+<section class="settings">
+<h1>Place cards for every table.</h1>
+<p class="lede">Print six tent cards per sheet. Fold each one down the middle so guests can read the name from both sides.</p>
+<div class="bar"><label for="guests">Guest list</label>
+<div class="inline"><button class="text" id="sample">Example</button><button class="text" id="clear">Clear</button>
+</div></div>
+<textarea id="guests" rows="7" spellcheck="false" aria-describedby="format"></textarea>
+<p class="tiny" id="format">Enter up to six names, one per line. Use a vertical bar to add an optional table number, like Alice Park | 7.</p>
+
+<div class="layout">
+<label>Paper size<select id="paper"><option value="a4">A4</option><option value="letter">US Letter</option></select></label>
+<label>Lettering<select id="font"><option value="serif">Classic serif</option><option value="sans">Modern sans</option></select></label>
+
+</div>
+<div id="warning" role="alert"></div>
+<button class="primary" id="showPrint">Print / Save PDF</button>
+<div id="how">
+<p>Print one-sided in portrait at 100% scale. Turn off headers and footers. Use the same paper size as above. Each folded card is 90 × 40 mm.</p>
+<details><summary>How to cut and fold</summary><p>Test the first page on plain paper. The guide above the cards should measure 50 mm. Cut around each solid rectangle. Fold the dashed line into a ridge with the ink facing out. The inverted names are intentional.</p></details>
+</div>
+
+
+<section id="upgrade"><h2>Planning a larger event?</h2><p>Pro lays out up to 600 names, imports CSV files and sorts cards by table. Reprint one table or export the sheet and slot of each guest for the setup crew. $19 once for one user.</p></section>
+
+</section>
+<section class="stage">
+<div class="bar"><span id="summary" aria-live="polite"></span>
+</div>
+<div id="preview"></div>
+<div class="rules"><span class="key">Cut</span><span class="key fold">Fold</span><span>90 × 80 mm before folding</span></div>
+</section>
+</div><footer>Table Card Press · Free edition<br>Guest names stay in this tab. Save a copy of your list before closing or refreshing.</footer></main>
+<div id="printout"></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const example='Sofia Chen | 1\nJack Nolan | 1\nZara Ibrahim | 2\nLeo Silva | 2\nIsabel García | 3\nNoah Park | 3';
+const cap=6;
+const sizes={a4:{w:210,h:297,s:'A4'},letter:{w:215.9,h:279.4,s:'letter'}};
+const measure=document.createElement('canvas').getContext('2d');
+const serif='Georgia, "Times New Roman", serif',sans='Arial, Helvetica, sans-serif';
+const sprig='<g fill="currentColor"><path d="M351 93 Q439 73 545 96" fill="none" stroke="currentColor" stroke-width="3"/><path d="M423 84 Q383 46 367 63 Q376 88 423 84M458 85 Q451 54 421 49 Q424 81 458 85M471 85 Q499 53 531 64 Q521 87 471 85M401 87 Q423 110 442 103 Q421 84 401 87M466 87 Q485 117 508 110 Q498 85 466 87"/></g>';
+const garden={ink:'#153e34',accent:'#38775b',font:serif,art:sprig};
+function design(){
+ return {...garden,font:by('font').value==='sans'?sans:serif};
+ 
+}
+function tableLabel(t){return /^\d+$/.test(t)?'Table '+t:t}
+function fit(row,style){
+ const W=724;
+ measure.font='100px '+style.font;
+ const width=t=>measure.measureText(t).width;
+ const size=(s,n)=>Math.min(n,Math.floor(W*100/Math.max(1,width(s))));
+ let lines=[row.name],fs=size(row.name,76);
+ if(fs<60){
+  for(let i=1;i<row.name.length;i++)if(row.name[i]===' '){
+   const parts=[row.name.slice(0,i),row.name.slice(i+1)];
+   let n=Math.min(...parts.map(p=>size(p,62)));
+   if(n>fs){lines=parts;fs=n}
+  }
+ }
+ if(fs<45)throw Error('Line '+row.line+' · Shorten the guest name. It cannot fit at the minimum type size.');
+ measure.font='100px '+sans;
+ const ts=size(tableLabel(row.table),37);
+ if(ts<30)throw Error('Line '+row.line+' · Shorten the table label before printing.');
+ return {...row,lines,fs,ts};
+}
+function card(r,style){
+ const start=r.lines.length===2?181:215;
+ const face='<g color="'+style.accent+'">'+style.art+'</g><g fill="'+style.ink+'" text-anchor="middle" font-family="'+esc(style.font)+'" font-size="'+r.fs+'">'+r.lines.map((s,i)=>'<text class="guest" x="450" y="'+(start+70*i)+'">'+esc(s)+'</text>').join('')+'</g>'+
+ (r.table?'<text x="450" y="338" text-anchor="middle" font-family="'+sans+'" font-size="'+r.ts+'" fill="'+style.ink+'">'+esc(tableLabel(r.table))+'</text>':'');
+ return '<svg class="card" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" aria-label="'+esc(r.name)+'">'+
+ '<rect x="1" y="1" width="898" height="798" stroke="#828a85" stroke-width="2" fill="white"/>'+
+ '<path d="M0 400H900" stroke="#9caaa2" stroke-width="2" stroke-dasharray="12 9"/>'+
+ '<g class="back" transform="translate(900 400) rotate(180)">'+face+'</g><g class="front" transform="translate(0 400)">'+face+'</g></svg>';
+}
+let selected=[],page=0;
+function sheet(index){
+ const {w,h}=sizes[by('paper').value],x=(w-183)/2,y=(h-246)/2;
+ const style=design();
+ return '<div class="sheet" style="aspect-ratio:'+w+'/'+(h-.75)+';padding:'+(y/w*100)+'% '+(x/w*100)+'% '+((y-.75)/w*100)+'%;column-gap:'+(3/183*100)+'%;row-gap:'+(3/246*100)+'%">'+
+ '<svg aria-label="50 mm guide" class="calibration" viewBox="0 0 500 45" style="width:'+(50/w*100)+'%;left:'+(x/w*100)+'%;top:'+((y-6)/(h-.75)*100)+'%"><path d="M1 7V38M499 7V38M1 22H175M325 22H499" stroke="#555" stroke-width="2"/><text x="250" y="31" font-size="32" fill="#555" text-anchor="middle" font-family="Arial">50 mm</text></svg>'+
+ selected.slice(index*6,index*6+6).map(r=>card(r,style)).join('')+'</div>';
+}
+function draw(){
+ const pages=Math.ceil(selected.length/6);
+ page=Math.max(0,Math.min(pages-1,page));
+ 
+ by('preview').innerHTML=pages?sheet(page):'<p class="empty">Add guest names to preview the sheet.</p>';
+}
+
+function parse(s){
+ if(s.length>300000)throw Error('This list is too long. Use fewer characters.');
+ let result=[];
+ for(const [i,line] of s.replace(/^\ufeff/,'').split(/\r\n?|\n/).entries()){
+  if(!line.trim())continue;
+  const cells=(line.split('|')).map(v=>v.trim().replace(/ +/g,' '));
+  
+  if(cells.length>2||!cells[0]||cells.some(t=>/[\x00-\x1F\x7f]/.test(t)))throw Error('Line '+(i+1)+' · Use a guest name and an optional table only.');
+  if(cells[0].length>120||(cells[1]||'').length>50)throw Error('Line '+(i+1)+' · This entry is too long. Shorten it before printing.');
+  result.push({name:cells[0],table:cells[1]||'',line:i+1});
+  if(result.length>cap)throw Error('This edition fits up to '+cap+' guests. Remove extra rows before printing.');
+ }
+ return result;
+}
+function showMessage(s,kind){by('warning').className=kind;by('warning').textContent=s}
+let parsedCount=0;
+function render(reset=false){
+ if(reset)page=0;
+ selected=[];parsedCount=0;showMessage('','');
+ const {w,h,s}=sizes[by('paper').value];
+ by('paperRule').textContent='@page{size:'+s+' portrait;margin:0}@media print{.sheet{width:'+w+'mm!important;height:'+(h-.75)+'mm!important;padding:'+((h-246)/2)+'mm '+((w-183)/2)+'mm '+((h-246)/2-.75)+'mm!important;grid-template-columns:90mm 90mm;grid-template-rows:repeat(3,80mm);gap:3mm!important}}';
+ try{
+  const list=parse(by('guests').value);
+  parsedCount=list.length;
+  const chosen=list;
+  const designChoice=design();
+  selected=chosen.map(row=>fit(row,designChoice));
+  const warnings=[],seen=new Set(),dupes=[],wrapped=[],small=[];
+  for(const r of selected){
+   const key=JSON.stringify([r.name.toLowerCase(),r.table.toLowerCase()]);
+   if(seen.has(key))dupes.push(r.line);
+   if(r.lines.length===2)wrapped.push(r.line);if(r.fs<55)small.push(r.line);
+   seen.add(key);
+  }
+  const numbers=a=>a.slice(0,15).join(', ')+(a.length>15?' and others':'');
+  if(dupes.length)warnings.push('Repeated entries kept on lines '+numbers(dupes)+'.');
+  if(wrapped.length)warnings.push('Two-line names on lines '+numbers(wrapped)+'.');
+  if(small.length)warnings.push('Smaller lettering on lines '+numbers(small)+'. Check the preview.');
+  showMessage(warnings.join('\n'),'warn');
+ }catch(e){selected=[];showMessage(e.message,'bad')}
+ const count=selected.length;
+ by('summary').textContent=count+' card'+(count===1?'':'s')+' on '+Math.ceil(count/6)+' sheet'+(count>6||!count?'s':'');
+ by('showPrint').disabled=!count;
+ 
+ draw();
+}
+function replace(s){
+ if(by('guests').value.trim()&&by('guests').value!==example&&!confirm('Replace the current guest list?'))return;
+ by('guests').value=s;input();
+}
+function input(){render(true)}
+by('guests').oninput=input;
+by('sample').onclick=()=>replace(example);
+by('clear').onclick=()=>{replace('');by('guests').focus()};
+by('paper').onchange=()=>render();
+by('font').onchange=()=>render();
+function prepare(){
+ const count=Math.ceil(selected.length/6);
+ by('printout').innerHTML=count?Array.from({length:count},(_,i)=>sheet(i)).join(''):'Add valid guest names before printing.';
+}
+window.onbeforeprint=prepare;
+window.onafterprint=()=>by('printout').replaceChildren();
+by('showPrint').onclick=()=>{if(selected.length){prepare();window.print()}};
+by('guests').value=example;
+render();
+</script></body></html>
