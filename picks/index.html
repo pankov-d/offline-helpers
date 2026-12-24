@@ -2,7 +2,12 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PickLedger | Photo Selection Matcher</title>
+<title>Photo Selection Matcher for RAW Files | PickLedger</title>
+<link rel="canonical" href="https://pankov-d.github.io/offline-helpers/picks/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pankov-d.github.io/offline-helpers/picks/">
+<meta property="og:title" content="Photo Selection Matcher for RAW Files | PickLedger">
+<meta property="og:description" content="Match a client's proof filenames to the originals in a shoot folder. Flag missing frames and duplicate file names. Runs locally in your browser.">
 <meta name="description" content="Match a client's proof filenames to the originals in a shoot folder. Flag missing frames and duplicate file names. Runs locally in your browser.">
 <style>
 *{box-sizing:border-box}
@@ -149,6 +154,7 @@ footer{padding:22px 0 35px;font-size:13px;color:var(--quiet)}
 </section>
 <div class="banner"><p><b>Choosing with a team?</b> Compare up to 12 lists, find shared picks, resolve collisions and export CSV reports and TXT file lists.</p><a href="https://infantskull.gumroad.com/l/photo-selection-matcher" target="_blank" rel="noopener noreferrer">PickLedger Pro · $19</a></div>
 <details class="info"><summary>How matching works</summary>
+<p><b>Looking for the RAW files behind a folder of PSDs?</b> Paste the PSD filenames as your picks, select your originals folder and choose <b>RAW only</b>. For example, DSC_0042.psd matches DSC_0042.NEF. This works when the names still match. It cannot read embedded edits or identify a renamed file.</p>
 <p>DSC_0042.jpg matches DSC_0042.NEF. Matching ignores case and a recognized image extension. It keeps prefixes, suffixes and leading zeroes. A repeated pick counts once per list. Folder names distinguish originals with the same filename.</p>
 <p>The source accepts RAW, JPEG, TIFF, PNG, HEIC, HEIF, WebP, PSD, PSB, AVIF or names without an extension. Other extensions are skipped. A comma in a filename needs double quotes around the full entry. Paste simple lists without a header.</p>
 

@@ -17,6 +17,6 @@ Six free, single-file browser tools. Try the sample in each one, or open a saved
 2. Open the downloaded HTML file in a current desktop browser. JavaScript must be enabled.
 3. Replace the sample data with your own. The tools process your entries in the browser. Closing or refreshing the tab clears your edits.
 
-The downloads include the sample data. Each tool has optional links to extended editions that require internet access to visit.
+The downloads include the sample data. For larger jobs, [compare the optional Pro editions](https://pankov-d.github.io/offline-helpers/#pro). Each is a separate one-time purchase. Visiting the store requires internet access.
 
 Also available separately, [Handoff Sheet for n8n](https://pankov-d.github.io/handoff-sheet/) turns a workflow export into a printable setup guide.
