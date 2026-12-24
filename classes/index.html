@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Hg13pKqbzaXuQGh0wAeILKZiJdODEIGhVOHiq6y76yg='; style-src 'sha256-0Dvda2j6XAHerZWrQmOOof1JzPGj7dFrRoAh1pau1vs=' 'sha256-sIa1xA3HZ/lSxqxoAsBg5JkRHuGMXYCEFDgzAK/v/WI='; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Track course enrollments, installment payments, access and reminder checklists by student code in a local browser.">
+<title>Free Class Enrollment and Payment Tracker | ClassRelay</title>
+<link rel="canonical" href="https://pankov-d.github.io/offline-helpers/classes/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pankov-d.github.io/offline-helpers/classes/">
+<meta property="og:title" content="Free Class Enrollment and Payment Tracker | ClassRelay">
+<meta property="og:description" content="Track course enrollments, installment payments, access and reminder checklists by student code in a local browser.">
+<style>
+:root{--ink:#113139;--muted:#47636a;--paper:#fff;--line:#cddfdf;--tint:#d7f0ef;--green:#147358;--gold:#ffdf88;--red:#a12b25;color:var(--ink);background:#f0f5f6;font:15px/1.45 'Trebuchet MS',Arial,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1150px;margin:auto;padding:0 32px 50px}
+button,input,select,a{font:inherit;color:inherit;max-width:100%;min-width:0}input,select{padding:10px 12px;border:1px solid #9db9bf;border-radius:6px;background:white;width:100%;font-size:16px}
+button,a.cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:bold;cursor:pointer;padding:9px 14px;min-height:40px;border-radius:7px;border:1px solid #b2cace;background:#fff;line-height:1.26;text-decoration:none}
+button:hover,a:hover{border-color:var(--ink);background:#e8f4f3}button:active{transform:translateY(1px)}:focus-visible{outline:3px solid #087ab2;outline-offset:3px}
+button.primary,a.cta{background:var(--ink);border-color:var(--ink);color:#fff}button.primary:hover,a.cta:hover{background:#225564}.quiet{background:none;border-color:transparent}.remove{color:var(--red)}
+[hidden]{display:none!important}.dim,small{color:var(--muted);font-size:13px}.flex,header,.line,.tabs,.foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.line,header,.foot{justify-content:space-between}
+header{padding:24px 0 20px;gap:16px}.logo{display:flex;align-items:center;gap:10px;font:700 29px/1 Georgia,serif;letter-spacing:-1.3px}.logo svg{width:37px;height:40px}
+.brand small{display:block;font:13px 'Trebuchet MS',Arial,sans-serif;letter-spacing:0;margin-top:3px}
+.notice{margin:0 0 18px;font-size:14px;padding:8px 0;border-block:1px solid var(--line);color:var(--muted)}.notice strong{color:var(--ink)}
+.tabs{padding-bottom:10px}.tabs:empty{display:none}.tabs button{text-align:left;overflow-wrap:anywhere;display:block}.tabs [aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.ledger{background:white;border:1px solid #b6d2d3;border-radius:12px;box-shadow:0 4px 0 #e0eaeb}
+.course{padding:26px 26px 23px;background:var(--tint);border-radius:11px 11px 0 0;border-bottom:1px solid #b1d3d1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px}
+h1,h2,p{margin:0}h1{font:normal clamp(31px,3.8vw,46px)/1.09 Georgia,serif;letter-spacing:-1.2px;overflow-wrap:anywhere}h2{font:normal 28px/1.13 Georgia,serif;letter-spacing:-.7px;overflow-wrap:anywhere}
+.heading{min-width:0}.heading .flex{margin-top:12px;font-size:14px}.heading button{background:transparent;border-color:#94babb;min-height:31px;padding:5px 9px;font-size:13px}
+.numbers{display:flex;flex-wrap:wrap;gap:16px 21px}.numbers div{max-width:100%;overflow-wrap:anywhere}.numbers b{display:block;font:600 23px/1.3 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.7px}.numbers small{display:block}
+.tools{padding:18px 23px;gap:12px}.tools input{width:180px;padding:8px 11px}.switch{display:flex;gap:2px;background:#edf3f4;border-radius:8px;padding:3px}.switch button{min-height:34px;padding:7px 12px;background:none;border-color:transparent;font-size:14px}
+.switch [aria-pressed=true]{background:white;border-color:var(--line)}
+.row{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(140px,1.26fr) minmax(94px,.83fr) repeat(4,minmax(78px,.78fr));align-items:center;gap:6px;padding:13px 22px;border-top:1px solid var(--line);overflow-wrap:anywhere}.row:hover{background:#f7fbfb}
+.cols,.cols:hover{background:#f3f8f8;color:var(--muted);font-size:13px;font-weight:bold;padding-block:10px}
+.row>*:nth-child(n+4){text-align:center;justify-self:center}.row small{display:block}.code{display:block;font-weight:bold;padding:0;text-align:left;background:none;border:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#9cbbbc;overflow-wrap:anywhere}
+.amt b,.due b{font-size:16px}.paid{color:var(--green)}.due{font-size:14px}.due small{display:none}.check{width:70px;height:38px;min-height:38px;padding:3px 4px;border:1px dashed #c3d6d8;background:white;color:#597177;font-weight:normal;font-size:13px}
+.check.done{background:#e4f5ee;color:var(--green);font-size:21px;border-color:#bddfd3;border-style:solid;font-weight:bold}.check.now{background:var(--gold);color:#533700;font-weight:bold;border:1px solid #e6c46e}.check.past{border-color:transparent;background:#f2f5f6}
+.check:hover{border:1px solid var(--ink)}.check span{display:none}
+.foot{padding:16px 22px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:10px}.foot b{color:var(--ink)}.empty{text-align:center;padding:35px 20px;border-top:1px solid var(--line)}
+.notes,.promo{margin:22px 0 0;color:var(--muted);font-size:14px}.notes{max-width:78ch}.notes p+p{margin-top:6px}.promo{border-top:1px solid #c0d3d6;padding-top:18px}.promo b{color:var(--ink)}
+#status{padding:0 0 10px;color:var(--green);font-size:14px;overflow-wrap:anywhere}#status:empty{display:none}
+dialog{background:white;color:var(--ink);border:1px solid #bad2d2;border-radius:13px;padding:23px;width:min(480px,calc(100% - 24px));max-width:100%;max-height:91dvh;overflow:auto}dialog::backdrop{background:#112e39a8}
+dialog p{margin:12px 0;color:var(--muted);font-size:14px}dialog label{font-size:14px;font-weight:bold;display:block;margin:14px 0}dialog input,dialog select{margin-top:4px;font-weight:normal}
+dialog .line{flex-wrap:nowrap;overflow-wrap:anywhere}dialog .line>*{min-width:0}.close{font-size:21px;min-width:36px!important;min-height:36px;padding:4px;align-self:start}
+dialog .buttons{margin-top:20px;gap:10px;display:flex;flex-wrap:wrap;justify-content:flex-end}dialog .err{font-weight:bold;font-size:14px;color:var(--red);overflow-wrap:anywhere}dialog .err:empty{display:none}
+.item{border-top:1px solid var(--line);padding:11px 0;overflow-wrap:anywhere}.item button{font-size:13px;flex-shrink:0;overflow-wrap:anywhere}.item small{display:block}.item b{overflow-wrap:anywhere}
+code{font:14px monospace;overflow-wrap:anywhere}.count{font-size:13px;padding:2px 6px;background:var(--gold);border-radius:4px;color:#533700}.full{width:100%}input[type=file]{padding:7px;font-size:14px}
+@media(min-width:881px){.course{grid-template-columns:minmax(250px,1fr) minmax(0,auto)}.course .numbers{max-width:455px;justify-content:flex-end}}
+@media(max-width:980px){main{padding-inline:19px}.row{padding-inline:14px}.course{padding:21px}.tools{padding-inline:15px}}
+@media(max-width:880px){.course{grid-template-columns:1fr;gap:16px}.numbers b{font-size:21px}.row{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px;padding:16px}.cols{display:none}.code{grid-column:span 2}.due small{display:block}.check{width:100%;height:auto;min-height:58px;display:flex;flex-direction:column;font-weight:bold;gap:2px}.check span{display:block;font-size:12px;font-weight:normal;color:var(--ink)}.check.done{font-size:16px}.code{font-size:16px}.tools input{flex:1;min-width:90px}.tools>.flex{flex:1;min-width:0}.foot{padding:14px 16px}.tools{align-items:stretch}.tools>.flex{flex-wrap:nowrap}}
+@media(max-width:590px){main{padding-inline:11px}header{padding:17px 0 12px;gap:12px}button,a.cta{font-size:13px;padding:8px 10px}.logo{font-size:26px}.tools{padding:13px 11px;gap:11px}.row{padding:15px 11px;gap:10px 5px}.course{padding:17px 13px}.course .flex{font-size:13px}.tools>.flex{flex-basis:100%;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto}.tools input{width:100%;min-width:0}.switch{width:100%}.switch button{flex:1;padding-inline:5px;white-space:nowrap;font-size:13px}.amt b,.due b{font-size:14px}.amt small,.due small{font-size:12px}.check span{font-size:11px}.numbers{gap:12px}.numbers b{font-size:19px}dialog{padding:16px}.check{padding:2px 0}.notice{font-size:13px}.promo{gap:12px}.tabs{gap:5px}.code{grid-column:span 2}.row .code{font-size:14px}.tools>.flex button{white-space:nowrap}.item button{white-space:normal;overflow-wrap:anywhere}}
+</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</head>
+<body><a href="../" id="helpers-home">← Offline Helpers</a><main>
+<header>
+<div class="logo"><svg viewBox="0 0 40 44" aria-hidden="true"><rect x="4" y="2" width="35" height="40" rx="6" fill="#113139"/><path d="M11 3v38" stroke="#99cfc7" stroke-width="1.5"/><path d="M2 12h6M2 22h6M2 32h6" stroke="#147358" stroke-width="4" stroke-linecap="round"/><path d="M17 22l6 6 10-13" stroke="#ffdf88" stroke-width="3.5" stroke-linejoin="round" fill="none"/></svg><div class="brand">ClassRelay<small>Enrollment tracker</small></div></div>
+<div class="flex"><button id="blank">Start blank</button><button id="sample" hidden>Load example</button><a class="cta" href="https://infantskull.gumroad.com/l/classrelay-enrollment-tracker?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer">Get Pro · $24</a></div></header>
+<div id="session" class="notice"></div>
+<div id="groups" class="tabs"></div>
+<div id="status" role="status"></div>
+<section class="ledger" aria-label="Class register">
+<div class="course"><div class="heading"><h1 id="title"></h1><div class="flex"><span id="when"></span><button id="edit">Edit class</button></div></div><div class="numbers" id="stats"></div></div>
+<div class="line tools">
+<div class="switch"><button id="all" aria-pressed="true">Class list</button><button id="tasks" aria-pressed="false">Due now <span id="n" class="count"></span></button></div>
+<div class="flex"><input type="search" id="filter" placeholder="Find code" aria-label="Find student code"><button class="primary" id="record">+ Record payment</button></div>
+</div>
+<div class="row cols"><div>Student code</div><div>Paid</div><div>Balance</div><div>Welcome</div><div>Access</div><div>7 days</div><div>24 hours</div></div>
+<div id="rows"></div>
+<div class="foot"><span id="foot"></span><span id="clock"></span></div>
+</section>
+<div class="notes"><p><b>Check off work you do elsewhere.</b> Select a student code to see installments. Click any task to mark it done or undo it. Nothing is sent or charged here.</p>
+<p>Welcome and access are due on the first payment. The 7-day window closes when the 24-hour window opens. Reminders expire at class start. All times are local to this device.</p></div>
+<div class="promo"><b>Need more classes?</b> ClassRelay Pro tracks up to 24 classes in a project. Import and export CSV, and save local files with your checkmarks.</div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="line"><h2 id="modalTitle"></h2><button class="quiet close" aria-label="Close" id="close">×</button></div><div id="body"></div><div class="err" role="alert" id="error"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const maxPeople=8,maxPayments=40;
+const stages=['Welcome','Access','7 days','24 hours'],hr=3600000;
+let state,idx=0,demo=true,dirty=false,onlyDue=false,lastDraw=0;
+function node(tag,text,cls){
+ const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;
+}
+function btn(text,fn,cls){const b=node('button',text,cls);b.type='button';b.onclick=fn;return b;}
+function check(ok,msg){if(!ok)throw new Error(msg)}
+function cents(s){
+ const t=String(s).trim();
+ check(/^\d{1,7}(?:\.\d{1,2})?$/.test(t),'Use a positive amount up to 9999999.99 with a decimal point and no currency symbol.');
+ const parts=t.split('.'),v=Number(parts[0])*100+Number((parts[1]||'').padEnd(2,'0'));
+ check(v>0,'Enter an amount above zero.');return v;
+}
+const fmt=v=>(v/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const raw=v=>(v/100).toFixed(2);
+function code(v){
+ check(typeof v==='string' && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,39}$/.test(v.trim()),'Use 1–40 letters A–Z, digits, dots, colons, dashes or underscores. Start with a letter or digit.');
+ return v.trim().toUpperCase();
+}
+function title(s){check(typeof s==='string'&&s.trim()&&s.length<=70&&!/[\u0000-\u001f\u007f]/.test(s),'Use a class title of 1–70 characters on one line.');return s.trim()}
+function local(d){const pad=v=>String(v).padStart(2,'0');return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
+function start(v){const d=new Date(v);check(typeof v==='string'&&v===local(d)&&d.getFullYear()>=2000&&d.getFullYear()<=2100,'Choose a valid local date and time between 2000 and 2100.');return v}
+function at(hours){const d=new Date(Date.now()+hours*hr);d.setMinutes(0,0,0);return local(d)}
+function cohort(id,name,when,fee){return {id,name,when,fee,students:[]}}
+const curr=()=>state.groups[idx],paid=s=>s.payments.reduce((p,i)=>p+i.amount,0);
+function totals(groups){
+ let people=0,received=0,balance=0,due=0;
+ for(const g of groups)for(const s of g.students){
+   const sum=paid(s);people++;received+=sum;balance+=g.fee-sum;due+=pending(g,s);
+ }
+ return {people,received,balance,due};
+}
+function ledger(project){
+ const groups=new Map(),refs=new Map();let total=0;
+ for(const g of project.groups){
+  const students=new Map();groups.set(g.id,{g,students});
+  for(const s of g.students){total++;students.set(s.code,{s,amount:paid(s)});for(const p of s.payments)refs.set(p.ref,[g.id,s.code,p.amount])}
+ }
+ return function(group,student,ref,amount){
+  const match=groups.get(group);check(match,'Unknown class code '+group+'. Create this class first.');
+  const {g,students}=match,previous=refs.get(ref);
+  if(previous){check(previous[0]===group&&previous[1]===student&&previous[2]===amount,'Reference '+ref+' already belongs to a different payment.');return false}
+  check(refs.size<maxPayments,'This project holds up to '+maxPayments+' payments.');
+  const item=students.get(student)||{s:{code:student,payments:[],done:[false,false,false,false]},amount:0};
+  check(item.amount+amount<=g.fee,'This exceeds the remaining balance of '+fmt(g.fee-item.amount)+' for '+student+'.');
+  if(!students.has(student)){
+   check(total<maxPeople,'This project holds up to '+maxPeople+' enrollments.');
+   students.set(student,item);g.students.push(item.s);total++;
+  }
+  item.amount+=amount;item.s.payments.push({ref,amount});refs.set(ref,[group,student,amount]);return true;
+ };
+}
+function example(){
+ const first=cohort('CLAY','Wheel throwing',at(4*24),24000);
+ const project={version:1,groups:[first]};
+
+ const add=ledger(project);
+ for(const [id,parts,flags] of [['FINCH',[6000,6000],[1,1,1,0]],['HERON',[24000],[1,1,0,0]],['LARK',[8000],[0,0,0,0]],['TERN',[10000,14000],[1,1,1,0]],['WREN',[12000],[1,0,0,0]]]){
+  parts.forEach((v,j)=>add('CLAY',id,id+'-'+(j+1),v));
+  first.students.at(-1).done=flags.map(Boolean);
+ }
+
+ return project;
+}
+function phase(g,s,i){
+ if(s.done[i])return 'done';
+ if(i<2)return 'now';
+ const delta=new Date(g.when).getTime()-lastDraw;
+ const lower=i===2?24*hr:0,upper=i===2?168*hr:24*hr;
+ return delta<=lower?'past':delta<=upper?'now':'later';
+}
+function pending(g,s){return stages.filter((_,i)=>phase(g,s,i)==='now').length}
+function stats(groups,el){
+ const t=totals(groups);el.replaceChildren();
+ for(const [label,value] of [[groups.length===1?'Enrolled':'Enrollments',t.people],['Paid',fmt(t.received)],['Balance',fmt(t.balance)]]){
+  const block=node('div');block.append(node('small',label),node('b',value));el.append(block);
+ }
+}
+function draw(){
+ lastDraw=Date.now();
+ const g=curr();
+ $('sample').hidden=demo;
+ const header=node('strong',demo?'Example data. ':dirty?'Unsaved changes. ':'Local session. ');
+ $('session').replaceChildren(header,document.createTextNode('One class, up to 8 students and 40 payments. Your changes disappear when you close or reload.'));
+ $('title').textContent=g.name;
+ const date=new Date(g.when).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
+ $('when').textContent=date+'  /  Fee '+fmt(g.fee);
+ stats([g],$('stats'));
+
+ $('all').setAttribute('aria-pressed',String(!onlyDue));$('tasks').setAttribute('aria-pressed',String(onlyDue));
+ $('n').textContent=totals([g]).due;
+ const query=$('filter').value.trim().toUpperCase();
+ const arr=g.students.filter(s=>(!onlyDue||pending(g,s))&&s.code.includes(query));
+ $('rows').replaceChildren();
+ for(const s of arr){
+  const row=node('div',undefined,'row');row.dataset.student=s.code;
+  const amount=paid(s),left=g.fee-amount;
+  const cell=node('div',undefined,'amt');cell.append(node('b',fmt(amount)),node('small',s.payments.length+(s.payments.length===1?' payment':' payments')));
+  const balance=node('div',undefined,'due'+(left===0?' paid':''));balance.append(node('small','Balance'),node('b',left===0?'Paid up':fmt(left)));
+  row.append(btn(s.code,()=>details(s),'code'),cell,balance);
+  stages.forEach((label,i)=>{
+   const p=phase(g,s,i),caption={done:'✓',now:'Due',past:'Expired',later:'Later'}[p];
+   const button=btn(caption,()=>{
+    s.done[i]=!s.done[i];changed(s.code+' · '+label+(s.done[i]?' marked done.':' reopened.'));
+    const target=[...$('rows').children].find(e=>e.dataset.student===s.code);
+    (target?target.children[i+3]:$('tasks')).focus({preventScroll:true});
+   },'check '+p);
+   button.prepend(node('span',label));
+   button.title=s.code+' · '+label+' · '+(p==='done'?'Done. Click to undo.':caption+'. Click to mark done.');
+   button.setAttribute('aria-label',button.title);button.setAttribute('aria-pressed',String(s.done[i]));row.append(button);
+  });
+  $('rows').append(row);
+ }
+ if(!arr.length)$('rows').append(node('p',!g.students.length?'Record a first payment to enroll a student.':query?'No matching codes. Clear your search to see this list.':'All caught up for this class.','empty'));
+ $('foot').textContent=arr.length+' of '+g.students.length+' enrollments shown. Due now counts individual tasks.';
+ $('clock').textContent='Checked at '+new Date(lastDraw).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+}
+function changed(msg){dirty=true;$('status').textContent=msg;draw()}
+function resetView(){onlyDue=false;$('filter').value='';$('status').textContent=''}
+function use(project,isDemo=false){state=project;idx=0;demo=isDemo;dirty=false;resetView();draw()}
+function openModal(label){
+ $('modalTitle').textContent=label;$('error').textContent='';$('body').replaceChildren();
+ if(!$('dialog').open)$('dialog').showModal();$('dialog').scrollTop=0;return $('body');
+}
+const closeModal=()=>$('dialog').close();
+$('close').onclick=closeModal;
+function issue(e){$('error').textContent=e.message;$('error').scrollIntoView({block:'nearest'})}
+function field(parent,id,label,value='',type='text'){
+ const l=node('label',label),i=node('input');i.id=id;i.type=type;i.value=value;i.autocomplete='off';i.required=true;l.append(i);parent.append(l);return i;
+}
+function form(label,submit,handler){
+ const host=openModal(label),f=node('form'),buttons=node('div',undefined,'buttons');
+ const action=node('button',submit,'primary');action.type='submit';buttons.append(action);host.append(f);
+ f.onsubmit=e=>{e.preventDefault();$('error').textContent='';try{handler()}catch(err){issue(err)}};
+ return [f,buttons];
+}
+function confirmReplace(){return !dirty||confirm('Replace your current project? Unsaved changes will be lost.')}
+function setup(mode){
+ const old=mode==='edit'?curr():null;
+ const [f,buttons]=form(old?'Edit class':mode==='blank'?'Start blank':'Add class',old?'Update class':'Create class',()=>{
+  const id='CLASS',g=cohort(id,title($('className').value),start($('classStart').value),cents($('fee').value));
+  if(old){
+   check(old.students.every(s=>paid(s)<=g.fee),'The fee cannot be less than payments already recorded.');
+   if(old.when!==g.when&&old.students.length&&!confirm('Keep existing checkmarks and recalculate reminder windows for this new start time?'))return;
+   Object.assign(old,g,{students:old.students});
+  }else if(mode==='blank'){
+   if(!confirmReplace())return;
+   use({version:1,groups:[g]});
+  }
+
+  closeModal();resetView();changed('Class details updated.');
+ });
+
+ const nm=field(f,'className','Class title',old?.name||'');nm.maxLength=70;
+ field(f,'classStart','Starts on this device’s local clock',old?.when||at(8*24),'datetime-local');
+ field(f,'fee','Fee per student',old?raw(old.fee):'').inputMode='decimal';
+ f.append(node('p','Use one currency throughout the project. Enter 150.00 for a fee of 150. Every student in the class has the same fee.'));
+
+ f.append(buttons);const first=$('classCode');(first&&!first.readOnly?first:nm).focus();
+}
+function record(student){
+ const g=curr();
+ const [f,buttons]=form('Record payment','Record payment',()=>{
+  const id=code($('student').value),ref=code($('ref').value),sum=cents($('amount').value);
+  check(ledger(state)(g.id,id,ref,sum),'Already recorded. This payment has not been added twice.');
+  closeModal();resetView();changed('Recorded '+fmt(sum)+' for '+id+'.');
+ });
+ f.append(node('p',g.name+' · Fee '+fmt(g.fee)+'. Repeat the same student code for every installment. Use a new reference for each payment.'));
+ const i=field(f,'student','Student code',student?.code||'');i.placeholder='e.g. FOX-3';i.readOnly=!!student;i.maxLength=40;
+ const hint=node('small');f.append(hint);
+ i.oninput=()=>{const match=g.students.find(s=>s.code===i.value.trim().toUpperCase());hint.textContent=match?'Already enrolled. Balance '+fmt(g.fee-paid(match))+' in this class.':i.value?'New enrollment in this class.':'Use anonymous codes only. No names or contact details.'};i.oninput();
+ const ref=field(f,'ref','Unique payment reference');ref.placeholder='e.g. TX-901';ref.maxLength=40;
+ const amount=field(f,'amount','Amount received');amount.inputMode='decimal';amount.placeholder='0.00';f.append(buttons);(student?ref:i).focus();
+}
+function details(s){
+ const g=curr(),body=openModal(s.code);
+ body.append(node('p',g.name+' · Paid '+fmt(paid(s))+' of '+fmt(g.fee)));
+ for(const p of s.payments){
+  const line=node('div',undefined,'item line'),info=node('div');
+  info.append(node('b',p.ref),node('small',fmt(p.amount)));
+  line.append(info,btn('Remove',()=>{
+   const last=s.payments.length===1;
+   if(!confirm(last?'Remove the last payment and delete this enrollment and all its checkmarks?':'Remove this payment from the enrollment?'))return;
+   s.payments.splice(s.payments.indexOf(p),1);
+   if(last)g.students.splice(g.students.indexOf(s),1);
+   changed('Payment removed.');if(last)closeModal();else details(s);
+  },'remove'));body.append(line);
+ }
+ if(paid(s)<g.fee)body.append(btn('Record installment',()=>record(s),'primary full'));
+ else body.append(node('p','Paid in full.'));
+}
+$('all').onclick=()=>{onlyDue=false;draw()};
+$('tasks').onclick=()=>{onlyDue=true;draw()};
+$('filter').oninput=draw;
+$('record').onclick=()=>record();
+$('edit').onclick=()=>setup('edit');
+$('blank').onclick=()=>setup('blank');
+$('sample').onclick=()=>{if(confirmReplace())use(example(),true)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true}});
+function refresh(){
+ if(document.hidden||$('dialog').open)return;
+ const active=document.activeElement,student=active?.closest('[data-student]')?.dataset.student;
+ const column=student?[...active.parentElement.children].indexOf(active):-1;
+ const tab=[...$('groups').children].indexOf(active);
+ draw();
+ if(student){
+  const row=[...$('rows').children].find(r=>r.dataset.student===student);
+  (row?.children[column]||$('tasks')).focus({preventScroll:true});
+ }else if(tab>=0)$('groups').children[tab]?.focus({preventScroll:true});
+}
+setInterval(refresh,30000);
+
+use(example(),true);
+</script>
+</body></html>

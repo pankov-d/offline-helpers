@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: 'self'; style-src 'unsafe-inline'; script-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#152f38">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<script defer src="./offline.js"></script>
 <meta name="referrer" content="no-referrer">
-<title>Offline Helpers | Six free tools for print, photography and events</title>
-<meta name="description" content="Match photo picks, check pattern repeats, create serial numbers, print price tags or place cards and plan a wedding. Six free browser tools that work offline.">
+<title>Offline Helpers | Nine free browser tools for data, PDFs, print and events</title>
+<meta name="description" content="Merge CSV files, turn images into PDFs, track class payments, check patterns and prepare print jobs. Nine free tools you can download and use offline.">
 <link rel="canonical" href="https://pankov-d.github.io/offline-helpers/">
 <meta property="og:title" content="Offline Helpers">
-<meta property="og:description" content="Six free, downloadable tools for photographers, designers, print shops and event planners. No login or file upload.">
+<meta property="og:description" content="Nine free tools for data, PDFs, classes, photography, events and print. Try the samples or work with your own files offline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pankov-d.github.io/offline-helpers/">
 <meta property="og:image" content="https://pankov-d.github.io/offline-helpers/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The six Offline Helpers for photography, craft markets, weddings, patterns and printing">
+<meta property="og:image:alt" content="The nine Offline Helpers for data, PDFs, classes, photography, events and print">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2314313a' rx='10'/%3E%3Cpath d='M10 12h12v17H10z' fill='%23fbc16b' transform='rotate(-18 16 21)'/%3E%3Cpath d='M17 9h14v19H17z' fill='%23a4e7d0' transform='rotate(12 24 19)'/%3E%3C/svg%3E">
 <style>
@@ -54,6 +58,12 @@ article p{font-size:16px;line-height:1.52;color:var(--muted);max-width:45ch;marg
 .details h2{margin:0 0 9px;font-size:24px}
 .details p{color:#345058;max-width:90ch;font-size:16px}
 .details p+p{margin-top:8px}
+.install{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:15px 0}
+.install button{border:0;border-radius:32px;background:#152f38;color:white;padding:13px 20px;font:600 15px/1.35 system-ui;cursor:pointer}
+.install button:hover{background:#166a64}
+.install button:focus-visible{outline:3px solid #266aba;outline-offset:4px}
+.install button:disabled{background:#476568}
+.install [role=status]{font-size:15px;color:#24534a;max-width:45ch}
 footer{padding:0 0 35px;gap:16px;color:var(--muted);font-size:14px;flex-wrap:wrap}
 footer a{color:var(--ink);font-weight:600}
 #pro{margin:clamp(42px,6vw,80px) 0 0;scroll-margin-top:24px}
@@ -116,6 +126,35 @@ footer{display:block}footer a{display:block;margin-top:8px}
 <p>Try a sample, then use your own details. Each tool runs in your browser and keeps your work on your device.</p>
 </section>
 <section class="collection" aria-label="Choose a free tool">
+<!-- office tools -->
+<article>
+<svg viewBox="0 0 360 224" class="art" aria-hidden="true"><rect width="360" height="224" fill="#b8e3cc"/><g class="lift"><g transform="translate(88 16) scale(.4)"><g transform="translate(2 14) rotate(-6 103.5 88)"><rect x="5" y="8" width="207" height="178" rx="15" fill="#103e39"/><rect x="0" y="0" width="207" height="178" rx="15" fill="white"/><rect x="0" y="0" width="207" height="48" rx="15" fill="#b8e3ff"/><rect x="0" y="28" width="207" height="20" rx="0" fill="#b8e3ff"/><text x="22" y="33" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="690" font-size="23" fill="#10443a" letter-spacing="0">JAN.csv</text><rect x="20" y="68" width="42" height="12" rx="6" fill="#b8e3ff"/><rect x="83" y="68" width="86.11" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="107" width="42" height="12" rx="6" fill="#b8e3ff"/><rect x="83" y="107" width="102.46" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="146" width="42" height="12" rx="6" fill="#b8e3ff"/><rect x="83" y="146" width="59.95" height="12" rx="6" fill="#99c5bb"/></g><g transform="translate(246 14) rotate(5 103.5 88)"><rect x="5" y="8" width="207" height="178" rx="15" fill="#103e39"/><rect x="0" y="0" width="207" height="178" rx="15" fill="white"/><rect x="0" y="0" width="207" height="48" rx="15" fill="#ffc6a0"/><rect x="0" y="28" width="207" height="20" rx="0" fill="#ffc6a0"/><text x="22" y="33" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="690" font-size="23" fill="#10443a" letter-spacing="0">FEB.csv</text><rect x="20" y="68" width="42" height="12" rx="6" fill="#ffc6a0"/><rect x="83" y="68" width="102.46" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="107" width="42" height="12" rx="6" fill="#ffc6a0"/><rect x="83" y="107" width="59.95" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="146" width="42" height="12" rx="6" fill="#ffc6a0"/><rect x="83" y="146" width="86.11" height="12" rx="6" fill="#99c5bb"/></g><path d="M109 214v16q0 15 15 15h206q15 0 15-15v-16M227 247v30m-15-14 15 15 15-15" stroke="#edff94" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round" /><g transform="translate(32 299) rotate(0 191.5 88)"><rect x="5" y="8" width="383" height="178" rx="15" fill="#103e39"/><rect x="0" y="0" width="383" height="178" rx="15" fill="white"/><rect x="0" y="0" width="383" height="48" rx="15" fill="#ddf978"/><rect x="0" y="28" width="383" height="20" rx="0" fill="#ddf978"/><text x="22" y="33" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="690" font-size="23" fill="#10443a" letter-spacing="0">Combined.csv</text><rect x="20" y="68" width="42" height="12" rx="6" fill="#ddf978"/><rect x="83" y="68" width="267.9" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="107" width="42" height="12" rx="6" fill="#ddf978"/><rect x="83" y="107" width="156.75" height="12" rx="6" fill="#99c5bb"/><rect x="20" y="146" width="42" height="12" rx="6" fill="#ddf978"/><rect x="83" y="146" width="225.15" height="12" rx="6" fill="#99c5bb"/></g><circle cx="383" cy="426" r="55" fill="#1c775c"/><path d="M360 426l16 16 31-35" stroke="#efffa6" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g></g></svg>
+<h2>SheetStitch</h2>
+<p>Combine two CSV or TSV files by column name. Keep the original filename and line number on each row.</p>
+<div class="links">
+<a class="go" href="./merge/" aria-label="Open SheetStitch">Open tool <svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="save" href="./merge/index.html" download="SheetStitch.html" aria-label="Save SheetStitch as HTML"><svg width="18" height="18" aria-hidden="true"><use href="#down"/></svg>Save HTML</a>
+</div>
+</article>
+<article>
+<svg viewBox="0 0 360 224" class="art" aria-hidden="true"><rect width="360" height="224" fill="#ffcbb5"/><g class="lift"><g transform="translate(88 16) scale(.4)"><g transform="translate(33 37) rotate(-13 166 188)"><rect x="8" y="10" width="320" height="393" rx="9" fill="#cf7055"/><rect x="0" y="0" width="320" height="393" rx="9" fill="#fffdf9"/><rect x="21" y="21" width="278" height="339" rx="0" fill="#85bdc6"/><circle cx="205" cy="112" r="54" fill="#ffe2d4"/><path d="M21 258 115 148 206 244 299 173V360H21Z" fill="#1f6271"/><path d="M21 236Q85 207 165 260T299 285V360H21Z" fill="#1c364f"/><path d="M100 149l15-17 13 14m-45-33 10-10 11 8" stroke="#fffcdf" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(102 35) rotate(12 166 188)"><rect x="8" y="10" width="320" height="393" rx="9" fill="#cf7055"/><rect x="0" y="0" width="320" height="393" rx="9" fill="#fffdf9"/><rect x="21" y="21" width="278" height="339" rx="0" fill="#ffc079"/><circle cx="205" cy="112" r="54" fill="#fff1ac"/><path d="M21 258 115 148 206 244 299 173V360H21Z" fill="#fa713f"/><path d="M21 236Q85 207 165 260T299 285V360H21Z" fill="#8a3853"/><path d="M100 149l15-17 13 14m-45-33 10-10 11 8" stroke="#fffcdf" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(296 376) rotate(-5)"><rect x="0" y="0" width="167" height="81" rx="17" fill="#b5202d"/><text x="34" y="54" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="780" font-size="41" fill="white" letter-spacing="1">PDF</text></g></g></g></svg>
+<h2>PageBatch</h2>
+<p>Arrange up to four JPEG, PNG or WebP images and save them as a single A4 PDF. Your images stay on your device.</p>
+<div class="links">
+<a class="go" href="./pages/" aria-label="Open PageBatch">Open tool <svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="save" href="./pages/index.html" download="PageBatch.html" aria-label="Save PageBatch as HTML"><svg width="18" height="18" aria-hidden="true"><use href="#down"/></svg>Save HTML</a>
+</div>
+</article>
+<article>
+<svg viewBox="0 0 360 224" class="art" aria-hidden="true"><rect width="360" height="224" fill="#cfc8f5"/><g class="lift"><g transform="translate(88 16) scale(.4)"><g transform="rotate(-6 232 243)"><rect x="36" y="47" width="401" height="419" rx="20" fill="#8781cf"/><rect x="26" y="35" width="401" height="419" rx="20" fill="#fffaf1"/><rect x="26" y="35" width="401" height="91" rx="20" fill="#ffc879"/><rect x="26" y="96" width="401" height="31" rx="0" fill="#ffc879"/><text x="62" y="95" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="700" font-size="34" fill="#221b47" letter-spacing="-0.8">Class roster</text><rect x="83" y="10" width="18" height="53" rx="9" fill="#aa9bec"/><rect x="366" y="10" width="18" height="53" rx="9" fill="#aa9bec"/><g transform="translate(52 155)"><circle cx="23" cy="22" r="22" fill="#ffe0a0"/><text x="65" y="32" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="640" font-size="28" fill="#221b47" letter-spacing="0">A01</text><rect x="169" y="0" width="159" height="44" rx="25" fill="#c5f0d7"/><text x="228" y="30" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="660" font-size="23" fill="#195538" letter-spacing="0">Paid</text><path d="M191 23l7 7 14 -16" stroke="#195538" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(52 226)"><circle cx="23" cy="22" r="22" fill="#a0e3c7"/><text x="65" y="32" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="640" font-size="28" fill="#221b47" letter-spacing="0">A02</text><rect x="169" y="0" width="159" height="44" rx="25" fill="#ffe6c4"/><text x="202" y="30" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="660" font-size="23" fill="#7b3309" letter-spacing="0">Balance</text></g><g transform="translate(52 297)"><circle cx="23" cy="22" r="22" fill="#c5bfff"/><text x="65" y="32" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="640" font-size="28" fill="#221b47" letter-spacing="0">A03</text><rect x="169" y="0" width="159" height="44" rx="25" fill="#c5f0d7"/><text x="228" y="30" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="660" font-size="23" fill="#195538" letter-spacing="0">Paid</text><path d="M191 23l7 7 14 -16" stroke="#195538" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(52 368)"><circle cx="23" cy="22" r="22" fill="#ffb49a"/><text x="65" y="32" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="640" font-size="28" fill="#221b47" letter-spacing="0">A04</text><rect x="169" y="0" width="159" height="44" rx="25" fill="#c5f0d7"/><text x="228" y="30" font-family="Avenir Next, Helvetica Neue, Arial" font-weight="660" font-size="23" fill="#195538" letter-spacing="0">Paid</text><path d="M191 23l7 7 14 -16" stroke="#195538" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g></g></g></g></svg>
+<h2>ClassRelay</h2>
+<p>Track installments for up to eight students in a class. Use student codes and a checklist to see who needs a reminder.</p>
+<div class="links">
+<a class="go" href="./classes/" aria-label="Open ClassRelay">Open tool <svg width="20" height="20" aria-hidden="true"><use href="#arrow"/></svg></a>
+<a class="save" href="./classes/index.html" download="ClassRelay.html" aria-label="Save ClassRelay as HTML"><svg width="18" height="18" aria-hidden="true"><use href="#down"/></svg>Save HTML</a>
+</div>
+</article>
+<!-- end office tools -->
 <article>
 <svg viewBox="0 0 360 224" class="art" aria-hidden="true">
 <path fill="#c6e7dc" d="M0 0h360v224H0z"/>
@@ -228,6 +267,11 @@ footer{display:block}footer a{display:block;margin-top:8px}
 <h2 id="pro-heading">Have a larger job?</h2>
 <p>Try any tool above for free. Each Pro edition is a separate, one-time purchase on Gumroad. Download it once and use it offline for future projects.</p>
 <ul>
+<!-- office tools -->
+<li><strong>SheetStitch</strong><span>Merge up to 40 files, align headers and download a report of repeated rows and conflicting records.</span><a href="https://infantskull.gumroad.com/l/sheetstitch-csv-merger?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View SheetStitch Pro for $19 on Gumroad">View Pro · $19 ↗</a></li>
+<li><strong>PageBatch</strong><span>Arrange and rotate up to 80 images. Choose A4, US Letter or pages sized to your images.</span><a href="https://infantskull.gumroad.com/l/pagebatch-images-to-pdf?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View PageBatch Pro for $15 on Gumroad">View Pro · $15 ↗</a></li>
+<li><strong>ClassRelay</strong><span>Track up to 24 classes, import payments from CSV and save your project to open again later.</span><a href="https://infantskull.gumroad.com/l/classrelay-enrollment-tracker?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View ClassRelay Pro for $24 on Gumroad">View Pro · $24 ↗</a></li>
+<!-- end office tools -->
 <li><strong>PickLedger</strong><span>Compare up to 12 clients’ lists, find shared picks and export the original file paths.</span><a href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View PickLedger Pro for $19 on Gumroad">View Pro · $19 ↗</a></li>
 <li><strong>Shared Booth Tags</strong><span>Print up to 1,200 tags and enter sold stub codes to total sales by maker.</span><a href="https://infantskull.gumroad.com/l/shared-booth-tags?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View Shared Booth Tags Pro for $15 on Gumroad">View Pro · $15 ↗</a></li>
 <li><strong>Wedding Run Sheet</strong><span>Give the DJ just the cues they need. Edit events and print a schedule for each vendor.</span><a href="https://infantskull.gumroad.com/l/wedding-run-sheet?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer" aria-label="View Wedding Run Sheet Pro for $15 on Gumroad">View Pro · $15 ↗</a></li>
@@ -240,7 +284,10 @@ footer{display:block}footer a{display:block;margin-top:8px}
 <svg aria-hidden="true" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#245459" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
 <rect x="4" y="8" width="52" height="40" rx="5"/><path d="M5 18h50M12 13h1m5 0h1m11 11v16m-6-6 6 6 6-6M15 54h30"/>
 </svg>
-<div><h2>Keep a copy on your computer</h2>
+<div><h2>Take the tools offline</h2>
+<p>Save all nine free tools in this browser. You can reopen this page without a connection. Only the tools are saved, so download or print your results before you leave. Clearing site data removes the offline copy.</p>
+<div class="install"><button id="keep" type="button" hidden>Save all nine offline</button><button id="install" type="button" hidden>Install app</button><span id="status" role="status"></span></div>
+<p>For an app icon, use Install app when available or Add to Home Screen in your browser’s share menu.</p>
 <p>Choose <strong>Save HTML</strong> under the tool you need. Open that file in a desktop browser, even without Wi-Fi. Each download contains the tool and sample data. Your edits last until you reload or close the tab.</p>
 <p>The tools include optional links to extended editions. Those links need an internet connection. If you follow one, Gumroad can count the visit from Offline Helpers. The link contains no project data.</p></div>
 </section>

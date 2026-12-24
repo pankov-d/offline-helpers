@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Offline Helpers",
+  "short_name": "Helpers",
+  "description": "Nine local tools for CSV files, PDFs, classes, photos, events and print.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fcfdfb",
+  "theme_color": "#152f38",
+  "icons": [
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

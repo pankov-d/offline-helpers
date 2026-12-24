@@ -1,9 +1,12 @@
 # [Offline Helpers](https://pankov-d.github.io/offline-helpers/)
 
-Six free, single-file browser tools. Try the sample in each one, or open a saved copy on your computer without an internet connection. No sign-in or installation is required.
+Nine free, single-file browser tools. Try the sample in each one, or open a saved copy on your computer without an internet connection. No sign-in or installation is required.
 
 | Tool | What you can do |
 | --- | --- |
+| [SheetStitch](https://pankov-d.github.io/offline-helpers/merge/) | Combine two CSV or TSV files by column name. Keep the original filename and line number on each row. |
+| [PageBatch](https://pankov-d.github.io/offline-helpers/pages/) | Arrange up to four JPEG, PNG or WebP images and save them as a single A4 PDF. Your images stay on your device. |
+| [ClassRelay](https://pankov-d.github.io/offline-helpers/classes/) | Track installments for up to eight students in a class. Use student codes and a checklist to see who needs a reminder. |
 | [PickLedger](https://pankov-d.github.io/offline-helpers/picks/) | Match one list of photo selections against the filenames in a shoot folder. Find missing frames and duplicate names across cameras. Original photos stay untouched. |
 | [Shared Booth Tags](https://pankov-d.github.io/offline-helpers/booth/) | Enter maker IDs, prices and quantities. Print up to 12 price tags with detachable stubs on A4 or US Letter paper. |
 | [Wedding Run Sheet](https://pankov-d.github.io/offline-helpers/wedding/) | Set a ceremony time and adjust event durations. Print the day’s timeline or save it as a PDF using your browser. |
@@ -20,3 +23,9 @@ Six free, single-file browser tools. Try the sample in each one, or open a saved
 The downloads include the sample data. For larger jobs, [compare the optional Pro editions](https://pankov-d.github.io/offline-helpers/#pro). Each is a separate one-time purchase. Visiting the store requires internet access.
 
 Also available separately, [Handoff Sheet for n8n](https://pankov-d.github.io/handoff-sheet/) turns a workflow export into a printable setup guide.
+
+## Keep the collection offline
+
+On the collection page, choose **Save all nine offline** and wait for confirmation. Bookmark the page or use your browser’s install option. When you reopen the collection in the same browser, you can launch any of the nine tools without a connection. Some browsers and private windows restrict offline storage. Save individual HTML copies as a backup.
+
+The optional offline cache contains the catalog, free tools and app assets. It does not store your inputs or results. Browser storage can be cleared or evicted. Export your work before leaving a tool.

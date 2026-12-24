@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Merge CSV and TSV files by column name in your browser. Keep source filenames and line numbers. No upload or account required.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LZ1okfDbipWDPXAUpH7zyLVZeTO1MrXEPHKwVMyWvDw='; style-src 'sha256-0Dvda2j6XAHerZWrQmOOof1JzPGj7dFrRoAh1pau1vs=' 'sha256-oORaQTgMohC3rOaeb7EDGqBrJAYDzIrWmvhTqSIM3pI='; img-src data:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>Merge CSV Files by Column Name Offline | SheetStitch</title>
+<link rel="canonical" href="https://pankov-d.github.io/offline-helpers/merge/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pankov-d.github.io/offline-helpers/merge/">
+<meta property="og:title" content="Merge CSV Files by Column Name Offline | SheetStitch">
+<meta property="og:description" content="Merge CSV and TSV files by column name in your browser. Keep source filenames and line numbers. No upload or account required.">
+<style>
+:root{--ink:#132b3b;--green:#006451;--mint:#52edc5;--paper:#eef3f6;--muted:#506472;--hair:#d1dee4;--peach:#ffad7e;--soft:#dcf7ed}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit;min-width:0;border:1px solid #aebfc8;border-radius:7px;background:white;padding:9px 13px}
+button,a{font-weight:650;cursor:pointer}
+a{color:var(--green);text-underline-offset:3px}
+button:hover:enabled,select:hover{border-color:var(--green);background:#effbf7}
+button:disabled,select:disabled{opacity:.54;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #ef7c2d;outline-offset:2px}
+button svg{vertical-align:-4px;margin-right:6px}
+main{width:min(1210px,94%);margin:0 auto 32px}
+header,.brand,.controls,.head,.inline,.foot,.filetop{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.head,.foot,.filetop{justify-content:space-between}
+header{margin:21px 0}
+.brand{font-size:24px;letter-spacing:-.95px;font-weight:780;line-height:1;gap:9px}
+.brand small{font-weight:600;letter-spacing:0;font-size:13px;border-left:1px solid #a9beca;padding:3px 0 3px 10px;color:var(--muted)}
+.offline{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px}
+.lead{position:relative;isolation:isolate;border-radius:17px;background:var(--ink);color:white;overflow:hidden;padding:32px 36px}
+.lead.drag{box-shadow:inset 0 0 0 4px var(--mint)}
+.weave{position:absolute;height:100%;width:43%;right:0;top:0;z-index:-1}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.1vw,54px);line-height:1.04;letter-spacing:-.047em}
+.lead p{margin:11px 0 20px;color:#d4e5ee;max-width:57%;font-size:16px}
+.controls{gap:10px}
+button.primary{color:white;background:var(--green);border-color:var(--green)}
+button.primary:hover:enabled{color:white;background:#074535}
+#choose{background:var(--mint);border:1px solid var(--mint);color:var(--ink)}
+#choose:hover:enabled{background:#a6f9e3}
+#sample{background:transparent;color:white;border-color:#7893a1}
+#sample:hover:enabled{background:#27485a;border-color:white}
+#message{font-size:14px;min-height:44px;padding:12px 3px;overflow-wrap:anywhere;color:var(--muted)}
+#message.error,.warn{color:#8f3422;background:#fff2e6;border-radius:7px;padding:10px 12px}
+#message.error{margin:9px 0}
+.work{display:grid;grid-template-columns: minmax(255px,26%) minmax(0,1fr);gap:18px;align-items:start}
+.panel{background:white;border-radius:13px;border:1px solid var(--hair);min-width:0;overflow:hidden}
+.head{padding:18px 20px}
+h2{font-size:21px;letter-spacing:-.7px;line-height:1.2}
+h3{font-size:17px;letter-spacing:-.3px}
+.small,small{font-size:13px;color:var(--muted)}
+.sub{font-size:14px;color:var(--muted)}
+.text{padding:4px 2px;background:transparent;border:0;color:var(--green);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#sources{max-height:465px;overflow:auto}
+.file{padding:16px 19px;border-top:1px solid var(--hair)}
+.filetop{gap:8px;display:grid;grid-template-columns:24px minmax(0,1fr) auto}
+.filetop b{overflow-wrap:anywhere;line-height:1.25}
+.badge{display:inline-grid;place-items:center;background:var(--soft);border-radius:5px;width:24px;height:24px;font-weight:700;font-size:13px;color:var(--green)}
+.file:nth-child(3n+2) .badge{color:#703217;background:#ffe1ce}
+.file:nth-child(3n) .badge{background:#e8e4fa;color:#4f448a}
+.remove{border:0;font-size:21px;line-height:1;padding:2px 6px;color:var(--muted)}
+.meta{margin:6px 0 9px}
+.file label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.file select{padding:5px 6px;font-size:13px;flex:1}
+.file .warn{margin:7px 0;overflow-wrap:anywhere}
+.limits{background:#f7fafb;border-top:1px solid var(--hair);padding:16px 20px}
+#stats{margin-top:5px}
+.scroll{overflow:auto;max-height:424px;border-block:1px solid var(--hair);overscroll-behavior-x:contain}
+table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums;font-size:14px;text-align:left}
+th,td{padding:12px 15px;vertical-align:top;border-right:1px solid #e1eaef;box-shadow:inset 0 -1px 0 #e1eaef;white-space:pre-wrap;overflow-wrap:anywhere;min-width:80px;max-width:245px}
+th{background:#e5edf1;font-size:13px;position:sticky;top:0;z-index:1;white-space:nowrap;max-width:none}
+td{min-width:100px}
+tr:nth-child(even) td{background:#f7fafb}
+tr:hover td{background:#f0fbf7}
+th.source{background:#d6f0e9;color:#115845}
+td.source{color:#22614f}
+td.none{color:#6e8793}
+.foot{padding:13px 20px;gap:8px}
+.pager{display:flex;gap:6px}
+.pager button{padding:5px 11px;font-size:14px}
+.hint{border-top:1px solid var(--hair);padding:15px 20px}
+.hint b{color:var(--green)}
+.empty{padding:28px 20px;color:var(--muted);border-top:1px solid var(--hair)}
+details{padding:13px 4px;font-size:14px;color:var(--muted)}
+summary{color:var(--ink);font-weight:600;cursor:pointer}
+details p{max-width:85ch;margin-top:8px}
+
+.promo{margin-top:18px;background:var(--soft);border-left:5px solid var(--green);padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.promo a{white-space:nowrap}
+
+
+@media(max-width:940px){
+.lead{padding:26px}
+.weave{width:34%}
+.lead p{max-width:68%}
+.work{grid-template-columns:235px minmax(0,1fr);gap:12px}
+.head,.file,.hint,.limits,.foot{padding-inline:14px}
+}
+@media(max-width:740px){
+main{width:94%}
+header{margin:15px 0}
+.lead{padding:22px}
+.weave{width:29%;opacity:.85}
+.lead h1{max-width:73%}
+.work{display:block}
+#sources{max-height:275px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr))}
+.file{border-right:1px solid var(--hair)}
+.panel+.panel{margin-top:14px}
+.limits{padding-block:10px}
+.foot{gap:6px}
+}
+@media(max-width:540px){
+header{gap:10px}
+.brand{font-size:21px}
+.offline{font-size:12px}
+.weave{display:none}
+.lead h1,.lead p{max-width:none}
+.lead p{font-size:14px;margin:12px 0 17px}
+.lead{padding:20px 16px}
+.controls{gap:6px}
+button{padding:9px 10px}
+.controls button{font-size:14px}
+#viewbar{padding:0 12px;gap:13px}
+.toolbar{padding:12px}
+.promo{gap:8px;padding:12px}
+#message{font-size:13px}
+th,td{padding:10px 12px}
+h2{font-size:19px}
+}
+</style>
+<style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</head>
+<body><a href="../" id="helpers-home">← Offline Helpers</a>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#132b3b"/><path d="M5 10H12C19 10 17 26 24 26H31" stroke="#52edc5" fill="none" stroke-width="5"/><path d="M5 26H12C19 26 17 10 24 10H31" stroke="#ffad7e" fill="none" stroke-width="5"/></svg> SheetStitch <small>Free</small></div>
+<div class="offline"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="12" height="9" rx="2"/><path d="M5.5 7V5a3.5 3.5 0 0 1 7 0v2M9 10v3"/></svg>Files stay on this device</div>
+</header>
+<section class="lead">
+<svg class="weave" viewBox="0 0 460 219" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" fill="none">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.2" fill="#355161"/></pattern></defs>
+<path fill="url(#grid)" d="M0 0h460v219H0z"/>
+<g stroke-width="19">
+<path stroke="#52edc5" d="M75 26h70c82 0 66 138 156 138h159M43 57h96c49 0 51 138 154 138h167"/>
+<path stroke="#ffad7e" d="M43 168h84c78 0 78-136 171-136h162M76 199h54c100 0 81-136 173-136h157"/>
+<path stroke="#52edc5" d="M190 54C210 81 221 123 248 145"/>
+<path stroke="#d5e7ee" d="M313 99h147M344 130h116"/>
+</g>
+<path stroke="#132b3b" stroke-width="5" d="M97 13v59m33-59v59M97 152v61m33-61v61M379 15v191m45-191v191"/>
+</svg>
+<h1>Merge CSV &amp; TSV files</h1>
+<p>Drop files here to stack rows by column name. Keep the source file and line number for every record.</p>
+<div class="controls"><button id="choose"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 9h14M9 2v14"/></svg><span>Choose files</span></button><button id="sample">Load example</button></div>
+<input type="file" id="files" accept=".csv,.tsv,.txt" multiple hidden>
+</section>
+<p role="status" aria-live="polite" id="message"></p>
+<div id="space" class="work">
+<aside class="panel">
+<div class="head"><h2>Sources <span id="count"></span></h2><button class="text" id="clear">Clear all</button></div>
+<div id="sources"></div>
+<div class="limits small">Up to 2 files, 3,000 rows, 1 MiB total.<br>UTF-8 files with a header row. Comma, semicolon or tab.</div>
+</aside>
+<section class="panel">
+<div class="head"><div><h2>Merged table</h2><p id="stats" class="sub"></p></div><button id="save" class="primary" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.7" fill="none"><path d="M9 2v10m-4-4 4 4 4-4M2 12v4h14v-4"/></svg>Download CSV</button></div>
+
+<div id="preview">
+<div id="table"></div>
+<div id="pages" class="foot"><span class="sub" id="range"></span><div class="pager"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</div>
+<div class="hint small"><b id="guard"></b> Formula-like values, including negative numbers, get a leading apostrophe in the CSV. Import columns as text to keep leading zeros.</div>
+</section>
+</div>
+
+<div class="promo"><div><h3>Working with more than two files?</h3><p class="sub">Pro merges up to 40 files, maps different headers and reports duplicate rows and key conflicts.</p></div><a href="https://infantskull.gumroad.com/l/sheetstitch-csv-merger?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Get SheetStitch Pro for $19</a></div>
+
+<details><summary>How merging and export work</summary>
+<p>Columns match by name, ignoring outer spaces and letter case. New columns appear in the order they first occur. Missing fields are blank. A dash in the preview marks an absent column. Rows stay in file order.</p>
+<p>The last three columns identify the source number, filename and starting physical line, counting from 1. Headers and blank lines count. The numbers distinguish files even when their names match. Check these columns before sharing.</p>
+<p>Blank physical lines are skipped. A record with the wrong number of fields blocks export. Change the separator for that file or correct the source and reload it. Changing a separator resets its header names.</p>
+<p>Output uses comma-separated UTF-8 with a BOM. The preview shows original values, shortened after 160 characters. Downloads include full values with formula protection. Always review untrusted files before opening them in a spreadsheet.</p>
+<p>Up to 64 columns and 150,000 data cells. No files are saved in the app. Clear all or close the tab to end the session.</p>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+function make(tag,text,cls){
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ if(cls)node.className=cls;
+ return node;
+}
+function option(parent,text,value){
+ const el=make('option',text);
+ el.value=value;
+ parent.append(el);
+}
+const MAX={files:2,one:1,mb:1,rows:3000,cols:64,cells:150000}, MIB=1048576, trace=['_source_id','_source_file','_source_line'];
+const separators={'auto':'Auto',',':'Comma',';':'Semicolon','\t':'Tab'};
+let sources=[],example=false,busy=false,page=0,result=null;
+const pageSize=25;
+function say(msg,error=false){$('message').textContent=msg;$('message').className=error?'error':''}
+function clean(s){return s.trim()}
+function keyOf(s){return clean(s).toLowerCase()}
+function fail(s){throw new Error(s)}
+function fmt(n){return n.toLocaleString('en-US')}
+function plural(n,s){return fmt(n)+' '+s+(n===1?'':'s')}
+function detect(text,name){
+ const score=new Map([[',',0],['\t',0],[';',0]]);
+ let quoted=false;
+ for(let i=0;i<text.length;i++){
+  const c=text[i];
+  if(c==='"'){if(quoted&&text[i+1]==='"')i++;else quoted=!quoted}
+  else if(!quoted){
+   if(c==='\r'||c==='\n'){if(i===0||text[i-1]==='\r'||text[i-1]==='\n')continue;break}
+   if(score.has(c))score.set(c,score.get(c)+1);
+  }
+ }
+ const best=Math.max(...score.values());
+ if(name.toLowerCase().endsWith('.tsv')&&score.get('\t')===best)return '\t';
+ return Array.from(score.keys()).find(c=>score.get(c)===best);
+}
+function parse(text,sep,budget){
+ if(text.includes('\0'))fail('Binary or UTF-16 data. Save as UTF-8 first.');
+ let line=1,start=1,pos=0,quoted=false,closed=false,field='',row=[],head=null,rows=[],used=0;
+ function add(){
+  if(field.length>65536)fail('A field on line '+start+' exceeds 65,536 characters.');
+  if(row.length>=MAX.cols)fail('Too many fields on line '+start+'. Limit '+MAX.cols+'.');
+  row.push(field);field='';closed=false;
+ }
+ function finish(){
+  add();
+  if(!head){
+   if(row.some(v=>v.length>120||/[\r\n]/.test(v)))fail('Use single-line headers up to 120 characters.');
+   head=row;
+  }else{
+   if(row.length!==head.length)fail('Line '+start+' has '+row.length+' fields. Expected '+head.length+'. Check the separator and quotes.');
+   used+=row.length;
+   if(rows.length>=budget.rows||used>budget.cells)fail('Combined row or field limit reached. Try a smaller batch.');
+   rows.push({line:start,values:row});
+  }
+  row=[];
+ }
+ for(let i=0;i<text.length;i++){
+  const c=text[i],nl=c==='\r'||c==='\n',size=c==='\r'&&text[i+1]==='\n'?2:1;
+  if(quoted){
+   if(c==='"'){
+    if(text[i+1]==='"'){field+='"';i++}
+    else {quoted=false;closed=true}
+   }else if(nl){line++;field+=text.slice(i,i+size);i+=size-1}
+   else field+=c;
+  }else if(nl){
+   if(i!==pos)finish();
+   i+=size-1;pos=i+1;line++;start=line;
+  }else if(c===sep)add();
+  else if(closed)fail('Unexpected text after a closing quote on line '+line+'. Check the separator.');
+  else if(c==='"'){
+   if(field!=='')fail('Unexpected quote on line '+line+'.');
+   quoted=true;
+  }else field+=c;
+  if(field.length>65536)fail('A field on line '+start+' exceeds 65,536 characters.');
+ }
+ if(quoted)fail('Unclosed quote starting in record on line '+start+'.');
+ if(pos<text.length)finish();
+ if(!head)fail('No header row. Choose a table with column names.');
+ budget.rows-=rows.length;budget.cells-=used;
+ return {head,rows};
+}
+function parseAll(){
+ let budget={rows:MAX.rows,cells:MAX.cells};
+ for(const s of sources){
+  s.error=s.readError;s.head=[];s.rows=[];
+  if(s.error)continue;
+  try{
+   s.sep=s.mode==='auto'?detect(s.text,s.name):s.mode;
+   Object.assign(s,parse(s.text,s.sep,budget));
+   if(!s.names||s.names.length!==s.head.length)s.names=s.head.map(clean);
+  }catch(e){s.error=e.message}
+ }
+}
+function risk(s){return /^[\s\p{Cc}\p{Cf}]*[=+\-@＝＋－＠]|^[\s\p{Cc}\p{Cf}]*[\t\n\r]/u.test(s)}
+function safe(s){s=String(s);return risk(s)?"'"+s:s}
+function csvLine(fields){return fields.map(s=>'"'+safe(s).replace(/"/g,'""')+'"').join(',')+'\r\n'}
+function saveFile(filename,lines){
+ const blob=new Blob(['\uFEFF',...lines],{type:'text/csv;charset=utf-8'});
+ const link=make('a');
+ const url=URL.createObjectURL(blob);
+ link.href=url;link.download=filename;document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+function prepare(){
+ const columns=[],lookup=new Map(),outputNames=new Map();
+ let problem='',count=0;
+ for(const s of sources){
+  s.errors=new Map();s.indices=[];
+  if(s.error){problem='Fix or remove the highlighted files to continue.';continue}
+  count+=s.rows.length;
+  const seen=new Map();
+  s.names.forEach((v,i)=>{
+   const name=clean(v),key=keyOf(v),exported=keyOf(safe(name));
+   let warning='';
+   if(!name)warning='Give this column a name.';
+   else if(trace.includes(key))warning='Reserved for source details.';
+   else if(seen.has(key)){warning='Repeated name in this file.';s.errors.set(seen.get(key),warning)}
+   else if(outputNames.has(exported)&&outputNames.get(exported)!==key)warning='Name would collide after formula protection.';
+   if(warning){s.errors.set(i,warning);return}
+   seen.set(key,i);outputNames.set(exported,key);
+   if(!lookup.has(key)){lookup.set(key,columns.length);columns.push(name)}
+   s.indices.push(lookup.get(key));
+  });
+  if(s.errors.size&&!problem)problem='Check the highlighted headers. Rename them in the source files.';
+ }
+ if(!sources.length)return {problem:'Choose at least one file to begin.'};
+ if(problem)return {problem};
+ if(!count)return {problem:'Only headers found. Add a table with data rows.'};
+ if(columns.length>MAX.cols||columns.length*count>MAX.cells)return {problem:'Merged table too wide. Try a smaller batch. Limit '+MAX.cols+' columns and '+fmt(MAX.cells)+' data cells.'};
+ const rows=[];
+ let guarded=columns.filter(risk).length;
+ for(const [si,s] of sources.entries()){
+  const riskyFile=risk(s.name);s.protected=0;
+  for(const entry of s.rows){
+   const fields=new Array(columns.length).fill(null);
+   entry.values.forEach((v,j)=>{fields[s.indices[j]]=v;if(risk(v))s.protected++});
+   if(riskyFile)s.protected++;
+   rows.push({fields,si,line:entry.line});
+  }
+  guarded+=s.protected;
+ }
+ return {columns,rows,guarded,lookup};
+}
+function dataCells(row){return row.fields.map(v=>v===null?'':v)}
+function record(row){return dataCells(row).concat(String(row.si+1),sources[row.si].name,String(row.line))}
+function renderSources(){
+ $('sources').replaceChildren();$('count').textContent=sources.length+' / '+MAX.files;
+ if(!sources.length)$('sources').append(make('p','Drop your first file on the page or try the example.','empty'));
+ for(const [i,s] of sources.entries()){
+  const card=make('div',undefined,'file'),top=make('div',undefined,'filetop'),remove=make('button','×','remove');
+  remove.setAttribute('aria-label','Remove '+s.name);
+  remove.onclick=()=>{sources.splice(i,1);if(!sources.length)example=false;refresh()};
+  top.append(make('span',i+1,'badge'),make('b',s.name),remove);
+  card.append(top);
+  if(!s.error)card.append(make('p',plural(s.rows.length,'row')+' · '+plural(s.head.length,'column'),'meta small'));
+  if(!s.readError){
+   const label=make('label','Separator'),select=make('select');
+   select.setAttribute('aria-label','Separator for '+s.name);
+   for(const [value,title] of Object.entries(separators))option(select,title+(value==='auto'&&s.mode==='auto'?' ('+separators[s.sep].toLowerCase()+')':''),value);
+   select.value=s.mode;
+   select.onchange=()=>{s.mode=select.value;s.names=null;refresh()};
+   label.append(select);card.append(label);
+  }
+  if(s.error)card.append(make('p',s.error,'warn small'));
+  const note=make('div',undefined,'nameissue');
+  card.append(note);$('sources').append(card);
+ }
+}
+function drawGrid(target,headers,rows,sourceStart=Infinity){
+ const wrap=make('div',undefined,'scroll'),table=make('table'),head=make('thead'),titles=make('tr'),body=make('tbody');
+ wrap.tabIndex=0;
+ headers.forEach((name,i)=>titles.append(make('th',name,i>=sourceStart?'source':'')));
+ for(const values of rows){
+  const tr=make('tr');
+  values.forEach((val,i)=>{
+   const s=val===null?'—':String(val);
+   const td=make('td',s.length>160?s.slice(0,160)+'…':s,val===null?'none':i>=sourceStart?'source':'');
+   if(val===null)td.title='No corresponding column';
+   tr.append(td);
+  });
+  body.append(tr);
+ }
+ head.append(titles);table.append(head,body);wrap.append(table);target.replaceChildren(wrap);
+}
+function preview(){
+ $('pages').hidden=!!result.problem;
+ if(result.problem){$('table').replaceChildren(make('p',result.problem,'empty'));return}
+ const {rows,columns}=result,n=page*pageSize,end=Math.min(n+pageSize,rows.length);
+ drawGrid($('table'),columns.concat(trace),rows.slice(n,end).map(row=>row.fields.concat(String(row.si+1),sources[row.si].name,String(row.line))),columns.length);
+ $('range').textContent='Rows '+fmt(n+1)+'–'+fmt(end)+' of '+fmt(rows.length);
+ $('prev').disabled=!page;$('next').disabled=end===rows.length;
+}
+function update(){
+ result=prepare();page=0;
+ $('save').disabled=!!result.problem;
+ $('stats').textContent=result.problem?'Waiting for data':plural(result.rows.length,'row')+' · '+plural(result.columns.length,'data column')+' + 3 source columns';
+ $('guard').textContent=result.problem?'Formula protection is on.':plural(result.guarded,'cell')+' to protect.';
+ document.querySelectorAll('.nameissue').forEach((el,i)=>{
+  const s=sources[i];el.replaceChildren();
+  if(s.errors.size){
+
+   const [idx,why]=s.errors.entries().next().value;
+   el.append(make('p','Header '+(idx+1)+'. '+why+' Edit the original header and reload.','warn small'));
+
+
+  }
+ });
+ preview();
+
+ if(result.problem&&sources.length)say(result.problem,true);
+ else if(example)say('Example data loaded. Choosing or dropping files will replace the example.');
+ else if(sources.length)say('Files loaded locally. Add more files or clear all to start a new batch.');
+ else say('Choose files or drop them anywhere on the page.');
+}
+function refresh(){
+ $('space').inert=false;
+
+ parseAll();renderSources();
+ $('choose').querySelector('span').textContent=(!sources.length||example)?'Choose files':'Add files';
+ $('clear').disabled=!sources.length;
+
+ update();
+
+}
+$('prev').onclick=()=>{page--;preview()};
+$('next').onclick=()=>{page++;preview()};
+$('save').onclick=()=>{
+ if(!result||result.problem||busy)return;
+ saveFile('SheetStitch.csv',[csvLine(result.columns.concat(trace)),...result.rows.map(r=>csvLine(record(r)))]);
+};
+function resetSession(){
+
+ sources=[];example=false;
+}
+$('clear').onclick=()=>{resetSession();refresh()};
+function sample(){
+ if(sources.length&&!example&&!confirm('Replace your current files and changes with the example?'))return;
+ resetSession();example=true;
+ sources=[
+  {name:'north.csv',text:'Order,Item,Qty,Notes\r\n001,"Mug, blue",2,"Use ""gift"" box"\r\n002,Journal,1,\r\n003,Print,1,"Leave at\r\nfront desk"'},
+  {name:'south.tsv',text:'Item\tOrder\tQty\tRegion\nNotebook\t004\t2\tWest\nPostcard\t005\t4\tEast\nPencil\t006\t1\tWest'}
+
+ ].map(s=>({...s,mode:'auto',bytes:0}));
+ refresh();
+}
+$('sample').onclick=sample;
+function block(msg){
+
+ if(example||!sources.length){resetSession();refresh();say(msg+' Choose files again.',true);return}
+ $('space').inert=true;
+ $('save').disabled=true;
+
+ say(msg+' New selection rejected. ',true);
+ const resume=make('button','Keep previous batch','text'),clear=make('button','Clear all','text');
+ resume.onclick=()=>{$('space').inert=false;refresh()};
+ clear.onclick=()=>{$('space').inert=false;resetSession();refresh()};
+ $('message').append(resume,' or ',clear);
+}
+async function loadFiles(fileList){
+ if(busy||!fileList.length)return;
+ const existing=example?[]:sources;
+ if(existing.length+fileList.length>MAX.files)return block('Limit '+MAX.files+' files.');
+ const files=Array.from(fileList);
+ if(files.some(f=>f.size>MAX.one*MIB)||existing.concat(files).reduce((a,s)=>a+(s.bytes??s.size),0)>MAX.mb*MIB)return block('Limit '+MAX.one+' MiB per file and '+MAX.mb+' MiB per batch.');
+ if(files.some(f=>f.name.length>255))return block('Shorten filenames to 255 characters or fewer.');
+ busy=true;$('space').inert=true;$('sample').disabled=true;$('choose').disabled=true;$('save').disabled=true;
+
+ say('Reading files on this device…');
+ try{
+  if(example)resetSession();sources=existing;example=false;
+  for(const f of files){
+   const source={name:f.name,bytes:f.size,mode:'auto'};
+   try{
+    const raw=await f.arrayBuffer();
+    source.text=new TextDecoder('utf-8',{fatal:true}).decode(raw);
+   }catch(e){source.readError='Cannot read as UTF-8. Re-save the file in UTF-8 and try again.'}
+   sources.push(source);
+  }
+  refresh();
+ }catch(e){resetSession();refresh();say('Cannot read this selection. Choose files again.',true)}
+ finally{busy=false;$('space').inert=false;$('choose').disabled=false;$('sample').disabled=false}
+}
+$('choose').onclick=()=>$('files').click();
+$('files').onchange=event=>{loadFiles(event.target.files);event.target.value=''};
+const lead=document.querySelector('.lead');
+window.addEventListener('dragover',e=>{e.preventDefault();lead.classList.add('drag')});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)lead.classList.remove('drag')});
+window.addEventListener('drop',e=>{e.preventDefault();lead.classList.remove('drag');loadFiles(e.dataTransfer.files)});
+
+sample();
+</script>
+</body>
+</html>
