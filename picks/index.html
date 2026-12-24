@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PickLedger | Photo Selection Matcher</title>
+<meta name="description" content="Match a client's proof filenames to the originals in a shoot folder. Flag missing frames and duplicate file names. Runs locally in your browser.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172838;--quiet:#506376;--paper:#f0f3f5;--rule:#d8e0e5;--green:#006654;--leaf:#dff4e9;--gold:#ffda78;--blue:#204859}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 'Avenir Next','Segoe UI',Arial,sans-serif}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+a{color:var(--green);font-weight:600;text-underline-offset:3px}
+button,.action,select,input,textarea{border-radius:7px;border:1px solid #bdcbd3;background:white}
+button,.action,select{padding:9px 13px;font-weight:600;font-size:14px;line-height:1.35;min-height:40px}
+button:hover,.action:hover{background:#e2ebef;border-color:#95aab4}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #3c74e6;outline-offset:3px}
+button.primary,.action{background:var(--green);border-color:transparent;color:white;text-decoration:none}
+button.primary:hover,.action:hover{background:#004d40}
+.wrap{width:min(1360px,94%);margin:auto}
+header{background:#142c39;color:white}
+header .wrap,.h,.top,.toolbar,.pager,.title,.filters,.inline,.options{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header .wrap{min-height:72px;justify-content:space-between;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700;letter-spacing:-1.3px}
+.logo small{color:#d8e7e8;font-size:14px;letter-spacing:0;font-weight:500;margin-left:10px;border-left:1px solid #53707a;padding-left:17px}
+.logo svg{color:var(--gold);width:34px;height:34px}
+header .action{background:var(--gold);color:var(--ink)}
+header .action:hover{color:white}
+header .private{color:#c3dfda;display:flex;align-items:center;gap:6px;font-size:14px}
+h1,h2,p{margin:0}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2rem,4vw,3.8rem);letter-spacing:-.047em;line-height:1.06}
+.top{justify-content:space-between;padding:30px 0 25px;gap:20px}
+.top p{color:var(--quiet);margin-top:9px;max-width:720px}
+.top .inline{gap:8px}
+.top button{min-height:42px}
+h2{font-size:19px;letter-spacing:-.5px}
+h2 span{font-size:.77em;font-weight:500;color:var(--quiet);margin-left:5px}
+.work{display:grid;grid-template-columns:minmax(295px,30%) minmax(0,1fr);align-items:start;gap:22px}
+aside,.sheet{border:1px solid var(--rule);border-radius:15px;background:#fff;overflow:hidden}
+aside>section{padding:20px}
+aside>section+section{border-top:1px solid var(--rule)}
+aside .h,.pager,.title,.toolbar{justify-content:space-between}
+input,textarea{min-width:0;width:100%;padding:9px 10px}
+textarea{display:block;font:13px/1.5 Menlo,Consolas,monospace;resize:vertical;min-height:67px}
+.hint,small,summary,.pager{font-size:13px;color:var(--quiet)}
+.hint{margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--green)}
+details{margin-top:10px}
+details textarea{margin-top:8px}
+#folder{width:100%;border:1px dashed #73a89e;color:var(--green);background:#f4faf8;display:flex;align-items:center;justify-content:center;gap:8px}
+#folder:hover{background:#dff4e9}
+#folderError{margin-top:10px;padding:12px;background:#fff0eb;color:#802c1f;border-radius:7px;font-size:14px}
+#keep{margin-top:8px;color:var(--ink)}
+.options{margin-top:12px;justify-content:space-between}
+.options select{font-size:13px;padding:4px;min-height:34px}
+.group{margin-top:14px}
+.group input{font-size:14px;font-weight:600;border:0;border-bottom:1px solid var(--rule);background:transparent;padding:5px 3px;border-radius:0;flex:1}
+.group .h{margin-bottom:6px}
+.group .h button{min-height:27px;padding:2px 6px;font-size:12px;border:0;color:#824136}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--tone);flex:none}
+#add{border:0;color:var(--green);padding:4px 2px;min-height:29px;font-size:14px}
+#lists textarea{min-height:69px}
+#message{font-size:14px;color:#8e2c22}
+#message:not(:empty){padding:14px;background:#fff0eb}
+.title{padding:19px 22px 15px}
+.title h2{font-size:23px}
+#sampleTag{background:#fff1ca;color:#774710;padding:4px 9px;border-radius:5px;font-weight:600;letter-spacing:0;font-size:12px;vertical-align:middle}
+.stats{display:flex;gap:2px;padding:0 22px}
+.stats div{height:7px;min-width:0}
+.stats div:first-child{border-radius:9px 0 0 9px}
+.stats div:last-child{border-radius:0 9px 9px 0}
+.filters{padding:13px 22px 16px;gap:5px}
+.filters button{border:1px solid transparent;color:#435567;font-weight:500;font-size:13px;padding:6px 9px;min-height:34px}
+.filters button[aria-pressed=true]{background:#eaf1f5;border-color:#cfdae1;color:#102f40;font-weight:650}
+.filters .dot{width:8px;height:8px;margin-right:6px}
+.toolbar{padding:12px 22px;border-top:1px solid var(--rule);gap:8px}
+.toolbar input{width:160px;flex:1;min-width:120px}
+.toolbar select{max-width:100%;font-size:14px}
+.row{display:grid;grid-template-columns:minmax(0,1.08fr)  minmax(0,1.48fr) minmax(90px,.76fr);align-items:center;gap:12px;border-top:1px solid #e8edef;padding:14px 22px;overflow-wrap:anywhere;min-height:60px;font-size:14px}
+.row.head{min-height:39px;background:#f4f7f8;color:#506376;font-size:13px;padding-block:9px;font-weight:600}
+.row>div{min-width:0}
+.path{display:block;font-size:12px;color:var(--quiet)}
+.choice{width:100%;font-size:13px;min-height:35px;padding:6px 4px;color:#35485a}
+.chip{display:inline-block;font-size:12px;font-weight:650;border-radius:5px;padding:4px 8px;line-height:1.35}
+.ready{background:var(--leaf);color:#00634f}
+.choose{background:#ffefce;color:#874f06}
+.missing{background:#ffe5e2;color:#983126}
+.votes{display:flex;gap:5px 9px;flex-wrap:wrap;align-items:center;font-size:13px}
+.votes span{max-width:100%;overflow-wrap:anywhere}
+.votes i{width:8px;height:8px;margin-right:4px}
+.empty{text-align:center;padding:30px 14px;color:var(--quiet)}
+.pager{padding:14px 22px;border-top:1px solid var(--rule)}
+.pager button{min-height:31px;padding:5px 9px}
+.banner{margin:14px 0;background:#173847;color:#fff;border-radius:12px;padding:19px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.banner a{color:var(--gold);white-space:nowrap}
+.banner p{max-width:530px;font-size:14px}
+.info{padding:0 3px}
+.info p{font-size:14px;margin:9px 0;max-width:78ch;color:var(--quiet)}
+footer{padding:22px 0 35px;font-size:13px;color:var(--quiet)}
+[hidden]{display:none!important}
+@media(min-width:950px){.main{position:sticky;top:15px}}
+@media(max-width:1110px){.row{gap:8px;padding-inline:14px}.work{gap:14px}aside>section,.title,.toolbar,.filters,.pager{padding-inline:15px}.stats{padding-inline:15px}.top .intro{max-width:65%}}
+@media(max-width:920px){.work{display:block}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-bottom:15px}aside>section+section{border-top:0;border-left:1px solid var(--rule)}.top .intro{max-width:100%}.top{padding:22px 0 17px;gap:12px}#message{grid-column:1/-1}.logo small{display:none}}
+@media(max-width:680px){aside{display:block}aside>section+section{border-left:0;border-top:1px solid var(--rule)}header .wrap{min-height:57px}.logo{font-size:20px;gap:6px}.logo svg{width:27px;height:27px}.action{font-size:12px;padding:8px;min-height:34px}header .private{font-size:12px}.row.head{display:none}.row{grid-template-columns:minmax(0,1fr) auto;gap:7px;font-size:14px}.row .result{grid-column:1/-1}.row .state{grid-area:1/2}.row .votes{grid-column:1/-1}.filters{gap:3px;padding-block:8px}.filters button{padding:5px 7px}.title{gap:9px}.title button{padding:8px 10px}textarea,input,.toolbar select,.choice{font-size:16px}.toolbar select{width:100%}.banner{padding:17px;gap:9px}.title h2{font-size:20px}.top .inline{width:100%}.top .inline button{flex:1}.wrap{width:93%}.row{padding-block:12px}}
+@media(max-width:390px){.logo{font-size:18px}.logo svg{width:23px}.private svg{display:none}.title .inline{gap:6px}.title button{font-size:13px}}
+</style></head>
+<body><header><div class="wrap">
+<div class="logo"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="4"/><path d="M7 17h3m16 0h3"/><path d="m12 18 4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>PickLedger<small>Photo Selection Matcher</small></div>
+
+<a class="action" href="https://infantskull.gumroad.com/l/photo-selection-matcher" target="_blank" rel="noopener noreferrer">Get Pro · $19</a>
+</div></header>
+<main class="wrap">
+<div class="top">
+<div class="intro"><h1>Find the originals behind the picks.</h1>
+<p>Match proof names to local files. Spot missing shots and names shared by two cameras.</p></div>
+<div class="inline"><button id="load">Load sample</button><button id="blank" class="primary">New shoot</button></div>
+</div>
+<div class="work">
+<aside>
+<section>
+<h2>Source files</h2>
+<p class="hint">Choose a shoot folder or paste filenames. Only names and relative paths are used.</p>
+<input type="file" id="file" hidden webkitdirectory multiple>
+<button id="folder"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h6l3 3h7q2 0 2 2v10q0 2-2 2H4q-2 0-2-2Z"/></svg>Choose folder</button>
+<div id="folderError" role="alert" hidden>
+<p id="reason"></p>
+<button type="button" id="keep">Use previous source</button>
+</div>
+<details id="manual"><summary>Paste or edit filenames</summary><textarea spellcheck="false" id="src" aria-label="Source filenames" rows="5" placeholder="Camera A/DSC_0042.NEF&#10;Camera B/DSC_0104.ARW"></textarea></details>
+<div class="options"><small id="fileCount" aria-live="polite"></small><select id="type" aria-label="Source file type"><option value="all">All images</option><option value="raw">RAW only</option><option value="jpg">JPEG only</option></select></div>
+</section>
+<section>
+<div class="h"><h2>Client picks</h2></div>
+<p class="hint">Paste filenames on separate lines or use commas. Keep the full name before the extension.</p>
+<div id="lists"></div>
+</section>
+<div id="message" role="alert"></div>
+</aside>
+<div class="main">
+<section class="sheet" aria-label="Match results">
+<div class="title"><h2>Match report <span id="sampleTag">Sample shoot</span></h2>
+</div>
+<div id="stats" class="stats" aria-hidden="true"></div>
+<div class="filters" id="filters" aria-label="Filter by status"></div>
+<div class="toolbar"><input type="search" id="find" placeholder="Search picks or files" aria-label="Search picks or files"></div>
+<div id="table" role="region" aria-label="Results"></div>
+<div class="pager"><span id="feedback" aria-live="polite"></span><div class="inline"><button id="prev">Previous</button><button id="next">Next</button></div></div>
+</section>
+<div class="banner"><p><b>Choosing with a team?</b> Compare up to 12 lists, find shared picks, resolve collisions and export CSV reports and TXT file lists.</p><a href="https://infantskull.gumroad.com/l/photo-selection-matcher" target="_blank" rel="noopener noreferrer">PickLedger Pro · $19</a></div>
+<details class="info"><summary>How matching works</summary>
+<p>DSC_0042.jpg matches DSC_0042.NEF. Matching ignores case and a recognized image extension. It keeps prefixes, suffixes and leading zeroes. A repeated pick counts once per list. Folder names distinguish originals with the same filename.</p>
+<p>The source accepts RAW, JPEG, TIFF, PNG, HEIC, HEIF, WebP, PSD, PSB, AVIF or names without an extension. Other extensions are skipped. A comma in a filename needs double quotes around the full entry. Paste simple lists without a header.</p>
+
+</details>
+</div></div>
+<footer>PickLedger Free &nbsp; / &nbsp; Photo names stay in this tab. Original files are never modified. Refreshing clears your work.</footer>
+</main><script>
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rawExt=new Set('3fr ari arw bay braw cap cr2 cr3 crw dcr dcs dng drf eip erf fff gpr iiq k25 kdc mdc mef mos mrw nef nrw obm orf pef ptx pxn r3d raf raw rw2 rwl rwz sr2 srf srw x3f'.split(' '));
+const jpegExt=new Set(['jpg','jpeg','jpe','jfif']);
+const otherExt=new Set(['tif','tiff','png','heic','heif','avif','psd','psb','webp']);
+const colors=['#158477','#8054a2','#b66231','#335fb8','#903560','#356d31'];
+const flags={all:'All picks',ready:'Ready',choose:'Multiple files',missing:'Missing'};
+const hue={ready:'#209478',choose:'#efb342',missing:'#dc716a'};
+const inputs=$('#lists'),pageSize=40;
+let items=[],shown=[],source=new Map(),mode='all',page=0,sample=false,dirty=false,valid=true;
+
+function parse(text){
+  if(text.length>8000000)throw Error('Use a smaller list. The text limit per field is 8 million characters.');
+  const result=[];
+  for(const line of text.split(/\r\n?|\n/)){
+    let part='',q=false;
+    for(let i=0;i<line.length;i++){
+      const c=line[i];
+      if(c==='"'&&(q||!part.trim())){
+        if(q&&line[i+1]==='"'){part+='"';i++}else q=!q;
+      }else if(!q&&(c===','||c==='\t'||c===';')){if(part.trim())result.push(part.trim());part=''}
+      else part+=c;
+    }
+    if(q)throw Error('Close the double quote in the pasted list. Use one filename per line.');
+    if(part.trim())result.push(part.trim());
+    if(result.length>50000)throw Error('Use up to 50,000 entries per field.');
+  }
+  return result;
+}
+function parts(path){
+  const basename=path.split(/[\\/]/).pop();
+  const ext=basename.includes('.')?basename.split('.').pop().toLowerCase():'';
+  const kind=rawExt.has(ext)?'raw':jpegExt.has(ext)?'jpg':otherExt.has(ext)?'other':ext?'ignored':'bare';
+  const name=kind==='bare'||kind==='ignored'?basename:basename.slice(0,basename.lastIndexOf('.'));
+  return {base:basename,key:name.normalize('NFC').toLowerCase(),kind};
+}
+function loadSources(){
+  const files=new Set(parse($('#src').value)),kind=$('#type').value;
+  let count=0;
+  source=new Map();
+  for(const path of files){
+    const data=parts(path);
+    if(!data.key||data.kind==='ignored'||(kind!=='all'&&kind!==data.kind))continue;
+    if(!source.has(data.key))source.set(data.key,[]);
+    source.get(data.key).push(path);count++;
+  }
+  $('#fileCount').textContent=count.toLocaleString()+' file'+(count===1?'':'s')+(files.size>count?' • '+(files.size-count)+' skipped':'');
+}
+function list(name,value=''){
+  const group=document.createElement('div');group.className='group';
+  
+  const box=document.createElement('textarea');box.value=value;box.rows=3;box.spellcheck=false;box.placeholder="DSC_0042.jpg, DSC_0104.jpg";box.setAttribute('aria-label','Client picks');
+  group.append(box);inputs.append(group);
+  
+  return box;
+}
+function clearFolderError(){
+  $('#folderError').hidden=true;
+  $('#reason').textContent='';
+}
+function refresh(){
+  try{
+    valid=true;$('#message').textContent='';$('#fileCount').textContent='';
+    if(!$('#folderError').hidden)throw Error('Choose a valid folder, edit the source filenames or restore the previous source.');
+    loadSources();
+    const found=new Map(),groups=[...inputs.children];
+    
+    let total=0;
+    groups.forEach((g,index)=>{
+      
+      const lines=parse(g.querySelector('textarea').value);total+=lines.length;
+      if(total>50000)throw Error('Use at most 50,000 requested filenames in total.');
+      for(const token of lines){
+        const {key,base}=parts(token);
+        if(!key)throw Error('A pick needs a filename. Check the path and extension.');
+        if(!found.has(key))found.set(key,{key,base,paths:source.get(key)||[],votes:new Set()});
+        found.get(key).votes.add(index);
+      }
+    });
+    
+    items=[...found.values()];update();
+  }catch(e){valid=false;items=[];$('#message').textContent=e.message;update()}
+}
+function update(){
+  const q=$('#find').value.trim().toLowerCase(),counts={all:0,ready:0,choose:0,missing:0};
+  
+  shown=[];
+  for(const row of items){
+    row.chosen=row.paths.length===1?row.paths[0]:'';
+    row.status=row.chosen?'ready':row.paths.length?'choose':'missing';
+    
+    if(q&&!row.base.toLowerCase().includes(q)&&!row.paths.some(p=>p.toLowerCase().includes(q)))continue;
+    counts.all++;counts[row.status]++;
+    if(mode==='all'||mode===row.status)shown.push(row);
+  }
+  $('#filters').innerHTML=Object.keys(flags).map(k=>'<button data-mode="'+k+'" aria-pressed="'+(k===mode)+'">'+(k==='all'?'':'<i class="dot" style="--tone:'+hue[k]+'"></i>')+flags[k]+' '+counts[k].toLocaleString()+'</button>').join('');
+  $('#stats').innerHTML=Object.keys(hue).filter(k=>counts[k]).map(k=>'<div style="background:'+hue[k]+';flex:'+counts[k]+'"></div>').join('');
+  page=Math.max(0,Math.min(page,Math.ceil(shown.length/pageSize)-1));
+  const start=page*pageSize,end=Math.min(start+pageSize,shown.length);
+  let rows='<div class="row head"><div>Proof name</div><div>Original file</div><div>Match</div></div>';
+  for(let n=start;n<end;n++){
+    const r=shown[n],path=r.chosen,base=path.split(/[\\/]/).pop();
+    let result=path?'<b>'+esc(base)+'</b><span class="path">'+esc(path.slice(0,-base.length))+'</span>':r.paths.length?'<span>'+r.paths.length+' candidates</span>':'<small>No matching file</small>';
+    if(r.paths.length>1){
+      
+      result='<details style="margin:0"><summary>'+r.paths.length+' candidates</summary>'+r.paths.map(p=>'<small class="path">'+esc(p)+'</small>').join('')+'</details>';
+    }
+    rows+='<div class="row data"><div>'+esc(r.base)+'</div>'+
+    
+    '<div class="result">'+result+'</div><div class="state"><span class="chip '+r.status+'">'+flags[r.status]+'</span></div></div>';
+  }
+  $('#table').innerHTML=shown.length?rows:'<p class="empty">'+(!valid?'Fix the input to see your report.':items.length?'No picks fit these filters. <button id="clear">Show all</button>':'Paste your selections to start matching.')+'</p>';
+  $('#feedback').textContent=shown.length?(start+1)+'–'+end+' of '+shown.length+' picks':'0 picks';
+  $('#next').disabled=end===shown.length;$('#prev').disabled=!page;
+  
+  if($('#clear'))$('#clear').onclick=()=>{clearFilters();update()};
+}
+function clearFilters(){mode='all';page=0;$('#find').value='';}
+function changed(reset){
+  dirty=true;sample=false;$('#sampleTag').hidden=true;$('#load').disabled=false;page=0;
+  
+}
+$('#keep').onclick=()=>{clearFolderError();refresh()};
+function init(example){
+  if(dirty&&!confirm('Replace the current session? Any unsaved work will be lost.'))return;
+  clearFilters();
+  clearFolderError();dirty=false;sample=example;$('#load').disabled=sample;$('#sampleTag').hidden=!sample;
+  $('#src').value=example?'Studio A/DSC_0188.NEF\nStudio A/DSC_0201.NEF\nStudio A/DSC_0217.NEF\nStudio B/DSC_0217.ARW\nStudio B/DSC_0243.ARW\nStudio B/DSC_0251.ARW\nStudio A/DSC_0269.NEF\nStudio A/DSC_0282.NEF\nStudio A/DSC_0289.NEF':'';
+  $('#type').value='all';$('#manual').open=!example;
+  inputs.innerHTML='';list(example?'Maya':'Client 1',example?'DSC_0188.jpg, DSC_0201.jpg, DSC_0217.jpg, DSC_0220.jpg, DSC_0243.jpg, DSC_0251.jpg':'');
+  
+  refresh();
+}
+$('#folder').onclick=()=>{
+  if(sample){init(false)}
+  $('#file').click();
+};
+$('#file').onchange=e=>{
+  try{
+    if(!e.target.files.length)return;
+    if(e.target.files.length>50000)throw Error('Choose a smaller folder with at most 50,000 files.');
+    const paths=Array.from(e.target.files,f=>f.webkitRelativePath||f.name);
+    if(paths.some(n=>/[\r\n]/.test(n)))throw Error('This folder includes line breaks in filenames. Use a simple pasted list.');
+    const text=paths.map(s=>'"'+s.replaceAll('"','""')+'"').join('\n');
+    if(text.length>8000000)throw Error('Choose a smaller folder with shorter paths.');
+    clearFolderError();$('#src').value=text;$('#manual').open=false;changed(true);refresh();
+  }catch(error){
+    $('#reason').textContent='Folder not loaded. '+error.message+' Matching is paused.';
+    $('#keep').hidden=!$('#src').value.trim();
+    $('#folderError').hidden=false;
+    refresh();
+  }finally{e.target.value=''}
+};
+$('#load').onclick=()=>init(true);$('#blank').onclick=()=>init(false);
+$('#src').oninput=()=>{clearFolderError();changed(true);refresh()};
+$('#type').onchange=()=>{changed(true);refresh()};
+inputs.oninput=()=>{changed(false);refresh()};
+$('#find').oninput=()=>{page=0;update()};
+$('#filters').onclick=e=>{const b=e.target.closest('button');if(b){mode=b.dataset.mode;page=0;update();$('#filters button[aria-pressed=true]').focus({preventScroll:true})}};
+for(const name of ['prev','next'])$('#'+name).onclick=()=>{page+=name==='next'?1:-1;update();$('.sheet').scrollIntoView()};
+
+init(true);
+</script></body></html>

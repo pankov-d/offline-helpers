@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Print craft fair price tags with detachable stubs for a shared market table. Give every piece its own sales code. Works in your browser.">
+<title>Shared Booth Tags · Free</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#28223e;--soft:#656178;--line:#dcd8e9;--brand:#5239bc;--paper:#f6f5fb}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 "Avenir Next","Trebuchet MS",Arial,sans-serif}
+button,a,input,select,textarea{font:inherit;color:inherit}
+button,a,summary{cursor:pointer}
+button,.btn{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #cdc8df;padding:10px 15px;border-radius:8px;text-decoration:none;line-height:1.35;font-size:15px;min-height:43px}
+button:hover,.btn:hover{border-color:var(--brand);color:var(--brand)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.42;cursor:default}
+.primary{background:var(--brand);color:white;border-color:var(--brand)}
+.primary:hover{background:#402ba3;color:white}
+.ghost{padding:4px 0;background:none;color:var(--brand);border:none;min-height:34px}
+:focus-visible{outline:3px solid #7153dd;outline-offset:3px}
+input,select,textarea{display:block;width:100%;min-width:0;padding:10px 9px;border-radius:6px;border:1px solid #cfcbe0;background:#fff}
+input:focus,textarea:focus{border-color:var(--brand)}
+input{line-height:1.2}
+input::placeholder,textarea::placeholder{color:#777288}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,3.8vw,52px);line-height:1.06;font-weight:700;letter-spacing:-.05em;max-width:680px;text-wrap:balance}
+h2{font-size:21px;letter-spacing:-.04em}
+p,small{color:var(--soft)}
+small,.hint{font-size:14px;line-height:1.47}
+h1+p{margin:14px 0 25px;max-width:530px;font-size:17px}
+.wrap{width:min(1360px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.flex,header .wrap,.brand,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.flex,header .wrap{justify-content:space-between}
+header .wrap{padding:17px 0}
+.brand{font-size:22px;font-weight:750;line-height:1.1;letter-spacing:-.05em}
+.brand svg{height:39px;width:43px}
+.brand small{font-size:13px;font-weight:650;letter-spacing:0;border-left:1px solid var(--line);padding-left:12px}
+main{display:grid;grid-template-columns:1fr minmax(390px,45%);align-items:start;gap:4%;padding:36px 0 44px}
+main>*{min-width:0}
+#work{padding-top:8px}
+#examples{padding:0 0 3px}
+.row{display:grid;grid-template-columns:1fr 1.65fr 1fr .65fr 30px;gap:6px;align-items:center;margin-bottom:8px}
+.row input{font-size:15px;padding:11px 8px}
+.row label:first-child input{border-left:5px solid var(--tint)}
+.row button{padding:0;width:30px;font-size:22px;color:var(--soft);background:none;border:none}
+.row button:hover{color:#aa1037;background:#fbe2e4}
+.heads,.label{font-size:13px;color:var(--soft);font-weight:650}
+.label{display:grid;gap:5px}
+.label input,.label select{font-size:15px;color:var(--ink);font-weight:500;min-height:43px}
+#options{display:grid;grid-template-columns:1fr 110px;gap:10px;margin-bottom:15px}
+details{margin:13px 0 0}
+summary{font-size:15px;color:var(--brand);font-weight:600}
+details p{margin:8px 0}
+#summary{padding:16px 0;border-top:1px solid var(--line);margin-top:20px}
+#summary strong{font-size:21px;letter-spacing:-.04em}
+#summary p{font-size:14px}
+#notice{color:#246249;font-weight:600;padding:8px 0;font-size:15px;overflow-wrap:anywhere}
+#notice.bad{color:#aa1534}
+#notice:empty{padding:0}
+#instructions{margin-top:16px}
+#side{background-color:#e6e2f2;background-image:radial-gradient(#cbc4e2 .85px,transparent 1px);background-size:15px 15px;border-radius:17px;padding:18px 5% 28px}
+#side>.flex{margin-bottom:13px}
+#preview{padding:5%;background:#fff;box-shadow:0 4px 14px #33216e1c;container-type:inline-size}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9cqw}
+.tag{position:relative;display:grid;grid-template-columns:70% 30%;height:21.35cqw;border:1px solid #888496;line-height:1.1;color:#211d2b;background:white;overflow:hidden}
+.tag .body{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.3cqw 1.65cqw 1.25cqw;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.pin{border:1px solid #847f92;width:1.9cqw;height:1.9cqw;border-radius:50%}
+.tag b{font-size:2cqw;letter-spacing:.01em}
+.tag .name{display:block;font:600 2.55cqw/1.07 Georgia,serif;overflow-wrap:anywhere}
+.tag .shop{font-size:1.75cqw;line-height:1.05;max-width:100%;overflow-wrap:anywhere}.tag .price{font-weight:750;font-size:3.10cqw;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.tag .id{font:bold 2.23cqw/1.1 "Courier New",monospace;letter-spacing:0}
+.stub{background:var(--tint);display:flex;flex-direction:column;justify-content:space-between;padding:1.6cqw .4cqw 1.15cqw;align-items:center;border-left:1px dashed #504861;min-width:0}
+.stub em{font-size:1.78cqw;font-weight:500;font-style:normal}
+.stub .price{font-size:2.17cqw}
+.stub .id{font-size:2.28cqw;text-align:center;padding:0 1.25cqw;overflow-wrap:anywhere}
+.blank{height:21.35cqw;border:1px dashed var(--line)}
+.empty{display:grid;place-items:center;min-height:240px;padding:25px;text-align:center;color:var(--soft)}
+#instructions strong{color:var(--ink)}
+#foot{margin-bottom:32px;font-size:14px}
+[hidden]{display:none!important}
+#printout{display:none}
+
+
+.offer{border-top:1px solid var(--line);margin:28px 0 0;padding-top:20px}
+.offer p{margin:7px 0 15px}
+
+@media(max-width:980px){
+  main{grid-template-columns:minmax(0,1fr);gap:30px;padding:28px 0}
+  .wrap{width:min(660px,92%)}
+  #side{padding:16px 4% 18px}
+}
+@media(max-width:560px){
+  .brand{font-size:20px}.brand svg{height:31px;width:34px}
+  .brand small{font-size:12px;padding-left:9px}
+  header .wrap{padding:13px 0}
+  #buttons{width:100%}
+  h1+p{font-size:16px}
+  .row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 38px;gap:6px;padding:10px 0;border-bottom:1px solid var(--line);margin:0}
+  .row input{font-size:16px}
+  .row button{grid-area:1/3/3/4}
+  .heads{display:none}
+  .row label{display:block}
+  #summary .primary{width:100%;margin-top:8px}
+  #side h2{font-size:18px}
+  th,td{font-size:13px}
+  #options{grid-template-columns:1fr 90px}
+}
+@media(min-width:561px){.row label{display:contents}.row label span{display:none}}
+@page{size:auto;margin:10mm}
+@media print{
+  body{background:white}
+  header,main.wrap,footer{display:none}
+  #printout{display:block}
+  .sheet{width:185mm;container-type:inline-size;margin:0 auto;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .sheet:last-child{break-after:auto}
+  .tag{break-inside:avoid}
+}
+</style></head>
+<body><header><div class="wrap"><div class="brand"><svg viewBox="0 0 46 42" aria-hidden="true"><path fill="#f3ac80" d="M3 9Q3 6 6 6H21L37 22 21 38 3 20Z"/><path fill="#5438b7" d="M22 1H38Q42 1 42 5V21L25 39Q22 42 19 39L6 26Q3 23 6 20Z"/><circle cx="33" cy="10" r="3" fill="white"/><path stroke="white" fill="none" stroke-width="2.5" d="M12 21 22 31"/></svg>Shared Booth Tags <small>Free</small></div>
+<a href="#offer" class="btn">Full version · $15</a>
+
+</div></header>
+<main class="wrap"><section id="work">
+
+<div id="draft">
+<h1>One table, many makers.</h1>
+<p>Print a price tag for every piece. Keep the colored stub when it sells so each maker gets credit.</p>
+<div id="options"><label class="label">Market or shop<input id="market" maxlength="24" value="Sunday Craft Market"></label><label class="label">Currency<select id="currency"></select></label></div>
+<div class="flex" id="examples"><h2>Items</h2><button class="ghost" id="reset">Clear sample</button></div>
+<div class="row heads"><span>Maker ID</span><span>Item</span><span>Price</span><span>Qty</span><span></span></div>
+<div id="rows"></div>
+<div class="flex"><button id="add" class="ghost">＋ Add item</button>
+<small>Maker ID · 1–8 letters or digits</small></div>
+
+<div class="flex" id="summary"><div><strong id="counter"></strong><p id="sum"></p></div>
+<button class="primary" id="print">Print / Save PDF</button>
+</div>
+<p class="hint">One free sheet holds up to 12 pieces. Use a dot for decimals.</p>
+</div>
+
+<div id="notice" role="status" aria-live="polite"></div>
+<section class="offer" id="offer"><h2>Close the market in minutes</h2><p>The $15 offline app prints up to 1,200 tags per project. Enter the collected codes, catch duplicates and export each maker’s sales as CSV.</p><a class="btn primary" href="https://infantskull.gumroad.com/l/shared-booth-tags" target="_blank" rel="noopener noreferrer">Get Shared Booth Tags · $15</a></section>
+</section><aside id="side">
+<div class="flex"><h2>Print preview</h2>
+<small>1 sheet · 12 slots</small>
+
+</div><div id="preview"></div>
+<p class="hint" id="instructions"><strong>A4 or US Letter.</strong> Print portrait at 100% with headers and footers off. Enable background graphics for color. Cut solid lines, then snip the dashed stub at checkout.</p>
+</aside></main>
+<footer id="foot" class="wrap">Works in this browser. Your inventory stays on this device. Refreshing clears your edits.</footer>
+<div id="printout"></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const colors=['#ffc5a0','#b6e4cc','#d0c3f6','#ffe399','#bde3fc','#f7bfd9','#d0e7a5','#f8c0b9'];
+const symbols={USD:'$',EUR:'€',GBP:'£',CAD:'$',AUD:'$'};
+by('currency').innerHTML=Object.keys(symbols).map(c=>'<option>'+c+'</option>').join('');
+const example=[['LUNA','Speckled mug','24.00','3'],['BEA','Linen pouch','16.50','4'],['ROSE','Pressed fern print','12.00','3'],['LUNA','Clay ring dish','14.00','2']];
+let items=[],page=0,prefix='FAIR',total=0;
+const cap=12;
+function note(msg,bad=false){
+ let el=by('notice');
+ 
+ el.textContent=msg;el.className=bad?'bad':''
+}
+function money(n){return symbols[by('currency').value]+(n/100).toFixed(2)}
+function fail(s){throw Error(s)}
+function validText(s,max){return typeof s==='string' && s.trim().length && s.length<=max&&!/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/.test(s)}
+function parse(rows){
+ if(!rows.length || rows.length>cap)fail('Use 1 to '+cap+' item rows.');
+ const result=[],makers=new Map();
+ for(let i=0;i<rows.length;i++){
+  const msg='Row '+(i+1)+' · ';
+  if(!Array.isArray(rows[i])||rows[i].length!==4||!rows[i].every(x=>typeof x==='string'&&x.length<=80&&!/[\r\n\t]/.test(x)))fail(msg+'Use four text fields.');
+  let [maker,name,price,qty]=rows[i].map(x=>x.trim());if(!/^[a-zA-Z0-9]{1,8}$/.test(maker))fail(msg+'Use 1–8 letters A–Z or digits for the maker ID.');maker=maker.toUpperCase();
+  if(!validText(name,32))fail(msg+'Give the item a name of 1–32 characters.');
+  if(!/^(?:\d{1,4})(?:\.\d{1,2})?$/.test(price))fail(msg+'Use a price such as 12.50, up to 9999.99.');
+  if(!/^[1-9]\d{0,3}$/.test(qty))fail(msg+'Use a whole quantity of 1 or more.');
+  if(+qty+result.length>cap)fail('Too many tags. Limit this '+(cap===12?'sheet':'project')+' to '+cap.toLocaleString('en-US')+' pieces.');
+  const [whole,fraction='']=price.split('.');
+  const cents=(+whole*100)+Number(fraction.padEnd(2,'0'));
+  if(!makers.has(maker))makers.set(maker,colors[makers.size%colors.length]);
+  for(let j=0;j<+qty;j++)result.push({maker,name,cents,color:makers.get(maker),code:prefix+'-'+String(result.length+1).padStart(4,'0')});
+ }
+ return result;
+}
+function makeRow(values=['','','','1']){
+ let row=document.createElement('div');row.className='row';
+ ['Maker ID','Item','Price','Qty'].forEach((label,i)=>{
+   let box=document.createElement('label'),input=document.createElement('input');
+   box.innerHTML='<span class="label">'+label+'</span>';input.setAttribute('aria-label',label);
+   input.autocomplete='off';input.spellcheck=false;input.value=values[i];
+   if(i>1)input.inputMode=i===2?'decimal':'numeric';
+   box.append(input);row.append(box)
+ });
+ let remove=document.createElement('button');remove.setAttribute('aria-label','Remove item');remove.textContent='×';remove.onclick=()=>{row.remove();if(!by('rows').children.length)makeRow();refresh()};
+ row.append(remove);by('rows').append(row);return row
+}
+function replaceRows(rows){by('rows').replaceChildren();for(const r of rows)makeRow(r);page=0;refresh()}
+function collect(){return [...by('rows').children].map(r=>[...r.querySelectorAll('input')].map(e=>e.value))}
+function tag(x){
+ const market=by('market').value.trim();
+ return '<div class="tag" style="--tint:'+x.color+'"><div class="body"><div class="top"><b>'+esc(x.maker)+'</b><i class="pin"></i></div><div class="shop">'+esc(market)+'</div><div class="name" style="font-size:'+(x.name.length>22?1.84:x.name.length>15?2.16:2.55)+'cqw">'+esc(x.name)+'</div><div class="price">'+money(x.cents)+'</div><div class="id">'+x.code+'</div></div><div class="stub"><em>Keep</em><b>'+x.maker+'</b><div class="price">'+money(x.cents)+'</div><div class="id">'+x.code+'</div></div></div>'
+}
+function grid(list,blank=false){return '<div class="grid">'+list.map(tag).join('')+(blank?'<div class="blank"></div>'.repeat(12-list.length):'')+'</div>'}
+function draw(){
+ const pages=Math.max(1,Math.ceil(items.length/12));page=Math.max(0,Math.min(pages-1,page));
+ 
+ by('preview').innerHTML=items.length?grid(items.slice(page*12,page*12+12),true):'<div class="empty">Add valid items to preview your tags.</div>';
+}
+function refresh(){
+ 
+ items=[];note('');let ok=false;
+ try{
+  if(!validText(by('market').value,24))fail('Enter a market name up to 24 characters.');
+  items=parse(collect());ok=true;
+ }catch(e){note(e.message,true)}
+ let colorsByMaker=new Map(items.map(x=>[x.maker,x.color]));
+ for(const r of by('rows').children)r.querySelector('input').style.setProperty('--tint',colorsByMaker.get(r.querySelector('input').value.trim().toUpperCase())||'#cdc8df');
+ by('print').disabled=!ok;
+ total=items.reduce((s,x)=>s+x.cents,0);
+ by('counter').textContent=items.length+' '+(items.length===1?'tag':'tags');
+ by('sum').textContent=money(total)+' inventory value';
+ draw();return ok
+}
+by('add').onclick=()=>{by('reset').textContent='Clear items';if(by('rows').children.length>=cap)return note('Row limit reached.',true);const row=makeRow();refresh();row.querySelector('input').focus()};
+by('reset').onclick=()=>{by('reset').textContent='Clear items';if(JSON.stringify(collect())!==JSON.stringify(example)&&!confirm('Clear all item rows?'))return;replaceRows([['','','','1']]);note('');by('rows').querySelector('input').focus()};
+by('rows').oninput=()=>{by('reset').textContent='Clear items';refresh()};
+by('market').oninput=by('currency').onchange=refresh;
+function prepare(){
+ 
+ let html='';for(let i=0;i<items.length;i+=12)html+='<section class="sheet">'+grid(items.slice(i,i+12))+'</section>';
+ by('printout').innerHTML=html;
+}
+window.onbeforeprint=prepare;window.onafterprint=()=>by('printout').replaceChildren();
+by('print').onclick=()=>{if(items.length){prepare();window.print()}};
+
+replaceRows(example);
+
+</script></body></html>

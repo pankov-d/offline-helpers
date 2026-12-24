@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Wedding Run Sheet — Vendor Timeline Planner</title>
+<meta name="description" content="Build a wedding day schedule from the ceremony time. Adjust durations, check the timing and print a day-of timeline. Runs privately in your browser.">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important} :root{--ink:#342743;--sub:#665973;--iris:#5d3984;--line:#ded7e6;--lilac:#eee7fa;--rose:#a93565;--leaf:#30725f;--display:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+body{margin:0;color:var(--ink);font:16px/1.48 "Avenir Next","Segoe UI",sans-serif;background:#fdfbff;-webkit-font-smoothing:antialiased}
+button,a,input,select,textarea{font:inherit;color:inherit}button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#fff;border:1px solid #cfc4db;padding:10px 15px;border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;line-height:20px;min-height:42px}
+button:hover,.btn:hover{border-color:var(--iris);background:var(--lilac)}button:disabled{opacity:.5;cursor:default}
+.primary{color:white;background:var(--iris);border-color:var(--iris)}.primary:hover{background:#462769}
+:focus-visible{outline:3px solid #9c68d9;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2,.word{font-family:var(--display);font-weight:500;line-height:1.13}
+.wrap{width:min(1140px,91%);margin:auto}header,.bar,.range,nav,.rowend,.actions{display:flex;align-items:center;gap:10px}header,.bar,.range,.actions{justify-content:space-between}
+header{padding:18px 0}.word{font-size:30px;letter-spacing:-1.3px;font-weight:600;display:flex;align-items:center;gap:9px}
+nav{flex-wrap:wrap;justify-content:end;gap:8px}.word svg{width:37px;height:40px}
+.banner{background:#ece6f9;position:relative;overflow:hidden;border-radius:22px;padding:33px 30% 29px 38px;min-height:163px;display:grid;align-content:center;gap:7px}
+h1{font-size:clamp(2rem,4.2vw,3.8rem);letter-spacing:-.043em;overflow-wrap:anywhere}
+.banner p{color:#5d456f;font-weight:500}.banner p span{white-space:nowrap}.banner p span:before{content:' · '}.banner svg{position:absolute;height:106%;width:32%;right:2%;bottom:-1%;overflow:visible}
+.layout{display:grid;grid-template-columns:276px minmax(0,1fr);gap:clamp(28px,5vw,75px);margin-top:33px;align-items:start}
+h2{font-size:29px;letter-spacing:-1px}.panel{padding:4px 0}
+label{display:block;font-weight:600;font-size:14px;margin:17px 0 0}
+input,select,textarea{display:block;border:1px solid #cfc4db;background:white;width:100%;min-width:0;max-width:100%;border-radius:8px;padding:9px 10px;font-size:16px;line-height:24px;font-weight:450;margin-top:5px}
+input[type=time],input[type=date]{-webkit-appearance:none;min-height:44px}
+small,.hint,footer{font-weight:450;color:var(--sub);font-size:14px;line-height:1.44}
+.hint{margin-top:11px}.option{display:flex;align-items:center;gap:8px}input[type=checkbox]{accent-color:var(--iris);margin:0;width:17px;height:17px}
+input[aria-invalid=true]{border-color:#b12441}#feedback{font-size:14px;color:#a72247;margin-top:12px}#feedback:empty{margin:0}
+.break{padding-top:18px;margin-top:21px;border-top:1px solid var(--line)}
+.bar{flex-wrap:wrap;margin-bottom:12px}.range{font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums;color:var(--sub);flex-wrap:wrap}.range b{font-weight:600;color:var(--ink)}
+#strip{display:flex;gap:2px;height:15px;overflow:hidden;border-radius:5px;margin:15px 0 8px}#strip span{min-width:1px}
+.before{--tone:#8262ac}.anchor{--tone:var(--rose)}.after{--tone:var(--leaf)}#strip span{background:var(--tone)}
+.key{display:flex;gap:17px;flex-wrap:wrap;font-size:13px;color:var(--sub)}.key span:before{content:'';display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--tone)}
+.labels,.row{display:grid;grid-template-columns:103px minmax(0,1fr) 100px ;gap:14px;align-items:center}
+.labels{padding:0 10px;margin:28px 0 6px;font-size:13px;color:var(--sub)}
+.row{border-top:1px solid var(--line);padding:16px 10px;position:relative;break-inside:avoid}
+.row.anchor{background:#fcf0f5}.row time{font-weight:650;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
+time span,time em{display:block}time span{font-size:13px;font-weight:450;color:var(--sub)}time em{font-size:12px;color:var(--rose);font-weight:600}
+.details{position:relative;padding-left:22px;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.details:before{content:'';position:absolute;top:-18px;bottom:-18px;left:4px;width:1px;background:#d3c7df}
+.details:after{content:'';position:absolute;top:7px;left:0;width:9px;height:9px;border-radius:100%;background:var(--tone)}
+.row:first-child .details:before{top:9px}.row:last-child .details:before{bottom:calc(100% - 9px)}
+.details b{font-size:17px;font-weight:600;letter-spacing:-.25px}.anchor b{color:var(--rose)}.details small{font-size:13px;overflow-wrap:anywhere}.who{color:#5a3876}.mins{display:flex;align-items:center;gap:6px;margin:0}.mins input{width:64px;text-align:right;padding:7px 4px;margin:0;font-size:15px}
+.paper,.paperHead{display:none}.notes{white-space:pre-line}.timeline{min-width:0}
+footer{padding:32px 0 45px;border-top:1px solid var(--line);margin-top:35px}
+
+
+.promo{padding:19px 17px;background:#eee7fa;border-radius:13px;margin-top:23px}.promo p{font-size:14px;margin:6px 0 15px}.promo a{width:100%}
+
+@media(max-width:930px){
+.layout{grid-template-columns:1fr;margin-top:22px;gap:24px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.fields>*{min-width:0}.break{padding-top:10px;margin-top:15px}
+.panel .hint{font-size:13px}.promo{margin-top:16px;padding:12px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px}.promo p{margin:0}.promo #buy{grid-column:2;grid-row:1/3}
+}
+@media(max-width:620px){
+.promo{display:none}
+.wrap{width:92%}.word{font-size:28px;gap:5px}.word svg{width:28px}.banner{padding:23px 16% 23px 20px;min-height:128px;border-radius:16px}.banner svg{width:142px;right:-40px;opacity:.82}.banner{padding-right:25%}.banner p{font-size:13px}.banner p span{display:block}.banner p span:before{content:''}.banner h1,.banner p{position:relative}
+header{padding:12px 0;flex-wrap:wrap}nav{width:100%;justify-content:start}nav{gap:6px}nav button,nav .btn{font-size:13px;padding:7px 10px;min-height:38px}
+.fields{gap:0 9px}.fields label{font-size:13px;margin-top:11px}.fields input{padding:8px 6px;font-size:15px}
+h2{font-size:25px}.labels,.row{grid-template-columns:76px minmax(0,1fr) 62px;gap:6px;padding-inline:0}.row{align-items:start;padding-block:12px}.row time{font-size:13px}.details{padding-left:12px}.details:after{width:7px;height:7px}.details:before{left:3px;top:-13px;bottom:-13px}.details b{font-size:15px}.details small{font-size:12px}
+.mins small{display:none}.mins input{width:100%}.key{gap:10px}.key span{font-size:12px}
+
+}
+@media print{
+@page{margin:14mm}
+body{background:white;color:#211733;font:10pt/1.35 Arial,sans-serif}
+.wrap{width:100%}header,.panel,.bar,.key,#strip,footer,dialog,.row button,.mins,.banner svg,#feedback{display:none!important}
+.banner{display:block;background:none;padding:0;min-height:0}.banner p{font-size:10pt}h1{font-size:25pt}.layout{display:block;margin:10pt 0}
+.labels,.row{display:grid;grid-template-columns:81pt 1fr 52pt;gap:9pt;align-items:start;margin:0;padding:4pt 0;break-inside:avoid}
+.row time,.details{grid-row:auto;grid-column:auto}.details{padding:0;gap:0}.details:before,.details:after{display:none}.details b{font-size:10.5pt;line-height:1.28}.row time,.range,.row small,.row time span,.labels{font-size:9pt;line-height:1.26}.paper,.paperHead{display:block}
+.paperHead{font-weight:600;font-size:12pt;overflow-wrap:anywhere}.range{margin:3pt 0}.row.anchor{background:none}#rows{display:block}
+}
+</style></head>
+<body><main class="wrap">
+<header><div class="word"><svg viewBox="0 0 44 44" fill="none" stroke="#67408f" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="25" r="13"/><circle cx="28" cy="25" r="13"/><path d="M22 8V1M15 9l-4-5M29 9l4-5"/></svg>Wedding Run Sheet</div>
+<nav>
+<a class="btn" id="shop" href="https://infantskull.gumroad.com/l/wedding-run-sheet" target="_blank" rel="noopener noreferrer">Pro · $15</a>
+<button class="primary" id="print">Print / PDF</button></nav></header>
+<section class="banner">
+<svg viewBox="0 0 310 180" aria-hidden="true" fill="none">
+<defs><g id="petal"><path d="M0 5C-19-3-18-22-12-27C-6-34-1-26 4-28C14-32 19-17 10-7Q6-2 0 5" fill="currentColor"/><path d="M0-1Q-6-9-5-18 M0-4L4-17" stroke="#54245c" opacity=".27"/></g>
+<g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/><circle r="8" fill="#f3bd6c"/><g fill="#70385d"><circle cx="4" cy="-2" r="2"/><circle cx="-3" cy="3" r="2"/><circle cx="-3" cy="-3" r="1.5"/><circle cy="1" r="1"/></g></g></defs>
+<g stroke="#39705a" stroke-width="2"><path d="M95 185Q113 117 229 32M117 185Q152 106 75 57M139 179Q167 140 248 125M108 184Q174 142 154 65"/></g>
+<g fill="#75a48d"><path d="M126 136Q114 84 54 95Q66 124 126 136M175 80Q191 24 164 5Q147 55 175 80M206 135Q239 95 285 107Q249 141 206 135"/><path d="M125 131Q171 121 150 70Q121 91 125 131M149 165Q189 146 222 170Q179 185 149 165M196 60Q233 52 254 73Q221 91 196 60" fill="#487b66"/></g>
+<use href="#bloom" color="#f0a3b8" transform="translate(82 61) rotate(26) scale(1.34)"/><use href="#bloom" color="#a98aca" transform="translate(232 34) scale(1.18)"/><use href="#bloom" color="#fffdf3" transform="translate(165 103) rotate(14) scale(1.45)"/><use href="#bloom" color="#e479a5" transform="translate(253 130) rotate(19) scale(.8)"/>
+</svg><h1 id="heading"></h1><p id="subtitle"></p></section>
+<div class="layout"><aside class="panel"><h2>Wedding details</h2>
+<div class="fields">
+<label>Couple<input id="names" maxlength="80" value="Alex &amp; Jamie"></label>
+<label>Wedding date<input id="date" type="date" value="2027-06-12" min="1000-01-01" max="9999-12-31"></label>
+<label>Ceremony starts<input id="ceremony" type="time" value="16:00" required></label>
+<label>Day starts<input id="start" type="time" required></label>
+</div>
+<p class="hint">Set the ceremony time to move the whole day. Changing the start adjusts the first event.</p>
+<label class="option"><input id="clock" type="checkbox"> Use 24-hour time</label>
+
+<div class="promo"><b>Need vendor schedules?</b><p>Edit events, save projects and print a separate schedule for each vendor in Pro.</p><div id="buy"></div></div>
+<p id="feedback" role="alert"></p>
+</aside>
+<section class="timeline"><div class="bar"><h2>Day-of timeline</h2></div>
+<div class="paperHead" id="paperHead"></div>
+<div id="strip" aria-hidden="true"></div>
+<div class="key"><span class="before">Preparation</span><span class="anchor">Ceremony</span><span class="after">Celebration</span></div>
+<div class="range" id="range"></div>
+<div class="labels"><span>Time</span><span>Event &amp; team</span><span>Minutes</span></div>
+<div id="rows"></div></section></div>
+<footer>Wedding Run Sheet — Vendor Timeline Planner · Free edition<br>All times are local to the venue. Events run in sequence. Allow time for travel and breaks. Changes stay in this tab until you close or reload it. Pro adds custom events, saved plans and vendor schedules.</footer>
+</main>
+
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const link=by('shop').cloneNode(false);
+link.removeAttribute('id');link.classList.add('primary');link.textContent='Get Pro · $15 once';
+by('buy').append(link);
+
+let events=[
+ ['Hair & makeup',150,'Garden suite','Stylist, Wedding party'],
+ ['Getting dressed',40,'Garden suite','Wedding party, Photographer'],
+ ['First look & portraits',45,'Orchard','Couple, Photographer'],
+ ['Travel to the venue',30,'Shuttle pickup','Driver, Wedding party, Couple'],
+ ['Guest arrival',30,'South lawn','Venue, Musician, Coordinator'],
+ ['Ceremony',30,'South lawn','Couple, Officiant, Photographer, Musician, Coordinator',true],
+ ['Family photographs',30,'Terrace','Family, Photographer, Couple'],
+ ['Cocktail hour',60,'West garden','Caterer, Venue, Musician'],
+ ['Welcome & dinner',90,'Glasshouse','Caterer, Venue, Coordinator'],
+ ['Toasts & cake',30,'Glasshouse','Coordinator, Photographer, Caterer'],
+ ['First dance',10,'Dance floor','Couple, DJ, Photographer'],
+ ['Open dancing',120,'Dance floor','DJ, Venue'],
+ ['Farewell & shuttle',20,'Front gate','Driver, Couple, Coordinator']
+].map(([title,duration,place,team,anchor=false])=>({title,duration,place,team,anchor,notes:''}));
+let origin=960;
+const minutes=s=>Number(s.slice(0,2))*60+Number(s.slice(3,5));
+const pad=n=>String(n).padStart(2,'0');
+const mod=n=>((n%1440)+1440)%1440;
+const clock=n=>pad(Math.floor(mod(n)/60))+':'+pad(mod(n)%60);
+function time(n){
+ const h=Math.floor(mod(n)/60), m=pad(mod(n)%60);
+ return by('clock').checked?clock(n):(h%12||12)+':'+m+(h<12?' AM':' PM');
+}
+function offset(n){
+ const d=Math.floor(n/1440);
+ return d===0?'':(d<0?'−':'+')+Math.abs(d)+' day'+(Math.abs(d)>1?'s':'');
+}
+const stamped=n=>time(n)+(offset(n)?' ('+offset(n)+')':'');
+const duration=n=> Math.floor(n/60)+'h '+n%60+'m';
+const feedback=t=>by('feedback').textContent=t;
+function dates(){
+ const names=by('names').value.trim(),d=by('date');
+ by('heading').textContent=names||'Wedding day';
+ const date=d.value&&d.validity.valid?new Date(d.value+'T12:00:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'}):'Wedding timeline';
+ by('subtitle').innerHTML=esc(date)+'<span> Ceremony at '+time(origin)+'</span>';
+}
+function getStart(){return origin-events.slice(0,events.findIndex(e=>e.anchor)).reduce((sum,e)=>sum+e.duration,0)}
+function render(){
+ dates();
+ const first=getStart(),anchor=events.findIndex(e=>e.anchor);
+ by('start').value=clock(first);by('start').disabled=anchor===0;
+ by('ceremony').value=clock(origin);
+ let cursor=first;
+ const all=events.map((e,i)=>{const a=cursor;cursor+=e.duration;return {...e,i,a,b:cursor,phase:i<anchor?'before':i===anchor?'anchor':'after'}});
+ let visible=all,selection='';
+ 
+ by('paperHead').textContent=selection?'Schedule for '+selection:'Wedding day schedule';
+ by('strip').innerHTML=all.map(e=>'<span class="'+e.phase+'" title="'+esc(e.title+' · '+stamped(e.a))+'" style="flex:'+e.duration+';opacity:'+(visible.includes(e)?1:.15)+'"></span>').join('');
+ const a=visible[0].a,b=visible[visible.length-1].b;
+ by('range').innerHTML='<b>'+stamped(a)+' – '+stamped(b)+'</b><span>'+visible.length+(visible.length===1?' event':' events')+' · '+duration(b-a)+' span</span>';
+ by('rows').innerHTML=visible.map(e=>'<div class="row '+e.phase+'"><time>'+time(e.a)+(offset(e.a)?'<em>'+offset(e.a)+'</em>':'')+'<span>to '+stamped(e.b)+'</span></time>'+
+ '<div class="details"><b>'+esc(e.title)+'</b>'+(e.place?'<small>'+esc(e.place)+'</small>':'')+(e.team?'<small class="who">'+esc(e.team)+'</small>':'')+(e.notes?'<small class="notes">'+esc(e.notes)+'</small>':'')+'</div>'+
+ '<label class="mins"><input type="number" min="1" max="720" aria-label="Minutes for '+esc(e.title)+'" data-idx="'+e.i+'" value="'+e.duration+'"><small>min</small></label><span class="paper">'+e.duration+'</span>'+
+ 
+ '</div>').join('');
+}
+function changed(){feedback('');}
+by('names').oninput=by('date').oninput=()=>{changed();dates()};
+by('clock').onchange=()=>{changed();render()};
+by('ceremony').onchange=()=>{
+ if(!by('ceremony').value){feedback('Choose a ceremony time.');render();return}
+ origin=minutes(by('ceremony').value);changed();render();
+};
+by('start').onchange=()=>{
+ const v=by('start').value, span=mod(getStart()+events[0].duration-minutes(v));
+ if(!v||span<1||span>720){feedback('Choose a start 1–720 minutes before the second event, or shorten the later events.');render();return}
+ events[0].duration=span;changed();render();
+};
+by('rows').onchange=ev=>{
+ const el=ev.target;if(!el.matches('[data-idx]'))return;
+ const idx=Number(el.dataset.idx),n=Number(el.value);
+ if(!Number.isInteger(n)||n<1||n>720){el.value=events[idx].duration;feedback('Use a whole number from 1 to 720 minutes.');return}
+ events[idx].duration=n;changed();const focused=document.activeElement===el;render();
+ if(focused)by('rows').querySelector('[data-idx="'+idx+'"]').focus({preventScroll:true});
+};
+by('rows').onkeydown=ev=>{if(ev.key==='Enter'&&ev.target.matches('[data-idx]'))ev.target.blur()};
+by('print').onclick=()=>window.print();
+
+render();
+</script></body></html>
