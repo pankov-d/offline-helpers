@@ -121,9 +121,29 @@ details p{margin:8px 0}
   .sheet:last-child{break-after:auto}
   .tag{break-inside:avoid}
 }
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a><header><div class="wrap"><div class="brand"><svg viewBox="0 0 46 42" aria-hidden="true"><path fill="#f3ac80" d="M3 9Q3 6 6 6H21L37 22 21 38 3 20Z"/><path fill="#5438b7" d="M22 1H38Q42 1 42 5V21L25 39Q22 42 19 39L6 26Q3 23 6 20Z"/><circle cx="33" cy="10" r="3" fill="white"/><path stroke="white" fill="none" stroke-width="2.5" d="M12 21 22 31"/></svg>Shared Booth Tags <small>Free</small></div>
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script><header><div class="wrap"><div class="brand"><svg viewBox="0 0 46 42" aria-hidden="true"><path fill="#f3ac80" d="M3 9Q3 6 6 6H21L37 22 21 38 3 20Z"/><path fill="#5438b7" d="M22 1H38Q42 1 42 5V21L25 39Q22 42 19 39L6 26Q3 23 6 20Z"/><circle cx="33" cy="10" r="3" fill="white"/><path stroke="white" fill="none" stroke-width="2.5" d="M12 21 22 31"/></svg>Shared Booth Tags <small>Free</small></div>
 <a href="#offer" class="btn">Full version · $15</a>
 
 </div></header>
@@ -168,7 +188,7 @@ let items=[],page=0,prefix='FAIR',total=0;
 const cap=12;
 function note(msg,bad=false){
  let el=by('notice');
- 
+
  el.textContent=msg;el.className=bad?'bad':''
 }
 function money(n){return symbols[by('currency').value]+(n/100).toFixed(2)}
@@ -213,11 +233,11 @@ function tag(x){
 function grid(list,blank=false){return '<div class="grid">'+list.map(tag).join('')+(blank?'<div class="blank"></div>'.repeat(12-list.length):'')+'</div>'}
 function draw(){
  const pages=Math.max(1,Math.ceil(items.length/12));page=Math.max(0,Math.min(pages-1,page));
- 
+
  by('preview').innerHTML=items.length?grid(items.slice(page*12,page*12+12),true):'<div class="empty">Add valid items to preview your tags.</div>';
 }
 function refresh(){
- 
+
  items=[];note('');let ok=false;
  try{
   if(!validText(by('market').value,24))fail('Enter a market name up to 24 characters.');
@@ -236,7 +256,7 @@ by('reset').onclick=()=>{by('reset').textContent='Clear items';if(JSON.stringify
 by('rows').oninput=()=>{by('reset').textContent='Clear items';refresh()};
 by('market').oninput=by('currency').onchange=refresh;
 function prepare(){
- 
+
  let html='';for(let i=0;i<items.length;i+=12)html+='<section class="sheet">'+grid(items.slice(i,i+12))+'</section>';
  by('printout').innerHTML=html;
 }

@@ -134,11 +134,31 @@ summary{font-weight:700;color:var(--blue)}
   #sheet{box-shadow:none}
   .frame,#proof{padding:0;border:0}
   tr{break-inside:avoid}
-  
+
 }
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a><header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="31" height="24" rx="3" fill="#ffdb58"/><rect x="2" y="3" width="31" height="25" rx="2" fill="#153fb4"/><path stroke="#fff" d="M17.5 4v24M3 15.5h29" stroke-dasharray="3 2" stroke-width="1.5"/><path fill="#fff" d="M6 7h8v5H6zm16 12h7v5h-7z"/></svg>Cut Stack Numbers <small>Free</small></div>
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script><header><div class="wrap"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="12" width="31" height="24" rx="3" fill="#ffdb58"/><rect x="2" y="3" width="31" height="25" rx="2" fill="#153fb4"/><path stroke="#fff" d="M17.5 4v24M3 15.5h29" stroke-dasharray="3 2" stroke-width="1.5"/><path fill="#fff" d="M6 7h8v5H6zm16 12h7v5h-7z"/></svg>Cut Stack Numbers <small>Free</small></div>
 <div class="line"><a href="#help" id="tips">How to merge</a><a href="#offer" class="btn">Full version · $19</a></div>
 </div></header>
 <main class="wrap">
@@ -197,16 +217,16 @@ let job=null,selected=0,which=0;
 function plan(){
  const first=int('first',0,999999999),last=int('last',0,999999999),count=last-first+1;
  if(count<=0)error('The last number must be at least the first.','last');
- 
+
  if(count>1000)error('Use up to 1,000 pieces per file in this edition.','last');
  const rows=2,cols=2,order=[0,1,2,3],label=n=>String(n);
- 
- 
+
+
  const slots=rows*cols,sheets=Math.ceil(count/slots);
  const names=Array.from({length:slots},(_,i)=>'R'+(Math.floor(i/cols)+1)+'C'+(i%cols+1));
  const header=names.flatMap(name=>[name]);
  const batches=[];
- 
+
  for(let offset=0;offset<sheets;){
   const n=sheets;
   const pages=Array.from({length:n},()=>Array(slots).fill(null));
@@ -217,7 +237,7 @@ function plan(){
    for(let p=0;p<used;p++)pages[p][cell]=start+p;
    piles.push({rank:rank+1,cell,used,blank:n-used,start:used?start:null,end:used?start+used-1:null})
   }
-  
+
   batches.push({offset,pages,piles});offset+=n
  }
  // Check the actual matrix in pickup and physical output order. Zero is a valid number.
@@ -260,7 +280,7 @@ function proof(){
  by('sheets').textContent=fmt(job.sheets);
  by('blanks').textContent=fmt(job.blanks);
  by('valid').textContent='✓ All '+fmt(job.count)+' numbers in sequence';
- 
+
  by('guide').textContent='Place the '+('first')+' CSV sheet '+('')+'on top, all faces up. Cut the stack. Keep each pile in order and place each next pile underneath. Remove the blank pieces.'+('');
  by('collection').innerHTML=b.piles.map(x=>'<tr><td>'+x.rank+'</td><td><code>'+pos(x.cell)+'</code></td><td><code>'+(number(x.start)||'—')+'</code></td><td><code>'+(number(x.end)||'—')+'</code></td><td>'+x.used+'</td><td>'+x.blank+'</td></tr>').join('');
  paint()
@@ -273,7 +293,7 @@ function update(){
  by('preview').hidden=by('proof').hidden=!job;by('fallback').hidden=!!job;
  if(!job)return;
  which=selected=0;
- 
+
  proof()
 }
 function send(rows,kind){

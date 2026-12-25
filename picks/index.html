@@ -109,9 +109,29 @@ footer{padding:22px 0 35px;font-size:13px;color:var(--quiet)}
 @media(max-width:920px){.work{display:block}aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);margin-bottom:15px}aside>section+section{border-top:0;border-left:1px solid var(--rule)}.top .intro{max-width:100%}.top{padding:22px 0 17px;gap:12px}#message{grid-column:1/-1}.logo small{display:none}}
 @media(max-width:680px){aside{display:block}aside>section+section{border-left:0;border-top:1px solid var(--rule)}header .wrap{min-height:57px}.logo{font-size:20px;gap:6px}.logo svg{width:27px;height:27px}.action{font-size:12px;padding:8px;min-height:34px}header .private{font-size:12px}.row.head{display:none}.row{grid-template-columns:minmax(0,1fr) auto;gap:7px;font-size:14px}.row .result{grid-column:1/-1}.row .state{grid-area:1/2}.row .votes{grid-column:1/-1}.filters{gap:3px;padding-block:8px}.filters button{padding:5px 7px}.title{gap:9px}.title button{padding:8px 10px}textarea,input,.toolbar select,.choice{font-size:16px}.toolbar select{width:100%}.banner{padding:17px;gap:9px}.title h2{font-size:20px}.top .inline{width:100%}.top .inline button{flex:1}.wrap{width:93%}.row{padding-block:12px}}
 @media(max-width:390px){.logo{font-size:18px}.logo svg{width:23px}.private svg{display:none}.title .inline{gap:6px}.title button{font-size:13px}}
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a><header><div class="wrap">
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script><header><div class="wrap">
 <div class="logo"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><rect x="3" y="6" width="30" height="24" rx="4"/><path d="M7 17h3m16 0h3"/><path d="m12 18 4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>PickLedger<small>Photo Selection Matcher</small></div>
 
 <a class="action" href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Get Pro · $19</a>
@@ -213,10 +233,10 @@ function loadSources(){
 }
 function list(name,value=''){
   const group=document.createElement('div');group.className='group';
-  
+
   const box=document.createElement('textarea');box.value=value;box.rows=3;box.spellcheck=false;box.placeholder="DSC_0042.jpg, DSC_0104.jpg";box.setAttribute('aria-label','Client picks');
   group.append(box);inputs.append(group);
-  
+
   return box;
 }
 function clearFolderError(){
@@ -229,10 +249,10 @@ function refresh(){
     if(!$('#folderError').hidden)throw Error('Choose a valid folder, edit the source filenames or restore the previous source.');
     loadSources();
     const found=new Map(),groups=[...inputs.children];
-    
+
     let total=0;
     groups.forEach((g,index)=>{
-      
+
       const lines=parse(g.querySelector('textarea').value);total+=lines.length;
       if(total>50000)throw Error('Use at most 50,000 requested filenames in total.');
       for(const token of lines){
@@ -242,18 +262,18 @@ function refresh(){
         found.get(key).votes.add(index);
       }
     });
-    
+
     items=[...found.values()];update();
   }catch(e){valid=false;items=[];$('#message').textContent=e.message;update()}
 }
 function update(){
   const q=$('#find').value.trim().toLowerCase(),counts={all:0,ready:0,choose:0,missing:0};
-  
+
   shown=[];
   for(const row of items){
     row.chosen=row.paths.length===1?row.paths[0]:'';
     row.status=row.chosen?'ready':row.paths.length?'choose':'missing';
-    
+
     if(q&&!row.base.toLowerCase().includes(q)&&!row.paths.some(p=>p.toLowerCase().includes(q)))continue;
     counts.all++;counts[row.status]++;
     if(mode==='all'||mode===row.status)shown.push(row);
@@ -267,23 +287,23 @@ function update(){
     const r=shown[n],path=r.chosen,base=path.split(/[\\/]/).pop();
     let result=path?'<b>'+esc(base)+'</b><span class="path">'+esc(path.slice(0,-base.length))+'</span>':r.paths.length?'<span>'+r.paths.length+' candidates</span>':'<small>No matching file</small>';
     if(r.paths.length>1){
-      
+
       result='<details style="margin:0"><summary>'+r.paths.length+' candidates</summary>'+r.paths.map(p=>'<small class="path">'+esc(p)+'</small>').join('')+'</details>';
     }
     rows+='<div class="row data"><div>'+esc(r.base)+'</div>'+
-    
+
     '<div class="result">'+result+'</div><div class="state"><span class="chip '+r.status+'">'+flags[r.status]+'</span></div></div>';
   }
   $('#table').innerHTML=shown.length?rows:'<p class="empty">'+(!valid?'Fix the input to see your report.':items.length?'No picks fit these filters. <button id="clear">Show all</button>':'Paste your selections to start matching.')+'</p>';
   $('#feedback').textContent=shown.length?(start+1)+'–'+end+' of '+shown.length+' picks':'0 picks';
   $('#next').disabled=end===shown.length;$('#prev').disabled=!page;
-  
+
   if($('#clear'))$('#clear').onclick=()=>{clearFilters();update()};
 }
 function clearFilters(){mode='all';page=0;$('#find').value='';}
 function changed(reset){
   dirty=true;sample=false;$('#sampleTag').hidden=true;$('#load').disabled=false;page=0;
-  
+
 }
 $('#keep').onclick=()=>{clearFolderError();refresh()};
 function init(example){
@@ -293,7 +313,7 @@ function init(example){
   $('#src').value=example?'Studio A/DSC_0188.NEF\nStudio A/DSC_0201.NEF\nStudio A/DSC_0217.NEF\nStudio B/DSC_0217.ARW\nStudio B/DSC_0243.ARW\nStudio B/DSC_0251.ARW\nStudio A/DSC_0269.NEF\nStudio A/DSC_0282.NEF\nStudio A/DSC_0289.NEF':'';
   $('#type').value='all';$('#manual').open=!example;
   inputs.innerHTML='';list(example?'Maya':'Client 1',example?'DSC_0188.jpg, DSC_0201.jpg, DSC_0217.jpg, DSC_0220.jpg, DSC_0243.jpg, DSC_0251.jpg':'');
-  
+
   refresh();
 }
 $('#folder').onclick=()=>{

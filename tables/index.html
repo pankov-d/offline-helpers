@@ -64,9 +64,29 @@ html,body{margin:0!important;padding:0!important;background:white}
 .sheet:last-child{break-after:auto}
 .card{width:90mm;height:80mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a><main id="app" class="wrap">
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script><main id="app" class="wrap">
 <header><div class="logo"><svg viewBox="0 0 50 42" aria-hidden="true"><path d="M4 35L16 5H43L31 35Z" fill="#115d4c"/><path d="M43 5L49 35H31Z" fill="#ddb067"/><path d="M10 19L16 5H43L37 19Z" fill="#7daf95"/><path d="M14 19h23" stroke="white" stroke-dasharray="3 2"/></svg>Table Card Press</div>
 
 <a id="buy" class="btn" href="https://infantskull.gumroad.com/l/table-card-press?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Get Pro · $19</a>
@@ -118,7 +138,7 @@ const sprig='<g fill="currentColor"><path d="M351 93 Q439 73 545 96" fill="none"
 const garden={ink:'#153e34',accent:'#38775b',font:serif,art:sprig};
 function design(){
  return {...garden,font:by('font').value==='sans'?sans:serif};
- 
+
 }
 function tableLabel(t){return /^\d+$/.test(t)?'Table '+t:t}
 function fit(row,style){
@@ -160,7 +180,7 @@ function sheet(index){
 function draw(){
  const pages=Math.ceil(selected.length/6);
  page=Math.max(0,Math.min(pages-1,page));
- 
+
  by('preview').innerHTML=pages?sheet(page):'<p class="empty">Add guest names to preview the sheet.</p>';
 }
 
@@ -170,7 +190,7 @@ function parse(s){
  for(const [i,line] of s.replace(/^\ufeff/,'').split(/\r\n?|\n/).entries()){
   if(!line.trim())continue;
   const cells=(line.split('|')).map(v=>v.trim().replace(/ +/g,' '));
-  
+
   if(cells.length>2||!cells[0]||cells.some(t=>/[\x00-\x1F\x7f]/.test(t)))throw Error('Line '+(i+1)+' · Use a guest name and an optional table only.');
   if(cells[0].length>120||(cells[1]||'').length>50)throw Error('Line '+(i+1)+' · This entry is too long. Shorten it before printing.');
   result.push({name:cells[0],table:cells[1]||'',line:i+1});
@@ -207,7 +227,7 @@ function render(reset=false){
  const count=selected.length;
  by('summary').textContent=count+' card'+(count===1?'':'s')+' on '+Math.ceil(count/6)+' sheet'+(count>6||!count?'s':'');
  by('showPrint').disabled=!count;
- 
+
  draw();
 }
 function replace(s){

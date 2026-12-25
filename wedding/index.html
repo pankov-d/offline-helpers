@@ -75,9 +75,29 @@ body{background:white;color:#211733;font:10pt/1.35 Arial,sans-serif}
 .row time,.details{grid-row:auto;grid-column:auto}.details{padding:0;gap:0}.details:before,.details:after{display:none}.details b{font-size:10.5pt;line-height:1.28}.row time,.range,.row small,.row time span,.labels{font-size:9pt;line-height:1.26}.paper,.paperHead{display:block}
 .paperHead{font-weight:600;font-size:12pt;overflow-wrap:anywhere}.range{margin:3pt 0}.row.anchor{background:none}#rows{display:block}
 }
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a><main class="wrap">
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script><main class="wrap">
 <header><div class="word"><svg viewBox="0 0 44 44" fill="none" stroke="#67408f" stroke-width="2.5" aria-hidden="true"><circle cx="16" cy="25" r="13"/><circle cx="28" cy="25" r="13"/><path d="M22 8V1M15 9l-4-5M29 9l4-5"/></svg>Wedding Run Sheet</div>
 <nav>
 <a class="btn" id="shop" href="https://infantskull.gumroad.com/l/wedding-run-sheet?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">Pro · $15</a>
@@ -168,7 +188,7 @@ function render(){
  let cursor=first;
  const all=events.map((e,i)=>{const a=cursor;cursor+=e.duration;return {...e,i,a,b:cursor,phase:i<anchor?'before':i===anchor?'anchor':'after'}});
  let visible=all,selection='';
- 
+
  by('paperHead').textContent=selection?'Schedule for '+selection:'Wedding day schedule';
  by('strip').innerHTML=all.map(e=>'<span class="'+e.phase+'" title="'+esc(e.title+' · '+stamped(e.a))+'" style="flex:'+e.duration+';opacity:'+(visible.includes(e)?1:.15)+'"></span>').join('');
  const a=visible[0].a,b=visible[visible.length-1].b;
@@ -176,7 +196,7 @@ function render(){
  by('rows').innerHTML=visible.map(e=>'<div class="row '+e.phase+'"><time>'+time(e.a)+(offset(e.a)?'<em>'+offset(e.a)+'</em>':'')+'<span>to '+stamped(e.b)+'</span></time>'+
  '<div class="details"><b>'+esc(e.title)+'</b>'+(e.place?'<small>'+esc(e.place)+'</small>':'')+(e.team?'<small class="who">'+esc(e.team)+'</small>':'')+(e.notes?'<small class="notes">'+esc(e.notes)+'</small>':'')+'</div>'+
  '<label class="mins"><input type="number" min="1" max="720" aria-label="Minutes for '+esc(e.title)+'" data-idx="'+e.i+'" value="'+e.duration+'"><small>min</small></label><span class="paper">'+e.duration+'</span>'+
- 
+
  '</div>').join('');
 }
 function changed(){feedback('');}

@@ -108,9 +108,29 @@ aside p{font-size:14px;color:var(--dim);margin-top:9px}
   #tiles{max-height:238px}.title #download{min-height:34px}#pageInfo{font-size:14px}
 }
 @media(max-width:360px){.head button{padding-inline:7px}.brand{font-size:19px}.cta{font-size:12px}.pill{font-size:12px}.tools button{padding-inline:8px}}
-</style><style>#helpers-home{display:none}@media screen and (display-mode:standalone){#helpers-home{display:block;background:#152f38;color:white;font:600 15px/1.5 system-ui;text-decoration:none;padding:12px 5%}}</style>
+</style><style>#helpers-home{display:none}
+@media screen{
+#helpers-home[data-web]{display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:none;padding:11px 5%;min-height:44px}
+#helpers-home span{color:#a4e7d0}
+#helpers-home:hover span{text-decoration:underline;text-underline-offset:3px}
+#helpers-home:focus-visible{outline:3px solid #ffc776;outline-offset:-4px}
+}</style>
 </head>
-<body><a href="../" id="helpers-home">← Offline Helpers</a>
+<body><a href="../" id="helpers-home" rel="noopener noreferrer">Offline Helpers<span>All 9 free tools ↗</span></a><script>(() => {
+  const link = document.getElementById('helpers-home');
+  if (!/^https?:$/.test(location.protocol)) {
+    link.remove();
+    return;
+  }
+  if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+    link.textContent = '← Offline Helpers';
+  } else {
+    link.target = '_blank';
+    link.setAttribute('aria-label', 'Offline Helpers, all 9 free tools (opens in a new tab)');
+  }
+  link.setAttribute('data-web', '');
+})();</script>
 <header><div class="wrap"><div class="brand">
 <svg viewBox="0 0 42 42" aria-hidden="true"><g fill="#80385e"><path id="petal" d="M21 21Q3-2 21 1Q39-2 21 21"/><use href="#petal" transform="rotate(90 21 21)"/><use href="#petal" transform="rotate(180 21 21)"/><use href="#petal" transform="rotate(270 21 21)"/></g><circle cx="21" cy="21" r="6" fill="#ffb951"/></svg>
 Repeatfolio<small>Pattern Seam Proof</small></div>
@@ -246,36 +266,36 @@ async function prepare(item){
   const b=await decode(item);
   try{
     const w=b.width,h=b.height;
-    
+
     return Object.assign(item,{w,h,scale:0,x:0,y:0});
   }finally{release(b)}
 }
 async function selectTile(i,next=tiles){
   const b=await decode(next[i]);release(active);active=b;tiles=next;index=i;
-  
+
   show();
 }
 function show(){
   $('#name').textContent=cur().name;$('#name').title=cur().name;$('#size').textContent=cur().w+' × '+cur().h;
-  
+
   for(const k of ['clean','flaw'])$('#'+k).setAttribute('aria-pressed',String(cur().mock&&cur().gap===(k==='flaw')));
   draw();
 }
 async function load(files,append=false){
   if(!files.length)return;
   if(files.length!==1)throw Error('Choose a single image. The previous preview is still open.');
-  
+
   const pending=[];
   for(const f of files){
     try{pending.push(await prepare({file:f,name:f.name,mock:false}))}
     catch(e){throw Error(f.name+' — '+e.message+' Previous preview retained.')}
   }
-  
+
   await selectTile(0,pending);
   samples=false;
 }
 async function demo(gap=false){
-  
+
   await selectTile(0,[await prepare({mock:true,n:0,gap,name:gap?'Sunwheel · gap':'Sunwheel · sample'})]);
   samples=true;
 }
@@ -306,7 +326,7 @@ const high=()=>Math.max(8,fitScale()*3);
 function draw(){
   if(!active)return;
   const w=stage.width,h=stage.height,t=cur();
-  
+
   const s=t.scale||fitScale();
   $('#zoom').value=Math.round(1000*Math.log(s/low())/Math.log(high()/low()));
   $('#level').value=(s*100).toLocaleString('en-US',{maximumFractionDigits:s<.1?1:0})+'%';
