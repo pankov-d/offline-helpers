@@ -9,6 +9,22 @@
   "display": "standalone",
   "background_color": "#fcfdfb",
   "theme_color": "#152f38",
+  "screenshots": [
+    {
+      "src": "./gallery-wide.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Offline Helpers with tools for merging CSV files, making PDFs and tracking class payments"
+    },
+    {
+      "src": "./gallery-narrow.png",
+      "sizes": "412x744",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile view of Offline Helpers with options to open SheetStitch or save it as an HTML file"
+    }
+  ],
   "icons": [
     {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png"}
