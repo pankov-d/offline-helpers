@@ -21,7 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The nine Offline Helpers for data, PDFs, classes, photography, events and print">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%2314313a' rx='10'/%3E%3Cpath d='M10 12h12v17H10z' fill='%23fbc16b' transform='rotate(-18 16 21)'/%3E%3Cpath d='M17 9h14v19H17z' fill='%23a4e7d0' transform='rotate(12 24 19)'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#152f38;--muted:#445e65;--hair:#d1dcda;--soft:#f4f7f5}
@@ -39,6 +39,20 @@ header nav{display:flex;gap:clamp(15px,3vw,34px);align-items:center}
 .intro{gap:32px;padding:clamp(34px,4.7vw,68px) 0 clamp(30px,3.8vw,54px);align-items:end}
 h1{font-size:clamp(3.2rem,5.6vw,5.15rem);font-weight:690;letter-spacing:-.069em;line-height:.99;max-width:14ch;text-wrap:balance}
 .intro p{max-width:37ch;padding-bottom:3px;font-size:clamp(17px,1.55vw,21px);line-height:1.45;color:var(--muted)}
+.finder{border-block:1px solid var(--hair);margin:0 0 clamp(24px,3vw,42px)}
+.finder summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 0;font-size:17px;font-weight:650;letter-spacing:-.02em}
+.finder summary::-webkit-details-marker{display:none}
+.finder summary:focus-visible{outline:3px solid #266aba;outline-offset:3px}
+.finder summary span{color:var(--muted);font-size:14px;letter-spacing:0;font-weight:500}
+.finder summary:after{content:'';margin-left:auto;margin-right:8px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.finder[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.finder nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(18px,3vw,42px);padding-bottom:18px}
+.finder h2{font-size:18px;margin:12px 0 8px;letter-spacing:-.025em}
+.finder a{padding:10px 0;display:block;font-size:15px;line-height:1.4;border-top:1px solid var(--hair);text-decoration:none;font-weight:600}
+.finder a:hover{color:#166a64;text-decoration:underline;text-underline-offset:3px}
+.finder small{display:block;color:var(--muted);font-size:13px;font-weight:450;margin-top:3px}
+.finder p{color:var(--muted);font-size:14px;padding-bottom:18px}
+@media(max-width:720px){.finder nav{grid-template-columns:1fr;padding-bottom:8px}.finder h2{margin-top:16px}.finder summary{font-size:16px;gap:8px}.finder summary span{font-size:13px}}
 .collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,42px)}
 article{display:flex;flex-direction:column;position:relative}
 .art{display:block;width:100%;height:auto;border-radius:20px;overflow:hidden}
@@ -125,6 +139,34 @@ footer{display:block}footer a{display:block;margin-top:8px}
 <h1>Free tools that work offline.</h1>
 <p>Try a sample, then use your own details. Each tool runs in your browser and keeps your work on your device.</p>
 </section>
+<details class="finder">
+<summary>Find a tool by task <span>13 free tools</span></summary>
+<nav aria-label="Tools by task">
+<div>
+<h2>Files and classes</h2>
+<a href="./merge/">Combine CSV files by column name<small>SheetStitch</small></a>
+<a href="./pages/">Turn images into one PDF<small>PageBatch</small></a>
+<a href="./classes/">Track class payments<small>ClassRelay</small></a>
+<a href="./picks/">Match client picks to original photos<small>PickLedger</small></a>
+</div>
+<div>
+<h2>Print and events</h2>
+<a href="./booth/">Print price tags with tear-off stubs<small>Shared Booth Tags</small></a>
+<a href="./stack/">Number tickets in cutting order<small>Cut Stack Numbers</small></a>
+<a href="./tiles/">Check a pattern for visible seams<small>Repeatfolio</small></a>
+<a href="./wedding/">Plan a wedding timeline<small>Wedding Run Sheet</small></a>
+<a href="./tables/">Print folded place cards<small>Table Card Press</small></a>
+</div>
+<div>
+<h2>Separate tools · Online first</h2>
+<a href="https://pankov-d.github.io/id-sieve/" rel="noreferrer">Remove duplicate IDs and split a CSV<small>ID Sieve ↗</small></a>
+<a href="https://pankov-d.github.io/sku-check/" rel="noreferrer">Find missing or swapped product photos<small>SKU Photo Check ↗</small></a>
+<a href="https://pankov-d.github.io/attendance/" rel="noreferrer">Calculate attendance by student<small>Lesson Tally ↗</small></a>
+<a href="https://pankov-d.github.io/handoff-sheet/" rel="noreferrer">Make an n8n setup guide<small>Handoff Sheet ↗</small></a>
+</div>
+</nav>
+<p>Use <strong>Save all nine offline</strong> for the tools pictured below. Open the other four online first.</p>
+</details>
 <section class="collection" aria-label="Choose a free tool">
 <!-- office tools -->
 <article>
