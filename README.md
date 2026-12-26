@@ -11,8 +11,22 @@ Nine free, single-file browser tools. Try the sample in each one, or open a save
 | [Shared Booth Tags](https://pankov-d.github.io/offline-helpers/booth/) | Enter maker IDs, prices and quantities. Print up to 12 price tags with detachable stubs on A4 or US Letter paper. |
 | [Wedding Run Sheet](https://pankov-d.github.io/offline-helpers/wedding/) | Set a ceremony time and adjust event durations. Print the day’s timeline or save it as a PDF using your browser. |
 | [Repeatfolio](https://pankov-d.github.io/offline-helpers/tiles/) | Preview a repeating image and move its seams into view. Check the edges before you send a pattern to print. |
-| [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) | Build a CSV of serial numbers for printing several items per page. Check the order after cutting the sheets into stacks. |
+| [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) | Print a ten-ticket test or export a four-up numbering CSV for up to 1,000 pieces. |
 | [Table Card Press](https://pankov-d.github.io/offline-helpers/tables/) | Lay out folded place cards with guest names on both sides. Print a sample sheet on A4 or US Letter. |
+
+## Check ticket numbering before a print run
+
+Open [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) and choose **Print 3 test sheets**. Print single-sided on A4 or Letter in portrait. Place sheet 1 face up on top, then sheets 2 and 3 underneath, also face up. Cut the stack along the two dashed lines.
+
+| Sheet | Top left | Top right | Bottom left | Bottom right |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | 4 | 7 | 10 |
+| 2 | 2 | 5 | 8 | Discard |
+| 3 | 3 | 6 | 9 | Discard |
+
+Keep the piles in order, with pile 1 on top and pile 4 on the bottom. Remove the two pieces marked **Discard**. The remaining tickets should read from 1 to 10.
+
+Try a different range of up to 12 numbers for a paper test. For a production run, enter the full range and download the CSV. Use one record per page in your layout, mapping each column to a position on the sheet. The test only checks numbering and cut order. Supply your own artwork.
 
 ## Use a tool offline
 

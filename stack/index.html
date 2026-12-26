@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-<meta name="description" content="Generate a cut-and-stack numbering CSV for data merge. Preview the numbers on each sheet and check how the cut piles go together.">
+<meta name="description" content="Number tickets four per sheet in cutting order. Print a 10-ticket test on three sheets, then download a cut-and-stack CSV for up to 1,000 pieces.">
 <title>Cut and Stack Numbering CSV Generator | Cut Stack Numbers</title>
 <link rel="canonical" href="https://pankov-d.github.io/offline-helpers/stack/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pankov-d.github.io/offline-helpers/stack/">
 <meta property="og:title" content="Cut and Stack Numbering CSV Generator | Cut Stack Numbers">
-<meta property="og:description" content="Generate a cut-and-stack numbering CSV for data merge. Preview the numbers on each sheet and check how the cut piles go together.">
+<meta property="og:description" content="Number tickets four per sheet in cutting order. Print a 10-ticket test on three sheets, then download a cut-and-stack CSV for up to 1,000 pieces.">
 <meta property="og:image" content="https://pankov-d.github.io/offline-helpers/stack/preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -135,6 +135,24 @@ summary{font-weight:700;color:var(--blue)}
   #proof .line{gap:4px}
   th,td{padding:9px 8px}
 }
+#pressTest{display:none}
+#pressHint{margin-top:7px}
+@media print{
+  @page testpage{size:portrait;margin:12mm}
+  body.testing{background:white}
+  body.testing main{display:none}
+  body.testing #pressTest{display:block;page:testpage}
+  .testPage{break-inside:avoid;display:grid;grid-template:1fr 1fr / 1fr 1fr;height:calc(100vh - 1px)}
+  .testPage+.testPage{break-before:page}
+  .testPage section{display:flex;flex-direction:column;justify-content:space-between;padding:10mm 7mm;align-items:center;font:700 11pt/1.2 Arial,sans-serif}
+  .testPage section:nth-child(odd){border-right:1pt dashed #555}
+  .testPage section:nth-child(-n+2){border-bottom:1pt dashed #555}
+  .testPage code{letter-spacing:.08em}
+  .testPage strong{font:700 52pt/1 monospace;color:#143991}
+  .testPage strong.long{font-size:30pt}
+  .testPage strong.discard{font:700 19pt/1 Arial,sans-serif;color:#555;letter-spacing:.07em}
+  .testPage span{font-size:9pt;letter-spacing:.09em;border-top:1pt solid currentColor;padding-top:3mm}
+}
 @media print{
   header,footer,#foot,#controls,#help,.btn,button,#sheetbar .controls{display:none!important}
   .wrap{width:100%}
@@ -181,10 +199,11 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 
 </fieldset>
 <div id="run"><div id="notice" role="status" aria-live="polite"></div><button id="download" class="primary">Download merge CSV</button></div>
-<div class="line" id="sample"><button class="ghost" id="example">Try 10 pieces on 3 sheets</button><button class="ghost" id="reset">Reset</button></div>
-<section id="offer"><h2>Finishing more than one stack?</h2>
-<p>Set a cutter limit, pick a grid up to 8 × 8, repeat serials on stubs and check each lift before printing. Includes separate CSVs for each lift and a printable collection plan.</p>
-<a class="primary btn" href="https://infantskull.gumroad.com/l/cut-stack-numbers?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer" target="_blank">Get the offline app · $19</a></section>
+<div class="line" id="sample"><button id="testRun" aria-describedby="pressHint">Print test sheets</button><button class="ghost" id="example">Reset to 1–10</button></div>
+<p class="hint" id="pressHint">Check the cut order with up to 12 numbers. Print single-sided on A4 or Letter, then cut along the dashed lines.</p>
+<section id="offer"><h2>Printing 5,000 tickets?</h2>
+<p>Four per sheet takes 1,250 sheets. Set the cutter limit to 250 sheets and the full version splits the run into five stacks, each with its own CSV. It also supports grids up to 8 × 8, matching stubs and a printable collection plan.</p>
+<a class="primary btn" href="https://infantskull.gumroad.com/l/cut-stack-numbers?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer" target="_blank">Get the full version · $19</a></section>
 </section><section id="stage" class="frame" aria-label="Sheet preview">
 <div id="fallback" hidden>Fix the job settings to preview the sheet.</div>
 <div id="preview">
@@ -206,7 +225,7 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 
 <p>Run the 10-piece example first. Print the three sheets once, gather them face up in CSV order, then cut. The first three piles contain three numbered pieces each. The last pile has one piece and two blanks. Stack pile 1 on top of pile 2, then add piles 3 and 4 underneath. Check that the result reads from 1 to 10.</p>
 <p>Blank fields can still show your static artwork after merging. Discard these pieces. Test your own printer’s output order with a short proof before printing the full job.</p></details>
-</main><footer class="wrap" id="foot">Numbers for data merge only. No artwork upload or printing service. Runs locally in your browser.</footer>
+</main><div id="pressTest"></div><footer class="wrap" id="foot">CSV and test sheets only. No artwork upload or printing service. Runs locally in your browser.</footer>
 <script>
 'use strict';
 const by=id=>document.getElementById(id);
@@ -298,6 +317,9 @@ function update(){
  message('');job=null;
  try{job=plan()}catch(e){message(e.message)}
  by('download').disabled=!job;
+ by('testRun').disabled=!job||job.count>12;
+ by('testRun').textContent=by('testRun').disabled?'Print test sheets':'Print '+job.sheets+' test sheet'+(job.sheets===1?'':'s');
+ clearTest();
  by('preview').hidden=by('proof').hidden=!job;by('fallback').hidden=!!job;
  if(!job)return;
  which=selected=0;
@@ -317,6 +339,21 @@ function merge(batches,kind){
  send(rows,kind)
 }
 by('download').onclick=()=>{if(job)merge(job.batches,'merge')};
+function clearTest(){
+ document.body.classList.remove('testing');
+ by('pressTest').replaceChildren()
+}
+window.addEventListener('afterprint',clearTest);
+by('testRun').onclick=()=>{
+ if(!job||job.count>12)return;
+ const {pages,piles}=job.batches[0];
+ by('pressTest').innerHTML=pages.map((row,i)=>'<div class="testPage">'+row.map((n,c)=>{
+   const style=n===null?'discard':number(n).length>5?'long':'';
+   return '<section><code>PILE '+piles[c].rank+' · '+pos(c)+'</code><strong class="'+style+'">'+(n===null?'DISCARD':number(n))+'</strong><span>SHEET '+(i+1)+' OF '+pages.length+'</span></section>'
+ }).join('')+'</div>').join('');
+ document.body.classList.add('testing');
+ try{window.print()}catch(e){clearTest();message('Printing is unavailable in this browser. Download the CSV to use in your layout.')}
+};
 
 by('prev').onclick=()=>{selected--;paint()};by('next').onclick=()=>{selected++;paint()};
 by('sheetno').onchange=()=>{selected=Math.max(0,Math.trunc(+by('sheetno').value||1)-1);paint()};
@@ -326,7 +363,7 @@ function fill(obj){
  for(const [key,value] of Object.entries(obj)){const e=by(key);if(e.type==='checkbox')e.checked=value;else e.value=value}
  update()
 }
-by('reset').onclick=()=>fill(defaults);
+
 by('example').onclick=()=>fill({...defaults,last:'10'});
 update();
 </script></body></html>
