@@ -2,7 +2,7 @@
 // Only an explicit click on the collection page registers this worker.
 // Increment the version whenever any of the public resources below change.
 const prefix = 'pankov-offline-helpers-';
-const version = prefix + '20261226-1';
+const version = prefix + '20261226-2';
 const tools = ['merge','pages','classes','picks','booth','wedding','tiles','stack','tables'];
 const urls = new Set(['./','offline.js','app.webmanifest','icon-192.png','icon-512.png',
   ...tools.map(tool => tool + '/')].map(path => new URL(path,self.registration.scope).href));

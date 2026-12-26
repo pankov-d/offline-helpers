@@ -24,9 +24,10 @@ The downloads include the sample data. For larger jobs, [compare the optional Pr
 
 ## More tools by task
 
-Open **Find a tool by task** on the collection page to reach all thirteen tools. Four have their own pages outside the nine-tool offline collection.
+Open **Find a tool by task** on the collection page to reach all fourteen tools. Five have their own pages outside the nine-tool offline collection.
 
 - [ID Sieve](https://pankov-d.github.io/id-sieve/) removes duplicate numeric IDs, excludes a second list and splits the result into CSV files.
+- [SKU Photo Rename](https://pankov-d.github.io/sku-rename/) uses two spreadsheet columns to save renamed copies of product photos and an Excel report in one ZIP.
 - [SKU Photo Check](https://pankov-d.github.io/sku-check/) compares product codes with image filenames to flag missing or swapped assignments.
 - [Lesson Tally](https://pankov-d.github.io/attendance/) calculates attendance by student and exports an Excel report.
 - [Handoff Sheet for n8n](https://pankov-d.github.io/handoff-sheet/) turns a workflow export into a printable setup guide.
