@@ -147,7 +147,7 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <main class="wrap">
 <div class="top">
 <div class="intro"><h1>Find the originals behind the picks.</h1>
-<p>Match proof names to local files. Spot missing shots and names shared by two cameras.</p></div>
+<p>Paste the JPEG filenames your client picked. Match them to local RAW files without uploading photos.</p></div>
 <div class="inline"><button id="load">Load sample</button><button id="blank" class="primary">New shoot</button></div>
 </div>
 <div class="work">
@@ -181,8 +181,10 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <div id="table" role="region" aria-label="Results"></div>
 <div class="pager"><span id="feedback" aria-live="polite"></span><div class="inline"><button id="prev">Previous</button><button id="next">Next</button></div></div>
 </section>
-<div class="banner"><p><b>Choosing with a team?</b> Compare up to 12 lists, find shared picks, resolve collisions and export CSV reports and TXT file lists.</p><a href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">PickLedger Pro · $19</a></div>
-<details class="info"><summary>How matching works</summary>
+<div class="banner"><p><b>Which shots did everyone pick?</b> Compare up to 12 lists in Pro. Choose the right file when two cameras share a name, then export a CSV report or a TXT list of original paths.</p><a href="https://infantskull.gumroad.com/l/photo-selection-matcher?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" target="_blank" rel="noopener noreferrer">PickLedger Pro · $19</a></div>
+<details class="info"><summary>How to match a gallery list to RAW files</summary>
+<p>Choose your originals folder and select <b>RAW only</b>. Paste the filenames from your client’s gallery under <b>Client picks</b>. In the sample, DSC_0188.jpg matches one RAW file. Two cameras used DSC_0217, so check both originals before editing. DSC_0220 is missing.</p>
+<p>The free report checks one list. Both editions leave your photos and Lightroom catalog untouched. They do not copy files, apply ratings or sync with a gallery.</p>
 <p><b>Looking for the RAW files behind a folder of PSDs?</b> Paste the PSD filenames as your picks, select your originals folder and choose <b>RAW only</b>. For example, DSC_0042.psd matches DSC_0042.NEF. This works when the names still match. It cannot read embedded edits or identify a renamed file.</p>
 <p>DSC_0042.jpg matches DSC_0042.NEF. Matching ignores case and a recognized image extension. It keeps prefixes, suffixes and leading zeroes. A repeated pick counts once per list. Folder names distinguish originals with the same filename.</p>
 <p>The source accepts RAW, JPEG, TIFF, PNG, HEIC, HEIF, WebP, PSD, PSB, AVIF or names without an extension. Other extensions are skipped. A comma in a filename needs double quotes around the full entry. Paste simple lists without a header.</p>

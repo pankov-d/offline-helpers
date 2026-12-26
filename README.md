@@ -14,6 +14,20 @@ Nine free, single-file browser tools. Try the sample in each one, or open a save
 | [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) | Print a ten-ticket test or export a four-up numbering CSV for up to 1,000 pieces. |
 | [Table Card Press](https://pankov-d.github.io/offline-helpers/tables/) | Lay out folded place cards with guest names on both sides. Print a sample sheet on A4 or US Letter. |
 
+## Match a client's JPEG picks to RAW files from two cameras
+
+Open [PickLedger](https://pankov-d.github.io/offline-helpers/picks/) and select **RAW only**. The sample contains six client picks. Four have a single match. Check these three rows to see how the report handles each case.
+
+| Gallery filename | Result | What to check |
+| --- | --- | --- |
+| `DSC_0188.jpg` | Ready | Studio A has `DSC_0188.NEF`. |
+| `DSC_0217.jpg` | Multiple files | Studio A has a NEF and Studio B has an ARW. Compare both against the proof. |
+| `DSC_0220.jpg` | Missing | Check the card or backup before promising the edit. |
+
+For your own shoot, choose **New shoot**, select the originals folder, set **RAW only** and paste the filenames from the client gallery. Keep the prefixes and leading zeroes. If you renamed the proofs, use the original names from your export log.
+
+One list is free. If several people chose favourites, PickLedger Pro ($19 once) compares up to 12 lists and exports a CSV report or a TXT list of matched paths. Both editions work locally and leave the photos and catalog unchanged.
+
 ## Check ticket numbering before a print run
 
 Open [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) and choose **Print 3 test sheets**. Print single-sided on A4 or Letter in portrait. Place sheet 1 face up on top, then sheets 2 and 3 underneath, also face up. Cut the stack along the two dashed lines.
