@@ -55,6 +55,14 @@ LUNA’s separate file shows two mugs at $24 and one ring dish at $14 sold. One 
 
 Print one free sheet of up to 12 tags for a manual tally. For CSV reports, start in the $15 offline edition before printing. It uses its own batch codes and supports up to 1,200 pieces per project. Account for fees, discounts, tax and payments separately.
 
+## Compare two repeat sizes for a fabric collection
+
+Open the Meadow collection with [two repeats across](https://pankov-d.github.io/offline-helpers/tiles/meadow-2x.png) and [four repeats across](https://pankov-d.github.io/offline-helpers/tiles/meadow-4x.png). Compare swatch 03 at the same zoom. The smaller diamonds leave room for twice as many repeats across the swatch. A client can request “03, four across” without knowing your filenames.
+
+Both PNG files are 2,400 × 1,800 px exports from Repeatfolio Pro ($17 once) using the six built-in examples. These previews show relative scale. Confirm the physical repeat size separately before printing.
+
+[Check a single tile for free](https://pankov-d.github.io/offline-helpers/tiles/). Select **With a gap**, then **1:1** and **Center seams**. Compare it with **Clean repeat**. Only straight repeats are supported.
+
 ## Check ticket numbering before a print run
 
 Open [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) and choose **Print 3 test sheets**. Print single-sided on A4 or Letter in portrait. Place sheet 1 face up on top, then sheets 2 and 3 underneath, also face up. Cut the stack along the two dashed lines.
