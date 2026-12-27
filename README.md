@@ -41,6 +41,20 @@ If a student joins a second workshop, the two balances belong on separate rows. 
 
 Use the free register for one class of up to eight students in a single session. ClassRelay Pro ($24 once) imports payment records, exports a roster and lets you save and reopen up to 24 classes in one project. Use student codes and a unique reference per payment. You handle charges and reminders separately.
 
+## Split a shared table’s sales by maker
+
+Open [Shared Booth Tags](https://pankov-d.github.io/offline-helpers/booth/#offer) and download the two sample CSVs. In this fictional market, the cashier kept six stubs. The full report lists all 12 pieces. Filter the `status` column to `sold` and total `sold_gross` for each maker.
+
+| Maker | Sold | Left | Gross sales |
+| --- | ---: | ---: | ---: |
+| LUNA | 3 | 2 | $62.00 |
+| BEA | 2 | 2 | $33.00 |
+| ROSE | 1 | 2 | $12.00 |
+
+LUNA’s separate file shows two mugs at $24 and one ring dish at $14 sold. One mug and one dish are left. The other makers’ records stay out of that file.
+
+Print one free sheet of up to 12 tags for a manual tally. For CSV reports, start in the $15 offline edition before printing. It uses its own batch codes and supports up to 1,200 pieces per project. Account for fees, discounts, tax and payments separately.
+
 ## Check ticket numbering before a print run
 
 Open [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) and choose **Print 3 test sheets**. Print single-sided on A4 or Letter in portrait. Place sheet 1 face up on top, then sheets 2 and 3 underneath, also face up. Cut the stack along the two dashed lines.
