@@ -14,6 +14,12 @@ Nine free, single-file browser tools. Try the sample in each one, or open a save
 | [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) | Print a ten-ticket test or export a four-up numbering CSV for up to 1,000 pieces. |
 | [Table Card Press](https://pankov-d.github.io/offline-helpers/tables/) | Lay out folded place cards with guest names on both sides. Print a sample sheet on A4 or US Letter. |
 
+## Share a letter without separating its front and back
+
+[Read a fictional letter about a pear tree (PDF)](https://pankov-d.github.io/offline-helpers/pages/pear-tree-letter.pdf). Page 1 is a source note prepared separately as an image. The letter starts on page 2 and continues on page 3. Use the arrows in [PageBatch](https://pankov-d.github.io/offline-helpers/pages/#letter) to put your own scans in reading order. Keep the originals because the PDF recompresses the images and leaves out their metadata.
+
+The free version made the PDF. Download the example Pro page list on the same page to see how each page number maps to a source file.
+
 ## Match a client's JPEG picks to RAW files from two cameras
 
 Open [PickLedger](https://pankov-d.github.io/offline-helpers/picks/) and select **RAW only**. The sample contains six client picks. Four have a single match. Check these three rows to see how the report handles each case.
