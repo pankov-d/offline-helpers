@@ -95,6 +95,19 @@ For a 40-card clue deck, enter 1 and 40. The first sheet carries 1, 11, 21 and 3
 
 For six tickets per page and detachable stubs, [download the two sample CSVs from Pro](https://pankov-d.github.io/offline-helpers/stack/#six-up). The last position on the fourth sheet has no number on either part. Discard that pair and check for 23 consecutive tickets. The full version costs $19 once.
 
+## Put character names on both sides of the table
+
+At a one-shot, players can read each character’s name and role from across the table. Use these six example characters in [Table Card Press](https://pankov-d.github.io/offline-helpers/tables/#character-tents) or print the free sheet on [A4](https://pankov-d.github.io/offline-helpers/tables/character-tents-a4.pdf) or [US Letter](https://pankov-d.github.io/offline-helpers/tables/character-tents-letter.pdf).
+
+    Pip Reed | Cartographer
+    Moss Vale | Apothecary
+    Nell Flint | Locksmith
+    Aster Pike | Scout
+    Bram Kite | Courier
+    Wren Gale | Shipwright
+
+Print one-sided at 100%, check the 50 mm guide, cut the solid lines and fold the dashed ones. Each public role appears on both faces. Keep secret information on a separate sheet.
+
 ## Use a tool offline
 
 1. Visit [Offline Helpers](https://pankov-d.github.io/offline-helpers/) and select **Save HTML** under the tool you want.
