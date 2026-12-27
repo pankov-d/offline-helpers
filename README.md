@@ -55,6 +55,12 @@ LUNA’s separate file shows two mugs at $24 and one ring dish at $14 sold. One 
 
 Print one free sheet of up to 12 tags for a manual tally. For CSV reports, start in the $15 offline edition before printing. It uses its own batch codes and supports up to 1,200 pieces per project. Account for fees, discounts, tax and payments separately.
 
+### Bourse aux vêtements avec trois vendeurs
+
+[Imprimez la planche A4](https://pankov-d.github.io/offline-helpers/booth/bourse-etiquettes.pdf) à taille réelle. Le pull bleu A12 et le pull bleu B07 ont le même prix. Au passage en caisse, conservez la partie colorée de chaque étiquette vendue.
+
+Pour cet exemple fictif, gardez les talons dont les numéros se terminent par 0001, 0003, 0006, 0010 et 0011. [Ouvrez l’exemple en français](https://pankov-d.github.io/offline-helpers/booth/#bourse) pour télécharger le relevé CSV. Vérifiez que seul le pull A12 apparaît parmi les ventes et que le total brut atteint 29,50 €.
+
 ## Compare two repeat sizes for a fabric collection
 
 Open the Meadow collection with [two repeats across](https://pankov-d.github.io/offline-helpers/tiles/meadow-2x.png) and [four repeats across](https://pankov-d.github.io/offline-helpers/tiles/meadow-4x.png). Compare swatch 03 at the same zoom. The smaller diamonds leave room for twice as many repeats across the swatch. A client can request “03, four across” without knowing your filenames.
