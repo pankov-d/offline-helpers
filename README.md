@@ -28,6 +28,19 @@ For your own shoot, choose **New shoot**, select the originals folder, set **RAW
 
 One list is free. If several people chose favourites, PickLedger Pro ($19 once) compares up to 12 lists and exports a CSV report or a TXT list of matched paths. Both editions work locally and leave the photos and catalog unchanged.
 
+## Check workshop deposits without counting a student twice
+
+Open [ClassRelay](https://pankov-d.github.io/offline-helpers/classes/) and select **FINCH** in the sample class. Two payments of 60 cover half the 240 fee. Choose **Record installment**, enter reference `FINCH-3` and amount `120.00`, then choose **Record payment**. The class still has five students. FINCH has a zero balance and the original checklist.
+
+If a student joins a second workshop, the two balances belong on separate rows. [Compare the two sample CSV files from Pro](https://pankov-d.github.io/offline-helpers/classes/#workshop-example) in a spreadsheet. In the original example, before the final installment, find FINCH in both files.
+
+| Workshop | Payments | Fee | Balance |
+| --- | ---: | ---: | ---: |
+| Wheel throwing (CLAY) | 60 + 60 | 240 | 120 |
+| Block printing (INK) | 80 | 160 | 80 |
+
+Use the free register for one class of up to eight students in a single session. ClassRelay Pro ($24 once) imports payment records, exports a roster and lets you save and reopen up to 24 classes in one project. Use student codes and a unique reference per payment. You handle charges and reminders separately.
+
 ## Check ticket numbering before a print run
 
 Open [Cut Stack Numbers](https://pankov-d.github.io/offline-helpers/stack/) and choose **Print 3 test sheets**. Print single-sided on A4 or Letter in portrait. Place sheet 1 face up on top, then sheets 2 and 3 underneath, also face up. Cut the stack along the two dashed lines.
