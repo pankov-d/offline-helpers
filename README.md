@@ -77,6 +77,12 @@ Keep the piles in order, with pile 1 on top and pile 4 on the bottom. Remove the
 
 Try a different range of up to 12 numbers for a paper test. For a production run, enter the full range and download the CSV. Use one record per page in your layout, mapping each column to a position on the sheet. The test only checks numbering and cut order. Supply your own artwork.
 
+### Make a numbered deck for a playtest
+
+For a 40-card clue deck, enter 1 and 40. The first sheet carries 1, 11, 21 and 31. Once you cut the ten sheets together, each pile has ten consecutive cards. Place each new pile underneath the previous one. The free CSV supplies the numbers for your layout.
+
+For six tickets per page and detachable stubs, [download the two sample CSVs from Pro](https://pankov-d.github.io/offline-helpers/stack/#six-up). The last position on the fourth sheet has no number on either part. Discard that pair and check for 23 consecutive tickets. The full version costs $19 once.
+
 ## Use a tool offline
 
 1. Visit [Offline Helpers](https://pankov-d.github.io/offline-helpers/) and select **Save HTML** under the tool you want.

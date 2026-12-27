@@ -190,7 +190,7 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <main class="wrap">
 <div class="job"><section id="controls">
 <h1>Number a print run.</h1>
-<p>Enter the first and last numbers. Get one CSV row per sheet, ordered so the cut piles collect in sequence.</p>
+<p>Cut a stack of tickets or game cards and pick up the piles in number order. Download one CSV row per sheet for your own layout.</p>
 <fieldset id="fields"><legend>Number range</legend>
 <div class="half"><label>First number<input id="first" value="1" inputmode="numeric" autocomplete="off"></label><label>Last number<input id="last" value="10" inputmode="numeric" autocomplete="off"></label></div>
 
@@ -202,7 +202,12 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <div class="line" id="sample"><button id="testRun" aria-describedby="pressHint">Print test sheets</button><button class="ghost" id="example">Reset to 1–10</button></div>
 <p class="hint" id="pressHint">Check the cut order with up to 12 numbers. Print single-sided on A4 or Letter, then cut along the dashed lines.</p>
 <section id="offer"><h2>Printing 5,000 tickets?</h2>
-<p>Four per sheet takes 1,250 sheets. Set the cutter limit to 250 sheets and the full version splits the run into five stacks, each with its own CSV. It also supports grids up to 8 × 8, matching stubs and a printable collection plan.</p>
+<p>At four per sheet, a cutter that holds 250 sheets needs five stacks. The full version gives you a CSV for each stack, matching tear-off stubs and grids up to 8 × 8.</p>
+<details id="six-up" style="margin-bottom:16px"><summary>Try a six-up example from Pro</summary>
+<p>23 game tickets, four sheets. In your layout, pair each number with its <strong>_stub</strong> field. Merge one row per page.</p>
+<p><a download="sample-merge.csv" href="data:text/csv;charset=utf-8;base64,UjFDMSxSMUMxX3N0dWIsUjFDMixSMUMyX3N0dWIsUjJDMSxSMkMxX3N0dWIsUjJDMixSMkMyX3N0dWIsUjNDMSxSM0MxX3N0dWIsUjNDMixSM0MyX3N0dWINCkEtMDEwMSxBLTAxMDEsQS0wMTAzLEEtMDEwMyxBLTAxMDUsQS0wMTA1LEEtMDEwNyxBLTAxMDcsQS0wMTA5LEEtMDEwOSxBLTAxMTEsQS0wMTExDQpBLTAxMDIsQS0wMTAyLEEtMDEwNCxBLTAxMDQsQS0wMTA2LEEtMDEwNixBLTAxMDgsQS0wMTA4LEEtMDExMCxBLTAxMTAsQS0wMTEyLEEtMDExMg0KQS0wMTEzLEEtMDExMyxBLTAxMTUsQS0wMTE1LEEtMDExNyxBLTAxMTcsQS0wMTE5LEEtMDExOSxBLTAxMjEsQS0wMTIxLEEtMDEyMyxBLTAxMjMNCkEtMDExNCxBLTAxMTQsQS0wMTE2LEEtMDExNixBLTAxMTgsQS0wMTE4LEEtMDEyMCxBLTAxMjAsQS0wMTIyLEEtMDEyMiwsDQo=">Ticket and stub CSV</a> · <a download="sample-cuts.csv" href="data:text/csv;charset=utf-8;base64,bGlmdCxzaGVldF9maXJzdCxzaGVldF9sYXN0LHRvcF9zaGVldCxwaWNrdXAscG9zaXRpb24sZmlyc3QsbGFzdCxrZWVwLGRpc2NhcmQNCjEsMSwyLDEsMSxSMUMxLEEtMDEwMSxBLTAxMDIsMiwwDQoxLDEsMiwxLDIsUjFDMixBLTAxMDMsQS0wMTA0LDIsMA0KMSwxLDIsMSwzLFIyQzEsQS0wMTA1LEEtMDEwNiwyLDANCjEsMSwyLDEsNCxSMkMyLEEtMDEwNyxBLTAxMDgsMiwwDQoxLDEsMiwxLDUsUjNDMSxBLTAxMDksQS0wMTEwLDIsMA0KMSwxLDIsMSw2LFIzQzIsQS0wMTExLEEtMDExMiwyLDANCjIsMyw0LDMsMSxSMUMxLEEtMDExMyxBLTAxMTQsMiwwDQoyLDMsNCwzLDIsUjFDMixBLTAxMTUsQS0wMTE2LDIsMA0KMiwzLDQsMywzLFIyQzEsQS0wMTE3LEEtMDExOCwyLDANCjIsMyw0LDMsNCxSMkMyLEEtMDExOSxBLTAxMjAsMiwwDQoyLDMsNCwzLDUsUjNDMSxBLTAxMjEsQS0wMTIyLDIsMA0KMiwzLDQsMyw2LFIzQzIsQS0wMTIzLEEtMDEyMywxLDENCg==">Cutting plan CSV</a></p>
+<p>Cut sheets 1 and 2 together, then 3 and 4. Keep the first sheet of each pair on top. Collect each row left to right, starting at the top. Drop the blank at the bottom right of sheet 4. You should have A-0101 through A-0123 in order.</p>
+</details>
 <a class="primary btn" href="https://infantskull.gumroad.com/l/cut-stack-numbers?utm_campaign=free-tools&amp;utm_medium=referral&amp;utm_source=offline-helpers" rel="noopener noreferrer" target="_blank">Get the full version · $19</a></section>
 </section><section id="stage" class="frame" aria-label="Sheet preview">
 <div id="fallback" hidden>Fix the job settings to preview the sheet.</div>
