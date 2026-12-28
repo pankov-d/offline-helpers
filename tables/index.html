@@ -118,11 +118,28 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <button class="primary" id="showPrint">Print / Save PDF</button>
 <div id="how">
 <p>Print one-sided in portrait at 100% scale. Turn off headers and footers. Use the same paper size as above. Each folded card is 90 × 40 mm.</p>
-<details id="character-tents">
+<details id="character-tents" data-names="Pip Reed | Cartographer
+Moss Vale | Apothecary
+Nell Flint | Locksmith
+Aster Pike | Scout
+Bram Kite | Courier
+Wren Gale | Shipwright">
 <summary>Print character name tents for a game</summary>
+<button type="button" class="text">Use the six characters</button>
 <p>Enter <b>Pip Reed | Cartographer</b> in the guest list. Replace the name and role for each player, one per line. Both sides show the same text, so leave out secret roles.</p>
 <p>Try a six-character crew from the free edition. Open a sample PDF online for <a href="https://pankov-d.github.io/offline-helpers/tables/character-tents-a4.pdf" target="_blank" rel="noopener noreferrer">A4</a> or <a href="https://pankov-d.github.io/offline-helpers/tables/character-tents-letter.pdf" target="_blank" rel="noopener noreferrer">US Letter</a>.</p>
 <p>For a convention, put a table label in place of each role. Pro can reprint one table and export a setup list by sheet and position.</p>
+</details>
+<details id="seat-markers" data-names="Juniper | A1
+Orbit | A2
+Pixel | A3
+Pebble | B1
+Lark | B2
+Fern | B3">
+<summary>Mark seats at a workshop or LAN party</summary>
+<p>Set out six folded cards before check-in. Put a chosen display name on the first line and a seat code below it by entering <b>Orbit | A2</b>. Both sides are visible, so only use information intended for the room.</p>
+<button type="button" class="text">Use six sample seat labels</button>
+<p>Print one copy, cut the solid lines and fold each card along the dashed line. Put A1 to A3 on the first row of desks and B1 to B3 on the second. For a late change, enter just the replacement name and seat.</p>
 </details>
 <details><summary>How to cut and fold</summary><p>Test the first page on plain paper. The guide above the cards should measure 50 mm. Cut around each solid rectangle. Fold the dashed line into a ridge with the ink facing out. The inverted names are intentional.</p></details>
 </div>
@@ -144,6 +161,17 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 const by=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const example='Sofia Chen | 1\nJack Nolan | 1\nZara Ibrahim | 2\nLeo Silva | 2\nIsabel García | 3\nNoah Park | 3';
+const samples=[...document.querySelectorAll('details[data-names]')];
+function openSample(){
+ const section=samples.find(el=>'#'+el.id===location.hash);
+ if(section)section.open=true;
+ return section;
+}
+const initialList=openSample()?.dataset.names||example;
+window.addEventListener('hashchange',openSample);
+for(const section of samples){
+ section.querySelector('button').onclick=()=>replace(section.dataset.names);
+}
 const cap=6;
 const sizes={a4:{w:210,h:297,s:'A4'},letter:{w:215.9,h:279.4,s:'letter'}};
 const measure=document.createElement('canvas').getContext('2d');
@@ -245,7 +273,10 @@ function render(reset=false){
  draw();
 }
 function replace(s){
- if(by('guests').value.trim()&&by('guests').value!==example&&!confirm('Replace the current guest list?'))return;
+ const current=by('guests').value;
+ if(current===s)return;
+ const isSample=current===example||samples.some(el=>el.dataset.names===current);
+ if(current.trim()&&!isSample&&!confirm('Replace the current guest list?'))return;
  by('guests').value=s;input();
 }
 function input(){render(true)}
@@ -261,6 +292,6 @@ function prepare(){
 window.onbeforeprint=prepare;
 window.onafterprint=()=>by('printout').replaceChildren();
 by('showPrint').onclick=()=>{if(selected.length){prepare();window.print()}};
-by('guests').value=example;
+by('guests').value=initialList;
 render();
 </script></body></html>
