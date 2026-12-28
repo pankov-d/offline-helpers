@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1lukdonCnkUAQLyeohIDKBMwpNjz/yfq2+JM0A8RopY=' 'sha256-Hg13pKqbzaXuQGh0wAeILKZiJdODEIGhVOHiq6y76yg='; style-src 'sha256-sAfDnvhHj5Llg1n0JCelTTuNOu8PxZ7/ydYdGr1Can0=' 'sha256-sIa1xA3HZ/lSxqxoAsBg5JkRHuGMXYCEFDgzAK/v/WI='; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1lukdonCnkUAQLyeohIDKBMwpNjz/yfq2+JM0A8RopY=' 'sha256-wTdpBc3Qa3BIE/F0YaXJfY8n3YpVcbKQlLS7IOT0H5M='; style-src 'sha256-sAfDnvhHj5Llg1n0JCelTTuNOu8PxZ7/ydYdGr1Can0=' 'sha256-sIa1xA3HZ/lSxqxoAsBg5JkRHuGMXYCEFDgzAK/v/WI='; base-uri 'none'; connect-src 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Track course enrollments, installment payments, access and reminder checklists by student code in a local browser.">
 <title>Free Class Enrollment and Payment Tracker | ClassRelay</title>
@@ -161,13 +161,14 @@ function ledger(project){
   item.amount+=amount;item.s.payments.push({ref,amount});refs.set(ref,[group,student,amount]);return true;
  };
 }
+const pianoExample=new URLSearchParams(location.search).get('example')==='piano';
 function example(){
- const first=cohort('CLAY','Wheel throwing',at(4*24),24000);
+ const first=cohort(pianoExample?'PIANO':'CLAY',pianoExample?'Piano workshop':'Wheel throwing',at(4*24),24000);
  const project={version:1,groups:[first]};
 
  const add=ledger(project);
  for(const [id,parts,flags] of [['FINCH',[6000,6000],[1,1,1,0]],['HERON',[24000],[1,1,0,0]],['LARK',[8000],[0,0,0,0]],['TERN',[10000,14000],[1,1,1,0]],['WREN',[12000],[1,0,0,0]]]){
-  parts.forEach((v,j)=>add('CLAY',id,id+'-'+(j+1),v));
+  parts.forEach((v,j)=>add(first.id,id,id+'-'+(j+1),v));
   first.students.at(-1).done=flags.map(Boolean);
  }
 
@@ -191,7 +192,8 @@ function draw(){
  lastDraw=Date.now();
  const g=curr();
  $('sample').hidden=demo;
- const header=node('strong',demo?'Example data. ':dirty?'Unsaved changes. ':'Local session. ');
+ const tip=pianoExample&&!dirty&&!onlyDue&&!$('filter').value?'Example: select FINCH to see how two payments of 60 leave 120 due for one seat. ':'Example data. ';
+ const header=node('strong',demo?tip:dirty?'Unsaved changes. ':'Local session. ');
  $('session').replaceChildren(header,document.createTextNode('One class, up to 8 students and 40 payments. Your changes disappear when you close or reload.'));
  $('title').textContent=g.name;
  const date=new Date(g.when).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'});
