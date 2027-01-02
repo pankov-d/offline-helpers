@@ -58,7 +58,7 @@ time span,time em{display:block}time span{font-size:13px;font-weight:450;color:v
 footer{padding:32px 0 45px;border-top:1px solid var(--line);margin-top:35px}
 
 
-.promo{padding:19px 17px;background:#eee7fa;border-radius:13px;margin-top:23px}.promo p{font-size:14px;margin:6px 0 15px}.promo .btn{width:100%}.promo .proof{color:var(--sub);font-size:13px}.proof a{display:block;width:fit-content;color:var(--iris);font-size:14px;font-weight:600;line-height:1.9;text-underline-offset:3px}
+.promo{padding:19px 17px;background:#eee7fa;border-radius:13px;margin-top:23px}.promo p{font-size:14px;margin:6px 0 15px}.promo b{display:block;text-wrap:balance}.promo .btn{width:100%}.promo .proof{color:var(--sub);font-size:13px}.proof a{display:block;width:fit-content;color:var(--iris);font-size:14px;font-weight:600;line-height:1.9;text-underline-offset:3px}
 
 @media(max-width:930px){
 .layout{grid-template-columns:1fr;margin-top:22px;gap:24px}
@@ -66,7 +66,7 @@ footer{padding:32px 0 45px;border-top:1px solid var(--line);margin-top:35px}
 .panel .hint{font-size:13px}.promo{margin-top:16px;padding:12px 15px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px}.promo p{margin:0}.promo #buy{grid-column:2;grid-row:1/5}.promo .proof a{display:inline-block;margin-right:14px}
 }
 @media(max-width:620px){
-.promo{display:block;padding:10px 14px}.promo .explain,.promo #buy{display:none}.promo .proof a{margin-right:12px;line-height:2.1}
+.promo{display:block;padding:14px}.promo p{margin:6px 0 10px}.promo .proof a{margin-right:12px;line-height:2.3}.promo .btn{min-height:44px}
 .wrap{width:92%}.word{font-size:28px;gap:5px}.word svg{width:28px}.banner{padding:23px 16% 23px 20px;min-height:128px;border-radius:16px}.banner svg{width:142px;right:-40px;opacity:.82}.banner{padding-right:25%}.banner p{font-size:13px}.banner p span{display:block}.banner p span:before{content:''}.banner h1,.banner p{position:relative}
 header{padding:12px 0;flex-wrap:wrap}nav{width:100%;justify-content:start}nav{gap:6px}nav button,nav .btn{font-size:13px;padding:7px 10px;min-height:38px}
 .fields{gap:0 9px}.fields label{font-size:13px;margin-top:11px}.fields input{padding:8px 6px;font-size:15px}
@@ -128,10 +128,10 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <p class="hint">Set the ceremony time to move the whole day. Changing the start adjusts the first event.</p>
 <label class="option"><input id="clock" type="checkbox"> Use 24-hour time</label>
 
-<div class="promo" id="vendor-examples"><b>Who cues the first dance?</b>
-<p class="explain">At 20:00 the photographer gives a nod and the DJ starts the music. See how each team gets the same cue in a different schedule.</p>
-<p class="proof">Sample Pro PDFs online<br><a href="https://pankov-d.github.io/offline-helpers/wedding/sample-dj.pdf" target="_blank" rel="noopener noreferrer">DJ · 4 events ↗</a><a href="https://pankov-d.github.io/offline-helpers/wedding/sample-photographer.pdf" target="_blank" rel="noopener noreferrer">Photographer · 6 events ↗</a></p>
-<p class="explain">Pro lets you edit events, save your plan and print a schedule for each team.</p><div id="buy"></div></div>
+<div class="promo" id="vendor-examples"><b>Will six hours of photos cover the first dance?</b>
+<p class="explain">In this example, a 13:35 start means missing the 20:00 dance by 25 minutes. Start at the 14:15 first look and coverage lasts until 20:15.</p>
+<p class="proof">Compare the sample schedules (PDF)<br><a href="https://pankov-d.github.io/offline-helpers/wedding/sample-dj.pdf" target="_blank" rel="noopener noreferrer">DJ · 4 events ↗</a><a href="https://pankov-d.github.io/offline-helpers/wedding/sample-photographer.pdf" target="_blank" rel="noopener noreferrer">Photographer · 6 events ↗</a></p>
+<p class="explain">Print the full day free. Pro lets you edit events, save your plan and print a schedule for each team.</p><div id="buy"></div></div>
 <p id="feedback" role="alert"></p>
 </aside>
 <section class="timeline"><div class="bar"><h2>Day-of timeline</h2></div>
@@ -141,7 +141,7 @@ background:#152f38;color:#fcfdfb;font:600 14px/1.4 system-ui;text-decoration:non
 <div class="range" id="range"></div>
 <div class="labels"><span>Time</span><span>Event &amp; team</span><span>Minutes</span></div>
 <div id="rows"></div></section></div>
-<footer>Wedding Run Sheet — Vendor Timeline Planner · Free edition<br>All times are local to the venue. Events run in sequence. Allow time for travel and breaks. Changes stay in this tab until you close or reload it. Pro adds custom events, saved plans and vendor schedules.</footer>
+<footer>Wedding Run Sheet — Vendor Timeline Planner · Free edition<br>All times are local to the venue. Events run in sequence. Allow time for travel and breaks. Changes stay in this tab until you close or reload it. Wedding Run Sheet is an Offline Helpers tool built with AI assistance.</footer>
 </main>
 
 <script>
